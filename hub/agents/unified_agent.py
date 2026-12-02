@@ -323,19 +323,36 @@ def _chat(messages, tools, tool_choice="auto"):
 
 def run(question: str, max_steps: int = 4, on_step=None,
         history: list | None = None, redact_pii: bool = False) -> dict:
-    """Run the agent loop. Returns {answer, steps, model, usage}.
+    """Run the agent loop. Returns {answer, steps, model, usage, errors, degraded}.
 
     `history` is an optional list of prior {role, content} turns (no tool messages).
     `on_step` is an optional callback(steps_list) for live UIs.
+    `errors` lists tool failures (soft `[KB error]`/`[DB error]` and hard crashes);
+    `degraded` is True when the answer was produced without some tool data.
     """
     ensure_crm_server()
+
+    def _guard(text: object) -> str:
+        """Strip PII (when asked) and local paths from anything leaving run()."""
+        s = str(text or "")
+        if redact_pii:
+            s = mask_pii(s)
+        return scrub_paths(s)
+
     messages = [{"role": "system", "content": SYSTEM}]
     for turn in (history or []):
         if turn.get("role") in ("user", "assistant") and turn.get("content"):
-            messages.append({"role": turn["role"], "content": str(turn["content"])[:4000]})
-    messages.append({"role": "user", "content": question})
+            messages.append({"role": turn["role"], "content": _guard(turn["content"])[:4000]})
+    messages.append({"role": "user", "content": _guard(question)})
     steps = []
+    errors: list[dict] = []
     usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+
+    def _note_soft_error(name: str, result: str) -> None:
+        for tag in ("[KB error]", "[DB error]", "[tool error]"):
+            if result.startswith(tag):
+                errors.append({"tool": name, "error": result[:200]})
+                return
 
     def _loop(msgs: list, st: list) -> dict:
         started = time.time()
@@ -344,8 +361,9 @@ def run(question: str, max_steps: int = 4, on_step=None,
             for k in usage:
                 usage[k] += int((u or {}).get(k) or 0)
             if not msg.get("tool_calls"):
-                return {"answer": msg.get("content") or "", "steps": st,
+                return {"answer": _guard(msg.get("content") or ""), "steps": st,
                         "model": MODEL, "usage": usage,
+                        "errors": list(errors), "degraded": bool(errors),
                         "elapsed": round(time.time() - started, 2)}
             msgs.append({"role": "assistant", "content": msg.get("content") or "",
                          "tool_calls": msg["tool_calls"]})
@@ -357,7 +375,13 @@ def run(question: str, max_steps: int = 4, on_step=None,
                 except Exception:  # noqa: BLE001
                     args = {}
                 ts = time.time()
-                result = _execute(name, args, redact_pii)
+                try:
+                    result = _execute(name, args, redact_pii)
+                except Exception as e:  # noqa: BLE001 - a tool crash must not kill the run
+                    result = f"[tool error] {type(e).__name__}: tool execution failed"
+                    errors.append({"tool": name, "error": f"{type(e).__name__}: {e}"[:200]})
+                else:
+                    _note_soft_error(name, result)
                 step = {"tool": name, "args": args, "result": result[:1500],
                         "elapsed": round(time.time() - ts, 2)}
                 st.append(step)
@@ -372,8 +396,10 @@ def run(question: str, max_steps: int = 4, on_step=None,
         final, u = _chat(msgs, TOOLS, tool_choice="none")
         for k in usage:
             usage[k] += int((u or {}).get(k) or 0)
-        return {"answer": final.get("content") or "(max steps reached)", "steps": st,
-                "model": MODEL, "usage": usage, "elapsed": round(time.time() - started, 2)}
+        return {"answer": _guard(final.get("content") or "") or "(max steps reached)",
+                "steps": st, "model": MODEL, "usage": usage,
+                "errors": list(errors), "degraded": bool(errors),
+                "elapsed": round(time.time() - started, 2)}
 
     res = _loop(messages, steps)
     hist_db = any("[DB]" in str(t.get("content") or "")
