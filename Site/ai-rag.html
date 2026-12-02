@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<title>RAG — Production Demo — AI · Александр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Dense + sparse (RRF) → реранкинг → LLM с цитатами. Настройки retrieval, поле вопроса, примеры, источники, trace и зафиксированные метрики.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Александр Сиротенко</div>
+					<div class="site-nav__role">Lead QA & AI Автоматизация</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index.html"     class="site-nav__link">Главная</a></li>
+				<li><a href="portfolio.html" class="site-nav__link">Портфолио</a></li>
+				<li><a href="resume.html"    class="site-nav__link">Резюме</a></li>
+				<li><a href="docs.html"      class="site-nav__link">Документация</a></li>
+				<li><a href="ai.html"        class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-en.html" class="lang-btn">EN</a>
+					<a href="ai.html"    class="lang-btn active">RU</a>
+					<a href="ai-ua.html" class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Открыть меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · RAG</div>
+					<h1 class="ai-hero__title">RAG — Production Demo</h1>
+					<p class="ai-hero__lead">Dense + sparse (RRF) → реранкинг → LLM с цитатами. Настройки retrieval, поле вопроса, примеры, источники, trace и зафиксированные метрики.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Разделы AI">
+				<a href="ai.html" class="ai-subnav__link">Обзор</a>
+				<a href="ai-rag.html" class="ai-subnav__link is-active">🔎 RAG</a>
+				<a href="ai-n8n.html" class="ai-subnav__link">🔗 n8n</a>
+				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects.html" class="ai-subnav__link">🧩 Проекты</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations.html" class="ai-subnav__link">🔌 Интеграции</a>
+				<a href="ai-security.html" class="ai-subnav__link">🔐 Безопасность</a>
+				<a href="ai-testing.html" class="ai-subnav__link">🧪 Тестирование</a>
+			</nav>
+
+<section class="ai-section" id="p-rag">
+				<div class="ai-app" id="ragApp">
+					<aside class="ai-panel ai-panel--sticky">
+						<div class="ai-panel__title">
+							<span>Настройки retrieval</span>
+							<span class="ai-status ai-status--draft">демо</span>
+						</div>
+
+						<label class="ai-field" for="ragMode">
+							<span class="ai-field__label">Режим</span>
+							<select class="ai-select" id="ragMode">
+								<option value="qa">Q&amp;A (один вопрос)</option>
+								<option value="chat">Диалог (память + follow-up)</option>
+							</select>
+						</label>
+
+						<label class="ai-field" for="ragCorpus">
+							<span class="ai-field__label">Корпус</span>
+							<select class="ai-select" id="ragCorpus">
+								<option>MS MARCO · web passages (Q&amp;A)</option>
+								<option>SciDocs (BeIR) · научные абстракты</option>
+							</select>
+							<span class="ai-field__hint">MS MARCO · 310 746 docs · dense 768d + sparse BM25</span>
+						</label>
+
+						<label class="ai-field" for="ragStrategy">
+							<span class="ai-field__label">Стратегия</span>
+							<select class="ai-select" id="ragStrategy">
+								<option value="hybrid_cross_encoder">Hybrid + CrossEncoder rerank — по умолчанию</option>
+								<option value="dense_only">Dense only (Nomic v1.5) — быстрый baseline</option>
+								<option value="sparse_only">Sparse only (BM25 + IDF)</option>
+								<option value="hybrid">Hybrid — dense + sparse (RRF) + IDF</option>
+								<option value="hybrid_diverse">Hybrid + MMR diversity</option>
+								<option value="hybrid_weighted">Hybrid — weighted RRF</option>
+								<option value="hybrid_hyde">Hybrid + HyDE (гипотетический ответ)</option>
+								<option value="hybrid_hyde_cross_encoder">Hybrid + HyDE + CrossEncoder — лучшее качество</option>
+								<option value="multi_query">Multi-query (LLM переписывает запрос) + hybrid</option>
+								<option value="hybrid_llm_rerank">Hybrid + LLM rerank</option>
+								<option value="dense_hyde">Dense + HyDE</option>
+							</select>
+						</label>
+
+						<label class="ai-field" for="ragTopK">
+							<span class="ai-field__label">Candidates (top K) <span class="ai-field__hint" data-rag-topk>8</span></span>
+							<input class="ai-range" id="ragTopK" type="range" min="1" max="20" step="1" value="8">
+						</label>
+
+						<label class="ai-field" for="ragRerank" data-rag-rerank>
+							<span class="ai-field__label">После реранка <span class="ai-field__hint" data-rag-rerank-label>5</span></span>
+							<input class="ai-range" id="ragRerank" type="range" min="1" max="10" step="1" value="5">
+						</label>
+
+						<hr class="ai-panel__divider">
+
+						<div class="ai-panel__title" style="margin-bottom: 10px;">Ответ</div>
+
+						<label class="ai-field" for="ragMinScore">
+							<span class="ai-field__label">Мин. top score <span class="ai-field__hint" data-rag-min>0.15</span></span>
+							<input class="ai-range" id="ragMinScore" type="range" min="0" max="1" step="0.05" value="0.15">
+							<span class="ai-field__hint">0 = выключено. Ниже порога — честный отказ вместо слабого ответа.</span>
+						</label>
+
+						<label class="ai-check" for="ragStrict">
+							<input type="checkbox" id="ragStrict" checked>
+							<span>Строгий grounding: отказ, если в ответе нет валидных цитат</span>
+						</label>
+
+						<hr class="ai-panel__divider">
+
+						<div class="ai-panel__title" style="margin-bottom: 10px;">
+							<span>Примеры вопросов</span>
+						</div>
+						<div class="ai-examples" id="ragExamples"></div>
+						<button class="ai-btn ai-btn--outline ai-btn--sm ai-btn--block" id="ragChatClear" type="button" hidden style="margin-top: 12px;">
+							<i class="fas fa-rotate-left"></i> Очистить диалог
+						</button>
+
+						<hr class="ai-panel__divider">
+
+						<div class="ai-panel__title" style="margin-bottom: 10px;">Подключение</div>
+						<label class="ai-field" for="aiEndpointRag">
+							<span class="ai-field__label">API endpoint</span>
+							<input class="ai-input" id="aiEndpointRag" data-ai-endpoint placeholder="https://api.example.com" autocomplete="off">
+							<span class="ai-field__hint">Пусто = демо-режим. После VPS укажите URL — страница начнёт слать запросы туда.</span>
+						</label>
+						<div class="ai-chips">
+							<span class="ai-status ai-status--draft" data-ai-conn-state>демо · бэкенд не подключён</span>
+						</div>
+					</aside>
+
+					<div class="ai-out">
+						<div class="ai-callout ai-callout--info">
+							<div class="ai-callout__icon">🧪</div>
+							<div>
+								<p><strong>Качество проверяется, а не обещается — RAGAS.</strong>
+									Faithfulness и answer relevancy считаются RAGAS на наборе вопросов MS MARCO;
+									судья — LLM, независимый от отвечающей модели. Каждая цитата [n] сверяется
+									с реально извлечённым чанком. Метрики и баз-линия зафиксированы, поэтому
+									деградацию после доработок видно сразу.</p>
+							</div>
+						</div>
+
+						<div class="ai-block" style="margin-top: 0;">
+							<h3 class="ai-block__title">Вопрос</h3>
+							<form class="ai-form-row" id="ragForm">
+								<input class="ai-input" id="ragQuestion" type="text" placeholder="e.g. what causes inflation" autocomplete="off" aria-label="Вопрос">
+								<button class="ai-btn ai-btn--accent" type="submit">
+									<i class="fas fa-paper-plane"></i> Спросить
+								</button>
+							</form>
+							<p class="ai-note" id="ragDemoNote" style="margin-top: 10px;"></p>
+						</div>
+
+						<div class="ai-result" id="ragResult" hidden>
+							<div class="ai-panel">
+								<div class="ai-panel__title">
+									<span>Ответ</span>
+									<span class="ai-status ai-status--draft">демо-прогон</span>
+								</div>
+								<div id="ragConversation"></div>
+								<div class="ai-meter" id="ragMeter" style="margin-top: 14px;"></div>
+								<p class="ai-note" id="ragMeta" style="margin-top: 10px;"></p>
+							</div>
+
+							<div class="ai-panel" id="ragSourcesPanel" hidden>
+								<div class="ai-panel__title">
+									<span>Источники</span>
+									<span class="ai-field__hint" id="ragSrcCount"></span>
+								</div>
+								<div id="ragSources"></div>
+							</div>
+
+							<details class="ai-acc">
+								<summary>Trace (dense vs sparse vs fused)</summary>
+								<div class="ai-acc__body" id="ragTrace"></div>
+							</details>
+
+							<details class="ai-acc">
+								<summary>Сравнить все стратегии (A/B на этом вопросе)</summary>
+								<div class="ai-acc__body">
+									<button class="ai-btn ai-btn--soft ai-btn--sm" id="ragCompareBtn" type="button">Сравнить все</button>
+									<div id="ragCompare" style="margin-top: 12px;"></div>
+								</div>
+							</details>
+
+							<div class="ai-chips">
+								<button class="ai-btn ai-btn--outline ai-btn--sm" id="ragCopy" type="button">
+									<i class="fas fa-copy"></i> Копировать
+								</button>
+								<button class="ai-btn ai-btn--outline ai-btn--sm" id="ragDownload" type="button">
+									<i class="fas fa-download"></i> Скачать .md
+								</button>
+							</div>
+						</div>
+
+						<div class="ai-block">
+							<h3 class="ai-block__title">Что означают настройки</h3>
+							<div class="ai-grid ai-grid--2">
+								<div class="ai-card">
+									<div class="ai-card__title">Hybrid retrieval (dense + sparse)</div>
+									<p class="ai-card__text">Dense-поиск ловит смысл, sparse (BM25) — точные термины и редкие слова. Результаты сливаются через RRF, поэтому находятся и перефразированные вопросы, и запросы с точным кодом или названием.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">CrossEncoder-реранкинг</div>
+									<p class="ai-card__text">Кандидаты после первого поиска переоцениваются моделью, которая читает вопрос и документ вместе. Это точнее и дороже, поэтому реранк применяется к top-K, а не ко всему индексу.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">top K и после реранка</div>
+									<p class="ai-card__text">Top K — сколько кандидатов достаёт поиск. «После реранка» — сколько остаётся после переранжирования. Меньше документов — дешевле генерация, но выше риск потерять нужный чанк.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">Мин. top score и строгий grounding</div>
+									<p class="ai-card__text">Min score отсекает слабый поиск: если лучший документ ниже порога, система честно говорит «нет ответа в корпусе». Строгий grounding запрещает ответ без валидных цитат — модель не отвечает по своим знаниям.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">Цитаты</div>
+									<p class="ai-card__text">Каждый факт в ответе помечен [n] и ссылается на конкретный источник ниже. Если цитата не подтверждается извлечённым чанком, ответ не принимается — это проверяется отдельно от модели.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">Диалог и follow-up</div>
+									<p class="ai-card__text">В режиме диалога follow-up переписывается в самостоятельный запрос перед поиском: «а что насчёт инфляции?» превращается в «what causes inflation», поэтому в retrieval уходит полный запрос, а не обрубок.</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				
+
+				
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Пайплайн</h3>
+					<div class="ai-pipeline">
+						<div class="ai-step">
+							<div class="ai-step__num">01</div>
+							<div class="ai-step__title">Документы</div>
+							<div class="ai-step__text">Корпус MS MARCO · 310 746 док.</div>
+						</div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step">
+							<div class="ai-step__num">02</div>
+							<div class="ai-step__title">Чанкинг + эмбеддинги</div>
+							<div class="ai-step__text">FastEmbed · dense 768d + sparse BM25 + client IDF</div>
+						</div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step">
+							<div class="ai-step__num">03</div>
+							<div class="ai-step__title">Гибридный поиск</div>
+							<div class="ai-step__text">dense + sparse, слияние через RRF</div>
+						</div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--accent">
+							<div class="ai-step__num">04</div>
+							<div class="ai-step__title">CrossEncoder rerank</div>
+							<div class="ai-step__text">Переранжирование топ-K кандидатов</div>
+						</div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--ok">
+							<div class="ai-step__num">05</div>
+							<div class="ai-step__title">LLM с цитатами</div>
+							<div class="ai-step__text">Строгий grounding: нет цитат — нет ответа</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<div class="ai-callout ai-callout--info">
+						<div class="ai-callout__icon">🧪</div>
+						<div>
+							<p><strong>Качество проверяется, а не обещается — RAGAS.</strong>
+								На этой странице работает система, которая прошла автоматическую оценку качества:
+								<strong>faithfulness</strong> (ответ опирается на найденные документы, а не на фантазии модели)
+								и <strong>answer relevancy</strong> (ответ отвечает именно на заданный вопрос) считаются RAGAS
+								на наборе вопросов MS MARCO; судья — LLM, независимый от отвечающей модели.
+								Дополнительно проверяется, что каждая цитата [n] ссылается на реально извлечённый чанк.
+								Метрики и баз-линия зафиксированы, поэтому деградацию после доработок видно сразу.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Метрики генерации</h3>
+					<div class="ai-metrics">
+						<div class="ai-metric">
+							<div class="ai-metric__label">Faithfulness</div>
+							<div class="ai-metric__value ai-metric__value--ok">0.952</div>
+							<div class="ai-metric__hint">ответ опирается на найденные документы</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Answer relevancy</div>
+							<div class="ai-metric__value ai-metric__value--ok">0.926</div>
+							<div class="ai-metric__hint">ответ по существу вопроса</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Citations valid</div>
+							<div class="ai-metric__value">1.000</div>
+							<div class="ai-metric__hint">каждая ссылка ведёт на реальный чанк</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">avg eval</div>
+							<div class="ai-metric__value">30.2s</div>
+							<div class="ai-metric__hint">судья: отдельная модель · n=50</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Retrieval — 100 вопросов MS MARCO</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr>
+									<th>Стратегия</th>
+									<th>Hit@5</th>
+									<th>Hit@10</th>
+									<th>MRR@10</th>
+									<th>NDCG@10</th>
+									<th>avg s</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>dense_only</td>
+									<td class="num">0.8000</td>
+									<td class="num">0.9000</td>
+									<td class="num">0.5394</td>
+									<td class="num">0.6231</td>
+									<td class="num">0.321</td>
+								</tr>
+								<tr>
+									<td>sparse_only</td>
+									<td class="num">0.5400</td>
+									<td class="num">0.6900</td>
+									<td class="num">0.3563</td>
+									<td class="num">0.4349</td>
+									<td class="num">0.196</td>
+								</tr>
+								<tr>
+									<td>hybrid</td>
+									<td class="num">0.7333</td>
+									<td class="num">0.8667</td>
+									<td class="num">0.5359</td>
+									<td class="num">0.6149</td>
+									<td class="num">0.402</td>
+								</tr>
+								<tr>
+									<td>hybrid_diverse</td>
+									<td class="num">0.6900</td>
+									<td class="num">0.8000</td>
+									<td class="num">0.4732</td>
+									<td class="num">0.5492</td>
+									<td class="num">0.203</td>
+								</tr>
+								<tr>
+									<td>dense_hyde</td>
+									<td class="num">0.7800</td>
+									<td class="num">0.9000</td>
+									<td class="num">0.5594</td>
+									<td class="num">0.6392</td>
+									<td class="num">3.136</td>
+								</tr>
+								<tr>
+									<td>hybrid_hyde</td>
+									<td class="num">0.8100</td>
+									<td class="num">0.8800</td>
+									<td class="num">0.5345</td>
+									<td class="num">0.6155</td>
+									<td class="num">2.672</td>
+								</tr>
+								<tr>
+									<td><strong>Hybrid + CrossEncoder (best)</strong></td>
+									<td class="num best">0.8667</td>
+									<td class="num best">0.9000</td>
+									<td class="num best">0.6694</td>
+									<td class="num best">0.7276</td>
+									<td class="num">0.976</td>
+								</tr>
+								<tr>
+									<td>w0.0</td>
+									<td class="num">0.8000</td>
+									<td class="num">0.9000</td>
+									<td class="num">0.5394</td>
+									<td class="num">0.6231</td>
+									<td class="num">0.281</td>
+								</tr>
+								<tr>
+									<td>w0.25</td>
+									<td class="num">0.7500</td>
+									<td class="num">0.8700</td>
+									<td class="num">0.5257</td>
+									<td class="num">0.6073</td>
+									<td class="num">0.737</td>
+								</tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							Ключевой вывод: основной прирост даёт <strong>CrossEncoder</strong>; HyDE и multi-query на этом корпусе не помогают.
+							Hit@K / MRR@10 / NDCG@10 — доли 0–1, avg s — средняя латентность запроса.
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-split ai-split--even ai-block">
+					<div>
+						<h3 class="ai-block__title">11 стратегий поиска</h3>
+						<ul class="ai-list">
+							<li><strong>Hybrid + CrossEncoder rerank</strong> — по умолчанию, high quality</li>
+							<li><strong>Dense only (Nomic v1.5)</strong> — быстрый baseline</li>
+							<li><strong>Hybrid — dense + sparse (RRF) + IDF</strong></li>
+							<li><strong>Hybrid + MMR diversity</strong></li>
+							<li><strong>Hybrid + HyDE (hypothetical answer)</strong></li>
+							<li><strong>Hybrid + HyDE + CrossEncoder</strong> — best quality</li>
+							<li><strong>Multi-query (LLM rewrites) + hybrid</strong></li>
+							<li><strong>Sparse only (BM25 + IDF)</strong></li>
+							<li><strong>Hybrid — weighted RRF</strong></li>
+							<li><strong>Hybrid + LLM rerank</strong></li>
+							<li><strong>Dense + HyDE</strong></li>
+						</ul>
+					</div>
+					<div>
+						<h3 class="ai-block__title">Контролы демо</h3>
+						<div class="ai-grid" style="gap: 10px;">
+							<div class="ai-card ai-card--soft">
+								<div class="ai-card__title">Режим</div>
+								<p class="ai-card__text">Q&amp;A (один вопрос) · Диалог (память + follow-up). Диалог переписывает follow-up в самостоятельный запрос перед поиском: «а что насчёт инфляции?» → «what causes inflation».</p>
+							</div>
+							<div class="ai-card ai-card--soft">
+								<div class="ai-card__title">Корпус</div>
+								<p class="ai-card__text">MS MARCO (<code>rag_v2_q_test</code>) · SciDocs (<code>rag_scidocs</code>). Коллекции: dense 768d + sparse BM25 + client IDF.</p>
+							</div>
+							<div class="ai-card ai-card--soft">
+								<div class="ai-card__title">Ответ и фильтры</div>
+								<p class="ai-card__text">Candidates (top K) 8 · After rerank 5 · мин. top score 0.15 · строгий grounding включён · фильтр по языку и источнику.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Поведение системы</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-quote-right text-primary"></i> Цитаты</div>
+							<p class="ai-card__text">Каждый ответ приходит со списком источников: <code>[1] msmarco#id · score 0.000</code>, пометка «✅ цитируется» и сниппет до 400 символов. Достоверность top-дока видна отдельно.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-ban text-danger"></i> Честный отказ</div>
+							<p class="ai-card__text"><strong>«Отказано:»</strong> — ответ не опирается на найденные документы, ни одной валидной цитаты. Черновик без подтверждения скрывается строгим grounding.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-triangle-exclamation text-warning"></i> Слабый retrieval</div>
+							<p class="ai-card__text"><strong>«Нет ответа в корпусе»</strong> — retrieval слабый или пустой, с показом top confidence против порога. Ошибки БД и генерации объясняются человеческим языком.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-stopwatch text-primary"></i> Замеры запроса</div>
+							<p class="ai-card__text">Всего / Retrieval / Генерация / TTFT, модель и метка кэша, токены и оценка стоимости в долларах на один запрос.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-code-branch text-primary"></i> A/B и trace</div>
+							<p class="ai-card__text">Сравнение всех 11 стратегий на одном вопросе и trace dense vs sparse vs fused (RRF) — до 8 документов на колонку.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-chart-line text-primary"></i> Observability</div>
+							<p class="ai-card__text">LangSmith — distributed tracing (<code>LANGCHAIN_TRACING_V2</code>). Фидбек 👍/👎 по каждому ответу и экспорт ответа в <code>.md</code>.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Примеры вопросов</h3>
+					<div class="ai-chips">
+						<span class="ai-chip">what causes inflation</span>
+						<span class="ai-chip">how do solar panels work</span>
+						<span class="ai-chip">what do elevated liver enzymes mean</span>
+						<span class="ai-chip">how does a bill become law in the united states</span>
+						<span class="ai-chip">is autoimmune hepatitis a bile acid synthesis disorder</span>
+						<span class="ai-chip">what causes hiccups</span>
+						<span class="ai-chip">how much water should you drink a day</span>
+						<span class="ai-chip">how long does it take to boil an egg</span>
+						<span class="ai-chip">what is the tallest mountain in the world</span>
+					</div>
+					<p class="ai-text" style="margin-top: 12px; font-size: 0.8rem;">
+						Вопросы к базе знаний — на английском: корпус MS MARCO англоязычный.
+					</p>
+				</div>
+			</section>
+		</div>
+	</div>
+
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Александр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA & AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Александр Сиротенко. Все права защищены.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="portfolio.html">Портфолио</a></li>
+					<li><a href="resume.html">Резюме</a></li>
+					<li><a href="docs.html">Документация</a></li>
+					<li><a href="ai.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

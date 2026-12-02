@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<title>Александр Сиротенко — QA Документация &amp; Баг-репорты</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" href="favicon.ico"> 
+	
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+	
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+	
+	<!-- DevResume Theme CSS -->  
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+	
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- Shared page hero (same look as ai.html) -->
+	<link rel="stylesheet" href="assets/css/site-hero.css">
+
+	<style>
+		:root {
+			--hub-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			--hub-mono: 'JetBrains Mono', Consolas, monospace;
+			--hub-bg: #f8fafc;
+			--hub-card-bg: #ffffff;
+			--hub-border: #e2e8f0;
+			--hub-border-active: #2563eb;
+			--hub-text-main: #0f172a;
+			--hub-text-muted: #64748b;
+			--hub-primary: #2563eb;
+			--hub-crit: #dc2626;
+			--hub-crit-bg: #fef2f2;
+			--hub-high: #ea580c;
+			--hub-high-bg: #fff7ed;
+			--hub-med: #d97706;
+			--hub-med-bg: #fffbeb;
+			--hub-success: #16a34a;
+			--hub-success-bg: #f0fdf4;
+		}
+
+		body {
+			font-family: var(--hub-font);
+			background-color: var(--hub-bg);
+			color: var(--hub-text-main);
+			-webkit-font-smoothing: antialiased;
+		}
+
+		.main-wrapper {
+			position: relative;
+			padding-top: 96px;
+			padding-bottom: 80px;
+			background-color: #f1f5f9;
+			overflow: hidden;
+		}
+
+		/* Background Interactive Particle Web Canvas */
+		#particleWebCanvas {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			pointer-events: auto;
+			z-index: 0;
+		}
+
+		.main-wrapper > .container {
+			position: relative;
+			z-index: 1;
+			pointer-events: none;
+		}
+
+		.main-wrapper > .container * {
+			pointer-events: auto;
+		}
+
+		/* Hero Header */
+		.docs-hero {
+			background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+			color: #ffffff;
+			border-radius: 16px;
+			padding: 2.25rem 2rem;
+			box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+			margin-bottom: 1.75rem;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.docs-hero::after {
+			content: '';
+			position: absolute;
+			top: -40px;
+			right: -40px;
+			width: 260px;
+			height: 260px;
+			background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(37, 99, 235, 0) 70%);
+			border-radius: 50%;
+			pointer-events: none;
+		}
+
+		.docs-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			background: rgba(37, 99, 235, 0.2);
+			color: #60a5fa;
+			border: 1px solid rgba(96, 165, 250, 0.3);
+			padding: 4px 12px;
+			border-radius: 9999px;
+			font-size: 0.78rem;
+			font-weight: 700;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			margin-bottom: 0.85rem;
+		}
+
+		.docs-hero h1 {
+			font-size: 1.9rem;
+			font-weight: 800;
+			letter-spacing: -0.02em;
+			margin-bottom: 0.6rem;
+			color: #ffffff;
+		}
+
+		.docs-hero p {
+			font-size: 1rem;
+			color: #94a3b8;
+			max-width: 820px;
+			line-height: 1.55;
+			margin-bottom: 0;
+		}
+
+		/* 3 Primary Tabs Navigation */
+		.tabs-nav-bar {
+			display: flex;
+			background: #ffffff;
+			padding: 6px;
+			border-radius: 12px;
+			border: 1px solid var(--hub-border);
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+			margin-bottom: 1.5rem;
+			gap: 6px;
+		}
+
+		.tab-nav-btn {
+			flex: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 11px 16px;
+			border-radius: 8px;
+			border: none;
+			background: none;
+			font-family: var(--hub-font);
+			font-size: 0.95rem;
+			font-weight: 700;
+			color: #64748b;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+
+		.tab-nav-btn:hover {
+			color: #0f172a;
+			background: #f1f5f9;
+		}
+
+		.tab-nav-btn.active {
+			background: #0f172a;
+			color: #ffffff;
+			box-shadow: 0 3px 10px rgba(15, 23, 42, 0.15);
+		}
+
+		.tab-nav-btn .badge-count {
+			display: inline-block;
+			background: rgba(0, 0, 0, 0.08);
+			padding: 2px 7px;
+			border-radius: 9999px;
+			font-size: 0.75rem;
+		}
+
+		.tab-nav-btn.active .badge-count {
+			background: rgba(255, 255, 255, 0.2);
+			color: #ffffff;
+		}
+
+		/* Main 2-Column Layout (Sidebar list + Detail View) */
+		.doc-showcase-layout {
+			display: grid;
+			grid-template-columns: 360px 1fr;
+			gap: 20px;
+			align-items: start;
+		}
+
+		@media (max-width: 992px) {
+			.doc-showcase-layout {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		/* Left Sidebar - Item List */
+		.sidebar-list {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			max-height: 850px;
+			overflow-y: auto;
+			padding-right: 6px;
+		}
+
+		.sidebar-list::-webkit-scrollbar {
+			width: 5px;
+		}
+		.sidebar-list::-webkit-scrollbar-thumb {
+			background: #cbd5e1;
+			border-radius: 9999px;
+		}
+
+		.sidebar-item {
+			background: #ffffff;
+			border: 1px solid var(--hub-border);
+			border-radius: 10px;
+			padding: 13px 15px;
+			cursor: pointer;
+			transition: all 0.18s ease;
+			position: relative;
+		}
+
+		.sidebar-item:hover {
+			border-color: #94a3b8;
+			transform: translateX(2px);
+			box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+		}
+
+		.sidebar-item.active {
+			border-color: var(--hub-primary);
+			background: #f8faff;
+			box-shadow: 0 4px 14px rgba(37, 99, 235, 0.09);
+		}
+
+		.sidebar-item.active::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: 10px;
+			bottom: 10px;
+			width: 4px;
+			background: var(--hub-primary);
+			border-radius: 0 4px 4px 0;
+		}
+
+		.sidebar-item-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 6px;
+		}
+
+		.sidebar-code {
+			font-family: var(--hub-mono);
+			font-size: 0.78rem;
+			font-weight: 700;
+			color: #475569;
+			background: #f1f5f9;
+			padding: 2px 7px;
+			border-radius: 5px;
+		}
+
+		.sidebar-title {
+			font-size: 0.9rem;
+			font-weight: 600;
+			color: var(--hub-text-main);
+			line-height: 1.35;
+			margin-bottom: 4px;
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+
+		.sidebar-meta {
+			font-size: 0.75rem;
+			color: var(--hub-text-muted);
+		}
+
+		/* Right Detail Container */
+		.detail-sheet {
+			background: #ffffff;
+			border: 1px solid var(--hub-border);
+			border-radius: 14px;
+			box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+			overflow: hidden;
+		}
+
+		/* Header Banner */
+		.sheet-top-header {
+			background: #f8fafc;
+			border-bottom: 1px solid var(--hub-border);
+			padding: 20px 24px;
+		}
+
+		.sheet-meta-tags {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px;
+			margin-bottom: 10px;
+		}
+
+		.tag-pill {
+			font-size: 0.75rem;
+			font-weight: 700;
+			padding: 3px 9px;
+			border-radius: 6px;
+			text-transform: uppercase;
+			letter-spacing: 0.02em;
+		}
+
+		.tag-crit { background: var(--hub-crit-bg); color: var(--hub-crit); border: 1px solid rgba(220, 38, 38, 0.2); }
+		.tag-high { background: var(--hub-high-bg); color: var(--hub-high); border: 1px solid rgba(234, 88, 12, 0.2); }
+		.tag-med { background: var(--hub-med-bg); color: var(--hub-med); border: 1px solid rgba(217, 119, 6, 0.2); }
+		.tag-code { font-family: var(--hub-mono); background: #e2e8f0; color: #1e293b; cursor: pointer; }
+		.tag-code:hover { background: #cbd5e1; }
+		.tag-status { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+		.tag-project { color: #64748b; font-size: 0.82rem; font-weight: 600; }
+
+		.sheet-title {
+			font-size: 1.35rem;
+			font-weight: 800;
+			color: #0f172a;
+			line-height: 1.35;
+			margin: 0;
+		}
+
+		/* Body Content */
+		.sheet-body {
+			padding: 24px;
+		}
+
+		/* Metadata Grid */
+		.meta-meta-table {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 12px;
+			background: #f8fafc;
+			border: 1px solid var(--hub-border);
+			border-radius: 10px;
+			padding: 14px 18px;
+			margin-bottom: 24px;
+		}
+
+		.meta-meta-cell {
+			display: flex;
+			flex-direction: column;
+			gap: 3px;
+		}
+
+		.meta-meta-lbl {
+			font-size: 0.72rem;
+			font-weight: 700;
+			color: #64748b;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+		}
+
+		.meta-meta-val {
+			font-size: 0.88rem;
+			font-weight: 600;
+			color: #0f172a;
+		}
+
+		/* Section Blocks */
+		.sheet-section {
+			margin-bottom: 24px;
+		}
+
+		.sheet-section-title {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 0.95rem;
+			font-weight: 700;
+			color: #0f172a;
+			margin-bottom: 12px;
+			padding-bottom: 6px;
+			border-bottom: 1px solid #f1f5f9;
+		}
+
+		.sheet-section-title i {
+			color: var(--hub-primary);
+		}
+
+		.sheet-desc-text {
+			font-size: 0.94rem;
+			color: #334155;
+			line-height: 1.6;
+			background: #ffffff;
+			padding: 14px 16px;
+			border: 1px solid var(--hub-border);
+			border-radius: 8px;
+		}
+
+		/* Steps list */
+		.meta-steps-list {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.meta-step-row {
+			display: flex;
+			align-items: flex-start;
+			gap: 12px;
+			background: #f8fafc;
+			border: 1px solid var(--hub-border);
+			border-radius: 8px;
+			padding: 10px 14px;
+			font-size: 0.9rem;
+			color: #1e293b;
+			line-height: 1.45;
+		}
+
+		.meta-step-num {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 24px;
+			height: 24px;
+			background: #e2e8f0;
+			color: #334155;
+			font-family: var(--hub-mono);
+			font-size: 0.78rem;
+			font-weight: 700;
+			border-radius: 50%;
+			flex-shrink: 0;
+		}
+
+		/* Results Boxes */
+		.result-box {
+			border-radius: 8px;
+			padding: 14px 16px;
+			font-size: 0.92rem;
+			line-height: 1.55;
+			margin-bottom: 16px;
+		}
+
+		.result-box-actual {
+			background: #fff8f8;
+			border: 1px solid #fecaca;
+			color: #991b1b;
+		}
+
+		.result-box-expected {
+			background: #f0fdf4;
+			border: 1px solid #bbf7d0;
+			color: #166534;
+		}
+
+		.result-box-title {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			font-weight: 700;
+			font-size: 0.85rem;
+			text-transform: uppercase;
+			letter-spacing: 0.03em;
+			margin-bottom: 6px;
+		}
+
+		/* Readable report text: short paragraphs + highlighted technical tokens */
+		.rich-text p {
+			margin: 0 0 10px;
+		}
+		.rich-text p:last-child {
+			margin-bottom: 0;
+		}
+		.rich-code {
+			font-family: var(--hub-mono);
+			font-size: 0.86em;
+			line-height: 1.2;
+			padding: 1px 5px;
+			border-radius: 4px;
+			border: 1px solid transparent;
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+		.rich-addr { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+		.rich-trace { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+		.rich-endpoint { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+		.rich-kv { background: #f0fdfa; color: #0f766e; border-color: #ccfbf1; }
+		.rich-status { background: #fef2f2; color: #b91c1c; border-color: #fecaca; font-weight: 600; }
+		.rich-domain { background: #f8fafc; color: #334155; border-color: #e2e8f0; }
+		.rich-time { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+		.rich-quote {
+			background: #fffbeb;
+			color: #92400e;
+			border-color: #fde68a;
+			font-family: inherit;
+			font-style: italic;
+		}
+		.result-box .rich-text { color: inherit; }
+
+		/* Evidence Attachment */
+		.evidence-card {
+			background: #f8fafc;
+			border: 1px solid var(--hub-border);
+			border-radius: 10px;
+			padding: 16px;
+		}
+
+		.evidence-img-wrap {
+			background: #0f172a;
+			border-radius: 8px;
+			overflow: hidden;
+			text-align: center;
+			margin-bottom: 8px;
+		}
+
+		.evidence-img {
+			max-width: 100%;
+			max-height: 520px;
+			object-fit: contain;
+			cursor: pointer;
+		}
+
+		.evidence-video-wrap {
+			background: #0f172a;
+			border-radius: 8px;
+			overflow: hidden;
+			text-align: center;
+			margin-bottom: 10px;
+		}
+
+		.evidence-video {
+			display: block;
+			width: 100%;
+			max-height: 520px;
+			object-fit: contain;
+		}
+
+		.evidence-caption {
+			font-size: 0.82rem;
+			color: #64748b;
+			margin-bottom: 0;
+		}
+
+		/* Test case card (Qase-style, separate from bug reports) */
+		.case-card {
+			background: #ffffff;
+		}
+
+		.case-card__head {
+			background: #f8fafc;
+			border-bottom: 1px solid var(--hub-border);
+			padding: 20px 24px;
+		}
+
+		.case-card__meta {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 10px;
+			margin-bottom: 10px;
+		}
+
+		.case-card__code {
+			font-family: var(--hub-mono);
+			font-size: 0.78rem;
+			font-weight: 700;
+			color: #1e293b;
+			background: #e2e8f0;
+			border-radius: 6px;
+			padding: 3px 9px;
+			cursor: pointer;
+		}
+
+		.case-card__code:hover { background: #cbd5e1; }
+
+		.case-card__suite {
+			font-size: 0.82rem;
+			font-weight: 600;
+			color: #64748b;
+		}
+
+		.case-card__title {
+			font-size: 1.35rem;
+			font-weight: 800;
+			color: #0f172a;
+			line-height: 1.35;
+			margin: 0;
+		}
+
+		.case-meta {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+			gap: 12px;
+			padding: 16px 24px;
+			border-bottom: 1px solid var(--hub-border);
+		}
+
+		.case-meta__cell {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+		}
+
+		.case-meta__lbl {
+			font-size: 0.72rem;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			color: #64748b;
+		}
+
+		.case-meta__val {
+			font-size: 0.9rem;
+			font-weight: 700;
+			color: #1e293b;
+		}
+
+		.case-card__body { padding: 24px; }
+
+		.case-block { margin-bottom: 22px; }
+		.case-block:last-child { margin-bottom: 0; }
+
+		.case-block__title {
+			font-size: 0.78rem;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: #64748b;
+			margin-bottom: 8px;
+		}
+
+		.case-block__body {
+			font-size: 0.92rem;
+			line-height: 1.65;
+			color: #1e293b;
+		}
+
+		.case-steps {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 0.9rem;
+		}
+
+		.case-steps th {
+			text-align: left;
+			font-size: 0.72rem;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			color: #64748b;
+			background: #f8fafc;
+			border-bottom: 1px solid var(--hub-border);
+			padding: 8px 10px;
+		}
+
+		.case-steps td {
+			vertical-align: top;
+			border-bottom: 1px solid var(--hub-border);
+			padding: 10px;
+			color: #1e293b;
+			line-height: 1.6;
+		}
+
+		.case-steps__num {
+			width: 36px;
+			text-align: center;
+			font-family: var(--hub-mono);
+			color: #64748b;
+		}
+
+		/* Toast */
+		.hub-toast {
+			position: fixed;
+			bottom: 24px;
+			right: 24px;
+			background: #0f172a;
+			color: #ffffff;
+			padding: 10px 18px;
+			border-radius: 8px;
+			font-size: 0.85rem;
+			font-weight: 600;
+			box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+			opacity: 0;
+			transform: translateY(10px);
+			transition: all 0.25s ease;
+			pointer-events: none;
+			z-index: 9999;
+		}
+		.hub-toast.show {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	</style>
+</head>
+<body>
+	<!-- ===== Global Site Navigation ===== -->
+	<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Александр Сиротенко</div>
+					<div class="site-nav__role">Lead QA & AI Автоматизация</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index.html" class="site-nav__link">Главная</a></li>
+				<li><a href="portfolio.html" class="site-nav__link">Портфолио</a></li>
+				<li><a href="resume.html" class="site-nav__link">Резюме</a></li>
+				<li><a href="docs.html" class="site-nav__link active">Документация</a></li>
+				<li><a href="ai.html" class="site-nav__link">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="docs-en.html" class="lang-btn ">EN</a>
+					<a href="docs.html" class="lang-btn active">RU</a>
+					<a href="docs-ua.html" class="lang-btn ">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Toggle Menu">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<div class="main-wrapper">
+		<!-- Animated interactive particle web canvas -->
+		<canvas id="particleWebCanvas"></canvas>
+		<div class="container">
+			<!-- Hero Section -->
+			<header class="page-hero">
+				<div class="page-hero__inner">
+					<div class="page-hero__eyebrow">
+						<span class="page-hero__dot"></span>
+						Производственная QA Документация
+					</div>
+					<h1 class="page-hero__title">Баг-репорты &amp; QA Артефакты</h1>
+					<p class="page-hero__lead">Дефекты из продакшена и dev-окружений Web3, FinTech и крипто-процессинга. Шаги воспроизведения, окружение, логи и фактические результаты.</p>
+				</div>
+			</header>
+
+			<!-- 3 Primary Tabs Navigation -->
+			<div class="tabs-nav-bar">
+				<button class="tab-nav-btn active" id="tabBtnBugs" data-target="sectionBugs">
+					<i class="fas fa-bug"></i> Баг-репорты <span class="badge-count">10</span>
+				</button>
+				<button class="tab-nav-btn" id="tabBtnCases" data-target="sectionCases">
+					<i class="fas fa-clipboard-check"></i> Тест-кейсы <span class="badge-count">10</span>
+				</button>
+				<button class="tab-nav-btn" id="tabBtnPlans" data-target="sectionPlans">
+					<i class="fas fa-tasks"></i> Тест-планы <span class="badge-count">1</span>
+				</button>
+			</div>
+
+			<!-- Section: BUG REPORTS -->
+			<div class="tab-content-pane" id="sectionBugs">
+				<div class="doc-showcase-layout">
+					<!-- Left List -->
+					<div class="sidebar-list" id="bugsList">
+						
+						<div class="sidebar-item active" data-index="0">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-286</span>
+								<span class="tag-pill tag-high">Высокий</span>
+							</div>
+							<div class="sidebar-title">[WAL-38] Кошелёк отклоняет все новые свопы с WALLET_EXECUTION_BUSY, хотя ничего не выполняется</div>
+							<div class="sidebar-meta">RYO Digital • Web3 Wallet</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="1">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-139</span>
+								<span class="tag-pill tag-crit">Критический</span>
+							</div>
+							<div class="sidebar-title">[POS-41] Открытие LIVE-позиции на ETH (Base) падает с 503 UPSTREAM_UNAVAILABLE «Wallet operations are temporarily unavailable»</div>
+							<div class="sidebar-meta">RYO Digital • Positions Trading</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="2">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-141</span>
+								<span class="tag-pill tag-high">Высокий</span>
+							</div>
+							<div class="sidebar-title">[POS-42] current_price открытых позиций никогда не обновляется — TP/SL не могут сработать</div>
+							<div class="sidebar-meta">RYO Digital • Positions Trading</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="3">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-282</span>
+								<span class="tag-pill tag-high">Высокий</span>
+							</div>
+							<div class="sidebar-title">[MKT-49] Ценовые данные периодически недоступны: открытые позиции показывают «Price unavailable + last known», новые позиции не открываются</div>
+							<div class="sidebar-meta">RYO Digital • Market Data / Positions</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="4">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-366</span>
+								<span class="tag-pill tag-med">Средний</span>
+							</div>
+							<div class="sidebar-title">[INF-51] Отмена зависшего pending-действия возвращает 404, а диалог прыгает</div>
+							<div class="sidebar-meta">RYO Digital • Chat / Pending Wallet Actions</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="5">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-359</span>
+								<span class="tag-pill tag-crit">Критический</span>
+							</div>
+							<div class="sidebar-title">[Security][CHT] Отсутствует проверка владельца — можно отправлять сообщения в чужую беседу</div>
+							<div class="sidebar-meta">RYO Digital • Chat Backend</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="6">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">BUG-LUNU-01</span>
+								<span class="tag-pill tag-crit">Критический</span>
+							</div>
+							<div class="sidebar-title">payment-invoices: Инвойс ожидает полный таймаут (5-10 ч) при отсутствии депозита</div>
+							<div class="sidebar-meta">Lunu.io • Invoicing Gateway</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="7">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">BUG-LUNU-02</span>
+								<span class="tag-pill tag-crit">Критический</span>
+							</div>
+							<div class="sidebar-title">Polygon RPC: Сбой десериализации DeserError на BlockTransactions из-за EIP-4844</div>
+							<div class="sidebar-meta">Lunu.io • Ingestion Service</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="8">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">BUG-LUNU-03</span>
+								<span class="tag-pill tag-crit">Критический</span>
+							</div>
+							<div class="sidebar-title">C2F: Процессинг не останавливает поиск транзакций при отказе Travel Rule</div>
+							<div class="sidebar-meta">Lunu.io • Processing & Compliance</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="9">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">BUG-LUNU-04</span>
+								<span class="tag-pill tag-crit">Критический</span>
+							</div>
+							<div class="sidebar-title">C2F: GetInvoice возвращает 500 после колбэка от oracle-pool</div>
+							<div class="sidebar-meta">Lunu.io • Invoicing API</div>
+						</div>
+						
+					</div>
+
+					<!-- Right Detail Sheet -->
+					<div class="detail-sheet" id="bugDetailSheet">
+						<!-- Content rendered via JS -->
+					</div>
+				</div>
+			</div>
+
+			<!-- Section: TEST CASES -->
+			<div class="tab-content-pane" id="sectionCases" style="display: none;">
+				<div class="doc-showcase-layout">
+					<div class="sidebar-list" id="casesList">
+						
+						<div class="sidebar-item active" data-index="0">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-80</span>
+							</div>
+							<div class="sidebar-title">[POS-F01][POS-TC-001] Вкладки Open/Closed/All переключают видимый набор строк</div>
+							<div class="sidebar-meta">POS-F01 — Блоттер</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="1">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-85</span>
+							</div>
+							<div class="sidebar-title">[POS-F02][POS-TC-006] Подтверждение превью открывает позицию с подтверждающей полосой</div>
+							<div class="sidebar-meta">POS-F02 — Открытие позиции</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="2">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-403</span>
+							</div>
+							<div class="sidebar-title">[POS-F02][POS-TC-020] Открытие Live-позиции на Base через сценарий в чате</div>
+							<div class="sidebar-meta">POS-F02 — Открытие позиции</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="3">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-405</span>
+							</div>
+							<div class="sidebar-title">[POS-F02][POS-TC-022] Открытие Live-позиции на BNB Chain через сценарий в чате</div>
+							<div class="sidebar-meta">POS-F02 — Открытие позиции</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="4">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-381</span>
+							</div>
+							<div class="sidebar-title">[SWP-F02][SWP-TC-017] Очередь кошелька сериализует подтверждения, второй параллельный свап корректно истекает без дедлока</div>
+							<div class="sidebar-meta">SWP-F02 — Безопасность выполнения</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="5">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-168</span>
+							</div>
+							<div class="sidebar-title">[WAL-F02][WAL-TC-010] Адрес депозита одинаков для всех поддерживаемых сетей</div>
+							<div class="sidebar-meta">WAL-F02 — Депозит и отображение</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="6">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-99</span>
+							</div>
+							<div class="sidebar-title">[WAL-F02][WAL-TC-007] Свап из пустого кошелька отклоняется с подсказкой пополнить баланс</div>
+							<div class="sidebar-meta">WAL-F02 — Депозит и отображение</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="7">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-264</span>
+							</div>
+							<div class="sidebar-title">[MCP-F07][MCP-TC-011] initialize и tools/list возвращают ровно 6 задокументированных инструментов</div>
+							<div class="sidebar-meta">MCP-F07 — Протокол, авторизация и лимиты</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="8">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-265</span>
+							</div>
+							<div class="sidebar-title">[MCP-F07][MCP-TC-012] Неизвестный инструмент и ошибки инструментов возвращают корректные ошибки</div>
+							<div class="sidebar-meta">MCP-F07 — Протокол, авторизация и лимиты</div>
+						</div>
+						
+						<div class="sidebar-item " data-index="9">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">RYO-267</span>
+							</div>
+							<div class="sidebar-title">[MCP-F07][MCP-TC-014] Запросы без валидного bearer-ключа отклоняются</div>
+							<div class="sidebar-meta">MCP-F07 — Протокол, авторизация и лимиты</div>
+						</div>
+						
+					</div>
+					<div class="detail-sheet" id="caseDetailSheet">
+						<!-- Rendered via JS -->
+					</div>
+				</div>
+			</div>
+
+			<!-- Section: TEST PLANS -->
+			<div class="tab-content-pane" id="sectionPlans" style="display: none;">
+				<div class="doc-showcase-layout">
+					<div class="sidebar-list" id="plansList">
+						
+						<div class="sidebar-item active" data-index="0">
+							<div class="sidebar-item-header">
+								<span class="sidebar-code">PLAN-LUNU-01</span>
+								<span class="tag-pill tag-crit">Critical</span>
+							</div>
+							<div class="sidebar-title">Комплексный тест-план приемочного тестирования интеграции Lunu Crypto Gateway &amp; Web3 POS в кассовые системы</div>
+							<div class="sidebar-meta">Lunu.io • Master Test Plan</div>
+						</div>
+						
+					</div>
+					<div class="detail-sheet" id="planDetailSheet">
+						<!-- Rendered via JS -->
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<!-- Toast -->
+	<div class="hub-toast" id="toastMsg">Скопировано в буфер!</div>
+
+	<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Александр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">Lead QA & AI Automation Engineer</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Александр Сиротенко. Все права защищены.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="portfolio.html">Портфолио</a></li>
+					<li><a href="resume.html">Резюме</a></li>
+					<li><a href="docs.html">Документация</a></li>
+					<li><a href="ai.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		const HUB_DATA = {"html_lang": "ru", "doc_title": "Александр Сиротенко — QA Документация & Баг-репорты", "nav_brand_name": "Александр Сиротенко", "nav_brand_role": "Lead QA & AI Автоматизация", "nav_home": "Главная", "nav_portfolio": "Портфолио", "nav_resume": "Резюме", "nav_docs": "Документация", "nav_ai": "AI", "link_home": "index.html", "link_portfolio": "portfolio.html", "link_resume": "resume.html", "link_docs": "docs.html", "link_ai": "ai.html", "hero_badge": "Производственная QA Документация", "hero_title": "Баг-репорты & QA Артефакты", "hero_desc": "Дефекты из продакшена и dev-окружений Web3, FinTech и крипто-процессинга. Шаги воспроизведения, окружение, логи и фактические результаты.", "tab_bugs": "Баг-репорты", "tab_cases": "Тест-кейсы", "tab_plans": "Тест-планы", "lbl_severity": "Серьёзность", "lbl_priority": "Приоритет", "lbl_status": "Статус", "lbl_env": "Окружение", "lbl_description": "Описание проблемы", "lbl_steps": "Шаги воспроизведения", "lbl_actual": "Фактический результат", "lbl_expected": "Ожидаемый результат", "lbl_preconditions": "Предусловия", "lbl_case_description": "Описание", "lbl_case_steps": "Шаги", "lbl_case_step": "Шаг", "lbl_step_expected": "Ожидаемый результат", "lbl_evidence": "Вложения & Подтверждения", "lbl_copy_id": "Копировать ID", "lbl_copied": "Скопировано в буфер!", "footer_rights": "Все права защищены.", "bugs": [{"id": "bug-ryo-286", "code": "RYO-286", "project": "RYO Digital • Web3 Wallet", "title": "[WAL-38] Кошелёк отклоняет все новые свопы с WALLET_EXECUTION_BUSY, хотя ничего не выполняется", "severity": "Высокий", "priority": "Высокий", "status": "Backlog", "env": "dev / wallet / swaps (BSC)", "badge_cls": "badge-high", "description": "Каждое «Approve & swap» отклоняется бэкендом с HTTP 409 WALLET_EXECUTION_BUSY: «Another transaction from this wallet is still processing. Wait for its confirmation.» — хотя на самом деле ничего не выполняется. Кошелёк больше не может выполнить ни одну транзакцию, пока блокировка не будет снята.", "steps": ["На Dev открыть чат агента в режиме Live с кошельком, где есть исполняемый баланс (USDT на BSC).", "Попросить агента обменять 0.8 USDT на BNB в BSC и дождаться карточки котировки свопа.", "Нажать Approve & swap на карточке.", "Повторить своп с новой котировкой несколько раз."], "actual": "Каждое одобрение возвращает HTTP 409 WALLET_EXECUTION_BUSY (примеры trace id: 5b376cd3b5f64bd6afb347e62afcff4f, a0a6c3120f4745e98742cbb091d98e18). На самом деле ничего не выполняется: GET /api/wallet/job/active возвращает {\"job\":null}, и в кошельке нет ожидающей on-chain транзакции (eth_getTransactionCount pending == latest == 3 на блоке 125077947). Неудачные попытки пишутся в Task Log как «expired» с вводящей в заблуждение причиной «Approval window elapsed before execution» и tx_hash null. 3 из 3 попыток провалились одинаково.", "expected": "Пока транзакция реально не выполняется в сети или в очереди задач, новые одобрения свопов должны проходить проверку и отправляться на исполнение без ложных 409 WALLET_EXECUTION_BUSY. Застарелая или незавершённая задача не должна навсегда блокировать кошелёк: проверка должна сверяться с on-chain состоянием — нет ожидающей транзакции, значит кошелёк не занят.", "image": "assets/images/ryo-286.png", "image_caption": "RYO-286: состояние чата после ошибки 409 Conflict", "rich": {"description": "<p>Каждое <code class=\"rich-code rich-quote\">«Approve &amp; swap»</code> отклоняется бэкендом с <code class=\"rich-code rich-status\">HTTP 409</code> WALLET_EXECUTION_BUSY: <code class=\"rich-code rich-quote\">«Another transaction from this wallet is still processing. Wait for its confirmation.»</code> — хотя на самом деле ничего не выполняется. Кошелёк больше не может выполнить ни одну транзакцию, пока блокировка не будет снята.</p>", "actual": "<p>Каждое одобрение возвращает <code class=\"rich-code rich-status\">HTTP 409</code> WALLET_EXECUTION_BUSY (примеры trace id: <code class=\"rich-code rich-trace\">5b376cd3b5f64bd6afb347e62afcff4f</code>, <code class=\"rich-code rich-trace\">a0a6c3120f4745e98742cbb091d98e18</code>). На самом деле ничего не выполняется: GET <code class=\"rich-code rich-endpoint\">/api/wallet/job/active</code> возвращает {<code class=\"rich-code rich-quote\">&quot;job&quot;</code>:null}, и в кошельке нет ожидающей on-chain транзакции (eth_getTransactionCount pending == latest == 3 на блоке 125077947).</p><p>Неудачные попытки пишутся в Task Log как <code class=\"rich-code rich-quote\">«expired»</code> с вводящей в заблуждение причиной <code class=\"rich-code rich-quote\">«Approval window elapsed before execution»</code> и tx_hash null. 3 из 3 попыток провалились одинаково.</p>", "expected": "<p>Пока транзакция реально не выполняется в сети или в очереди задач, новые одобрения свопов должны проходить проверку и отправляться на исполнение без ложных <code class=\"rich-code rich-status\">409</code> WALLET_EXECUTION_BUSY. Застарелая или незавершённая задача не должна навсегда блокировать кошелёк: проверка должна сверяться с on-chain состоянием — нет ожидающей транзакции, значит кошелёк не занят.</p>", "preconditions": "", "steps": ["На Dev открыть чат агента в режиме Live с кошельком, где есть исполняемый баланс (USDT на BSC).", "Попросить агента обменять 0.8 USDT на BNB в BSC и дождаться карточки котировки свопа.", "Нажать Approve &amp; swap на карточке.", "Повторить своп с новой котировкой несколько раз."], "image_caption": "RYO-286: состояние чата после ошибки <code class=\"rich-code rich-status\">409</code> Conflict"}}, {"id": "bug-ryo-139", "code": "RYO-139", "project": "RYO Digital • Positions Trading", "title": "[POS-41] Открытие LIVE-позиции на ETH (Base) падает с 503 UPSTREAM_UNAVAILABLE «Wallet operations are temporarily unavailable»", "severity": "Критический", "priority": "Высокий", "status": "Готово к релизу", "env": "prod / dev / live positions / ETH (Base)", "badge_cls": "badge-crit", "description": "При одобрении LIVE-позиции ETH на Base POST /api/trade/open возвращает 503 UPSTREAM_UNAVAILABLE с сообщением «Wallet operations are temporarily unavailable. Please contact support.». Позиция не создаётся, ошибка отображается прямо на карточке. Аналогичный 503 наблюдался при одобрении другой LIVE-карточки (APEPE, Polygon) в той же сессии.", "steps": ["Войти в app.ryochan.com в Live-режиме.", "В чате запросить: open a live position: buy ETH on the Base chain with 2 USDT, stop-loss -1%, take-profit +0.1%.", "Нажать Approve & open на карточке «Buy ETH $2.00».", "Наблюдать ошибку после одобрения."], "actual": "POST /api/trade/open возвращает 503 UPSTREAM_UNAVAILABLE (trace_id fde8417352f549f3b67dac0bc8248626) для ETH/Base с amount_usd=2; позиция не открывается. Повторная проверка на dev 17 ноября 2026: воспроизвести исторический 503 не удалось — сначала был запрошен funding Polygon→Base, затем новая карточка была одобрена: Taking Entry… → entry hash 0x2ec955b5… → Buy confirmed / Opening position… → Position opened. Одна позиция, SL/TP активны, после перезагрузки без дублей.", "expected": "После одобрения LIVE-позиция должна открываться при достаточном балансе ($2.70 было достаточно для ордера $2.00). Исторический 503 не должен блокировать открытие; после перезагрузки результат должен сохраняться без повторной отправки.", "image": "assets/images/ryo_139.png", "image_caption": "RYO-139: карточка LIVE-позиции с ошибкой 503 UPSTREAM_UNAVAILABLE", "rich": {"description": "<p>При одобрении LIVE-позиции ETH на Base POST <code class=\"rich-code rich-endpoint\">/api/trade/open</code> возвращает <code class=\"rich-code rich-status\">503</code> UPSTREAM_UNAVAILABLE с сообщением <code class=\"rich-code rich-quote\">«Wallet operations are temporarily unavailable. Please contact support.»</code>. Позиция не создаётся, ошибка отображается прямо на карточке.</p><p>Аналогичный <code class=\"rich-code rich-status\">503</code> наблюдался при одобрении другой LIVE-карточки (APEPE, Polygon) в той же сессии.</p>", "actual": "<p>POST <code class=\"rich-code rich-endpoint\">/api/trade/open</code> возвращает <code class=\"rich-code rich-status\">503</code> UPSTREAM_UNAVAILABLE (<code class=\"rich-code rich-trace\">trace_id fde8417352f549f3b67dac0bc8248626</code>) для ETH/Base с <code class=\"rich-code rich-kv\">amount_usd=2</code>; позиция не открывается. Повторная проверка на dev 17 ноября 2026: воспроизвести исторический <code class=\"rich-code rich-status\">503</code> не удалось — сначала был запрошен funding Polygon→Base, затем новая карточка была одобрена: Taking Entry… → entry hash <code class=\"rich-code rich-addr\">0x2ec955b5…</code> → Buy confirmed / Opening position… → Position opened.</p><p>Одна позиция, SL/TP активны, после перезагрузки без дублей.</p>", "expected": "<p>После одобрения LIVE-позиция должна открываться при достаточном балансе ($2.70 было достаточно для ордера $2.00). Исторический <code class=\"rich-code rich-status\">503</code> не должен блокировать открытие; после перезагрузки результат должен сохраняться без повторной отправки.</p>", "preconditions": "", "steps": ["Войти в <code class=\"rich-code rich-domain\">app.ryochan.com</code> в Live-режиме.", "В чате запросить: open a live position: buy ETH on the Base chain with 2 USDT, stop-loss -1%, take-profit +0.1%.", "Нажать Approve &amp; open на карточке <code class=\"rich-code rich-quote\">«Buy ETH $2.00»</code>.", "Наблюдать ошибку после одобрения."], "image_caption": "RYO-139: карточка LIVE-позиции с ошибкой <code class=\"rich-code rich-status\">503</code> UPSTREAM_UNAVAILABLE"}}, {"id": "bug-ryo-141", "code": "RYO-141", "project": "RYO Digital • Positions Trading", "title": "[POS-42] current_price открытых позиций никогда не обновляется — TP/SL не могут сработать", "severity": "Высокий", "priority": "Высокий", "status": "Готово к релизу", "env": "prod / dev / positions / market data", "badge_cls": "badge-high", "description": "На странице Positions открытые позиции показывают ENTRY == MARK, а UNREAL. PNL — 0.00 / 0.00%. API /api/positions?status=open возвращает current_price, равный entry_price, для всех позиций. Реальный PnL не рассчитывается, поэтому take-profit и stop-loss никогда не срабатывают, а еженедельные квесты Green Week и Sharpshooter Week невозможны.", "steps": ["Открыть страницу Positions с открытыми позициями (например, 23 позиции ETH/BNB на тестовом аккаунте).", "Сравнить колонки ENTRY и MARK или проверить current_price через GET /api/positions?status=open.", "Обновить страницу и подождать 20–60 секунд, затем повторно проверить current_price.", "Сравнить MARK с реальной рыночной ценой актива."], "actual": "current_price остаётся равным entry_price для всех 23/23 открытых позиций (два снимка API с интервалом 20–30 секунд не показали изменений). Закрытые позиции тоже имеют current_price = entry_price и pnl_usd = 0. Повторная проверка на dev 9 октября 2026: для стандартных позиций исправлено — ETH/BSC MARK изменился 2496.334 → 2496.020 за 150 с, price_stale=false, unrealized_pnl пересчитан; закрытые строки содержат exit_price, pnl_usd и причины sl_hit / tp_hit / limit. POL на Polygon на dev не проверялся — на тестовых аккаунтах такой позиции нет.", "expected": "current_price-open позиций должен регулярно обновляться из рыночного фида. Реализованный и нереализованный PnL должны соответствовать реальной цене, а TP/SL должны срабатывать при её пересечении.", "image": "assets/images/ryo_141.png", "image_caption": "RYO-141: таблица позиций — ENTRY == MARK, PnL 0.00", "rich": {"description": "<p>На странице Positions открытые позиции показывают ENTRY == MARK, а UNREAL. PNL — 0.00 / 0.00%.</p><p>API <code class=\"rich-code rich-endpoint\">/api/positions</code>?<code class=\"rich-code rich-kv\">status=open</code> возвращает current_price, равный entry_price, для всех позиций. Реальный PnL не рассчитывается, поэтому take-profit и stop-loss никогда не срабатывают, а еженедельные квесты Green Week и Sharpshooter Week невозможны.</p>", "actual": "<p>current_price остаётся равным entry_price для всех 23/23 открытых позиций (два снимка API с интервалом 20–30 секунд не показали изменений). Закрытые позиции тоже имеют current_price = entry_price и pnl_usd = 0.</p><p>Повторная проверка на dev 9 октября 2026: для стандартных позиций исправлено — ETH/BSC MARK изменился 2496.334 → 2496.020 за 150 с, <code class=\"rich-code rich-kv\">price_stale=false</code>, unrealized_pnl пересчитан; закрытые строки содержат exit_price, pnl_usd и причины sl_hit / tp_hit / limit. POL на Polygon на dev не проверялся — на тестовых аккаунтах такой позиции нет.</p>", "expected": "<p>current_price-open позиций должен регулярно обновляться из рыночного фида. Реализованный и нереализованный PnL должны соответствовать реальной цене, а TP/SL должны срабатывать при её пересечении.</p>", "preconditions": "", "steps": ["Открыть страницу Positions с открытыми позициями (например, 23 позиции ETH/BNB на тестовом аккаунте).", "Сравнить колонки ENTRY и MARK или проверить current_price через GET <code class=\"rich-code rich-endpoint\">/api/positions</code>?<code class=\"rich-code rich-kv\">status=open</code>.", "Обновить страницу и подождать 20–60 секунд, затем повторно проверить current_price.", "Сравнить MARK с реальной рыночной ценой актива."], "image_caption": "RYO-141: таблица позиций — ENTRY == MARK, PnL 0.00"}}, {"id": "bug-ryo-282", "code": "RYO-282", "project": "RYO Digital • Market Data / Positions", "title": "[MKT-49] Ценовые данные периодически недоступны: открытые позиции показывают «Price unavailable + last known», новые позиции не открываются", "severity": "Высокий", "priority": "Наивысший", "status": "Готово к релизу", "env": "dev / market data / positions (BSC, Base, Ethereum, Polygon)", "badge_cls": "badge-high", "description": "Ценовой фид периодически недоступен: в открытых позициях POL на Polygon колонка MARK показывает «Price unavailable + last known», а UNREAL. PNL — прочерк. API /api/positions возвращает price_stale=true для всех открытых позиций, а для POL current_price равен entry_price. Построение торгового плана (build_trade_setup) падает с «live pricing wasn't available», поэтому позиция из чата не открывается: POST /api/trade/open возвращает 202 pending, но одобрение не завершается и новой позиции нет.", "steps": ["На dev войти под аккаунтом с открытыми позициями и открыть /app/positions.", "Проверить колонки MARK и UNREAL. PNL, например для позиций POL LONG на Polygon.", "В чате запросить открытие позиции: open long bnb bsc 2 USD, TP +2%, SL -1%, одобрить карточку и наблюдать /api/trade/open.", "Загрузить /api/positions?status=open и проверить current_price, price_stale и unrealized_pnl_usd."], "actual": "Открытые позиции POL показывают MARK «Price unavailable + last known» и прочерк вместо PnL; /api/positions возвращает price_stale=true для всех позиций, для POL current_price=entry_price и unrealized_pnl_usd=null. build_trade_setup повторно падает с «live pricing wasn't available» (BNB/BSC — 12:43, 12:46, 12:49, 12:50, 29.09.2026). POST /api/trade/open возвращает 202 с state pending, но /api/trade/open/approvals/{id} остаётся pending, /api/wallet/job/active возвращает null и новая позиция не появляется. Повторная проверка на dev 20 октября 2026: исторический сбой не воспроизвёлся — исправления свежести котировки BNB и POL identity уже в develop; LIVE-позиция BNB/BSC $2 открылась (28526bf0…, tx 0xca7598bd…), price_stale=false, PnL обновляется.", "expected": "Открытые позиции должны показывать актуальную живую цену и unrealized PnL вместо «Price unavailable / last known / прочерк». Ценовой фид должен отдавать свежие цены для всех сетей (BSC, Base, Ethereum, Polygon), чтобы build_trade_setup не падал. Одобренная позиция должна открываться: после HTTP 202 одобрение завершается, job выполняется и в /api/positions появляется новая запись.", "image": "assets/images/ryo-282.png", "image_caption": "RYO-282: таблица открытых позиций — MARK «Price unavailable + last known», UNREAL. PNL — прочерк", "rich": {"description": "<p>Ценовой фид периодически недоступен: в открытых позициях POL на Polygon колонка MARK показывает <code class=\"rich-code rich-quote\">«Price unavailable + last known»</code>, а UNREAL. PNL — прочерк.</p><p>API <code class=\"rich-code rich-endpoint\">/api/positions</code> возвращает <code class=\"rich-code rich-kv\">price_stale=true</code> для всех открытых позиций, а для POL current_price равен entry_price. Построение торгового плана (build_trade_setup) падает с <code class=\"rich-code rich-quote\">«live pricing wasn&#x27;t available»</code>, поэтому позиция из чата не открывается: POST <code class=\"rich-code rich-endpoint\">/api/trade/open</code> возвращает <code class=\"rich-code rich-status\">202</code> pending, но одобрение не завершается и новой позиции нет.</p>", "actual": "<p>Открытые позиции POL показывают MARK <code class=\"rich-code rich-quote\">«Price unavailable + last known»</code> и прочерк вместо PnL; <code class=\"rich-code rich-endpoint\">/api/positions</code> возвращает <code class=\"rich-code rich-kv\">price_stale=true</code> для всех позиций, для POL <code class=\"rich-code rich-kv\">current_price=entry_price</code> и <code class=\"rich-code rich-kv\">unrealized_pnl_usd=null</code>. build_trade_setup повторно падает с <code class=\"rich-code rich-quote\">«live pricing wasn&#x27;t available»</code> (BNB/BSC — <code class=\"rich-code rich-time\">12:43</code>, <code class=\"rich-code rich-time\">12:46</code>, <code class=\"rich-code rich-time\">12:49</code>, <code class=\"rich-code rich-time\">12:50</code>, <code class=\"rich-code rich-time\">29.09.2026</code>). POST <code class=\"rich-code rich-endpoint\">/api/trade/open</code> возвращает <code class=\"rich-code rich-status\">202</code> с state pending, но <code class=\"rich-code rich-endpoint\">/api/trade/open/approvals/{id}</code> остаётся pending, <code class=\"rich-code rich-endpoint\">/api/wallet/job/active</code> возвращает null и новая позиция не появляется.</p><p>Повторная проверка на dev 20 октября 2026: исторический сбой не воспроизвёлся — исправления свежести котировки BNB и POL identity уже в develop; LIVE-позиция BNB/BSC $2 открылась (<code class=\"rich-code rich-trace\">28526bf0…</code>, tx <code class=\"rich-code rich-addr\">0xca7598bd…</code>), <code class=\"rich-code rich-kv\">price_stale=false</code>, PnL обновляется.</p>", "expected": "<p>Открытые позиции должны показывать актуальную живую цену и unrealized PnL вместо <code class=\"rich-code rich-quote\">«Price unavailable / last known / прочерк»</code>. Ценовой фид должен отдавать свежие цены для всех сетей (BSC, Base, Ethereum, Polygon), чтобы build_trade_setup не падал.</p><p>Одобренная позиция должна открываться: после <code class=\"rich-code rich-status\">HTTP 202</code> одобрение завершается, job выполняется и в <code class=\"rich-code rich-endpoint\">/api/positions</code> появляется новая запись.</p>", "preconditions": "", "steps": ["На dev войти под аккаунтом с открытыми позициями и открыть /app/positions.", "Проверить колонки MARK и UNREAL. PNL, например для позиций POL LONG на Polygon.", "В чате запросить открытие позиции: open long bnb bsc 2 USD, TP +2%, SL -1%, одобрить карточку и наблюдать <code class=\"rich-code rich-endpoint\">/api/trade/open.</code>", "Загрузить <code class=\"rich-code rich-endpoint\">/api/positions</code>?<code class=\"rich-code rich-kv\">status=open</code> и проверить current_price, price_stale и unrealized_pnl_usd."], "image_caption": "RYO-282: таблица открытых позиций — MARK <code class=\"rich-code rich-quote\">«Price unavailable + last known»</code>, UNREAL. PNL — прочерк"}}, {"id": "bug-ryo-366", "code": "RYO-366", "project": "RYO Digital • Chat / Pending Wallet Actions", "title": "[INF-51] Отмена зависшего pending-действия возвращает 404, а диалог прыгает", "severity": "Средний", "priority": "Средний", "status": "Backlog", "env": "dev / chat / pending wallet actions (Ethereum)", "badge_cls": "badge-high", "description": "В панели Pending wallet actions зависшее действие (Ethereum · Position sell) нельзя ни отменить, ни корректно закрыть. Каждый клик проверки отмены отправляет GET /api/executions/exit:{id}/cancellation, получает 404 «This transaction could not be found», после чего диалог показывает общее «Something went wrong. Please try again.» и прыгает по экрану. Пока действие висит, агент блокирует новые операции в этой сети.", "steps": ["На dev открыть чат под Live-аккаунтом, у которого в Pending wallet actions висит действие (например, Ethereum · Position sell).", "Открыть панель Pending wallet actions.", "Нажать Review pending attempt на зависшем действии.", "Дождаться детального вида и повторить проверку отмены (Check cancellation again) несколько раз."], "actual": "Каждая попытка отправляет GET /api/executions/exit:3dd98193-c89c-4005-a12c-3d549e4a1362/cancellation и получает 404 с телом {\"message\":\"This transaction could not be found.\",\"trace_id\":\"b53e4c735c944aafa9939de5b051b3a5\"} (в Jam — 3 запроса 404 и 19 console-ошибок ApiError). В UI видно только «Something went wrong. Please try again.», а диалог смещается при отрисовке ошибки. Отменить действие нельзя, поэтому сеть остаётся заблокированной для новых операций: агент отказывает со ссылкой на pending action.", "expected": "Проверка pending-действия должна либо разрешать зависшее exit и предлагать рабочую отмену, либо явно объяснять, почему отмена невозможна, — без сырого 404 за «Something went wrong». Диалог должен сохранять позицию и размер при отрисовке ошибки. После успешной отмены pending-действие исчезает, а новые операции в сети снова разрешены.", "video": "assets/videos/ryo-366.mp4", "video_poster": "assets/images/ryo-366.png", "video_caption": "Исходная запись", "video_link": "https://jam.dev/c/f8c5fbbf-0a8e-4aea-b2c1-9a1da5d4284a", "video_link_label": "Открыть в Jam", "rich": {"description": "<p>В панели Pending wallet actions зависшее действие (Ethereum · Position sell) нельзя ни отменить, ни корректно закрыть. Каждый клик проверки отмены отправляет GET <code class=\"rich-code rich-endpoint\">/api/executions/exit:{id}/cancellation</code>, получает <code class=\"rich-code rich-status\">404</code> <code class=\"rich-code rich-quote\">«This transaction could not be found»</code>, после чего диалог показывает общее <code class=\"rich-code rich-quote\">«Something went wrong. Please try again.»</code> и прыгает по экрану.</p><p>Пока действие висит, агент блокирует новые операции в этой сети.</p>", "actual": "<p>Каждая попытка отправляет GET <code class=\"rich-code rich-endpoint\">/api/executions/exit:3dd98193-c89c-4005-a12c-3d549e4a1362/cancellation</code> и получает <code class=\"rich-code rich-status\">404</code> с телом {<code class=\"rich-code rich-quote\">&quot;message&quot;</code>:<code class=\"rich-code rich-quote\">&quot;This transaction could not be found.&quot;</code>,<code class=\"rich-code rich-quote\">&quot;trace_id&quot;</code>:<code class=\"rich-code rich-quote\">&quot;b53e4c735c944aafa9939de5b051b3a5&quot;</code>} (в Jam — 3 запроса <code class=\"rich-code rich-status\">404</code> и 19 console-ошибок ApiError). В UI видно только <code class=\"rich-code rich-quote\">«Something went wrong. Please try again.»</code>, а диалог смещается при отрисовке ошибки.</p><p>Отменить действие нельзя, поэтому сеть остаётся заблокированной для новых операций: агент отказывает со ссылкой на pending action.</p>", "expected": "<p>Проверка pending-действия должна либо разрешать зависшее exit и предлагать рабочую отмену, либо явно объяснять, почему отмена невозможна, — без сырого <code class=\"rich-code rich-status\">404</code> за <code class=\"rich-code rich-quote\">«Something went wrong»</code>. Диалог должен сохранять позицию и размер при отрисовке ошибки.</p><p>После успешной отмены pending-действие исчезает, а новые операции в сети снова разрешены.</p>", "preconditions": "", "steps": ["На dev открыть чат под Live-аккаунтом, у которого в Pending wallet actions висит действие (например, Ethereum · Position sell).", "Открыть панель Pending wallet actions.", "Нажать Review pending attempt на зависшем действии.", "Дождаться детального вида и повторить проверку отмены (Check cancellation again) несколько раз."], "video_caption": "Исходная запись"}}, {"id": "bug-ryo-359", "code": "RYO-359", "project": "RYO Digital • Chat Backend", "title": "[Security][CHT] Отсутствует проверка владельца — можно отправлять сообщения в чужую беседу", "severity": "Критический", "priority": "Высокий", "status": "Готово к релизу", "env": "dev / chat (API)", "badge_cls": "badge-crit", "description": "Аутентифицированный пользователь, знающий ID беседы другого пользователя, может отправить в неё сообщение. История чужой беседы попадает в контекст ассистента, а новые сообщения пользователя/ассистента и телеметрия навыков сохраняются в беседе жертвы. Штатное чтение той же беседы корректно возвращает 404, то есть проверка владельца отсутствует именно на пути записи.", "steps": ["Использовать двух тестовых пользователей, A и B. Создать беседу, принадлежащую A, с уникальным приватным сообщением.", "От имени B запросить беседу A через существующий путь чтения — возвращается 404.", "От имени B отправить POST /chat/message с conversation_id беседы A и нейтральным сообщением.", "Наблюдать успешный потоковый ответ, приватную историю A во входе модели и новые сообщения/телеметрию, записанные в беседу A."], "actual": "Путь записи принимает чужой conversation_id; сообщение обрабатывается и сохраняется в беседе жертвы. Путь чтения ту же беседу отклоняет. Подтверждённый impact — нарушение конфиденциальности и целостности беседы.", "expected": "Владение переданным conversation_id должно проверяться до чтения истории, сохранения сообщений, обновления беседы и вызова модели. Чужая или недоступная беседа должна возвращать 404 и не создавать новую беседу, не менять историю, активность и телеметрию владельца; все точки входа, включая голосовой путь, должны соблюдать ту же границу.", "rich": {"description": "<p>Аутентифицированный пользователь, знающий ID беседы другого пользователя, может отправить в неё сообщение. История чужой беседы попадает в контекст ассистента, а новые сообщения пользователя/ассистента и телеметрия навыков сохраняются в беседе жертвы.</p><p>Штатное чтение той же беседы корректно возвращает <code class=\"rich-code rich-status\">404</code>, то есть проверка владельца отсутствует именно на пути записи.</p>", "actual": "<p>Путь записи принимает чужой conversation_id; сообщение обрабатывается и сохраняется в беседе жертвы. Путь чтения ту же беседу отклоняет.</p><p>Подтверждённый impact — нарушение конфиденциальности и целостности беседы.</p>", "expected": "<p>Владение переданным conversation_id должно проверяться до чтения истории, сохранения сообщений, обновления беседы и вызова модели. Чужая или недоступная беседа должна возвращать <code class=\"rich-code rich-status\">404</code> и не создавать новую беседу, не менять историю, активность и телеметрию владельца; все точки входа, включая голосовой путь, должны соблюдать ту же границу.</p>", "preconditions": "", "steps": ["Использовать двух тестовых пользователей, A и B. Создать беседу, принадлежащую A, с уникальным приватным сообщением.", "От имени B запросить беседу A через существующий путь чтения — возвращается <code class=\"rich-code rich-status\">404</code>.", "От имени B отправить POST /chat/message с conversation_id беседы A и нейтральным сообщением.", "Наблюдать успешный потоковый ответ, приватную историю A во входе модели и новые сообщения/телеметрию, записанные в беседу A."]}}, {"id": "bug-lunu-01", "code": "BUG-LUNU-01", "project": "Lunu.io • Invoicing Gateway", "title": "payment-invoices: Инвойс ожидает полный таймаут (5-10 ч) при отсутствии депозита", "severity": "Критический", "priority": "Высокий", "status": "Open", "env": "prod / payment-invoices", "badge_cls": "badge-crit", "description": "Когда крипто-инвойс переходит в состояние AwaitingCryptoDeposit, но транзакция в блокчейне так и не появляется, инвойс ждёт полного таймаута expires_at (5-10+ часов в зависимости от сети). Окно обнаружения депозита (payment_timeout + confirmation_timeout, по умолчанию 15 минут) не завершает инвойс досрочно, хотя в течение этого окна платёж ещё можно отменить. Виджет всё это время показывает «Ожидание оплаты», хотя клиент просто не отправил криптовалюту. На реальном инвойсе 019df8b5-c956-78f2-abe7-e4f2c6234e4e (Order 019df89c-74c0-7953-a02d-7839ee3eeee7, 05.05.2026) окно составило 5 ч 15 мин: создан 15:15 UTC, expires_at 20:30 UTC, депозита не было.", "steps": ["Создать крипто-инвойс и перейти в платежный виджет Lunu Pay.", "Зафиксировать переход в состояние AwaitingCryptoDeposit.", "Не отправлять депозит и дождаться истечения стандартного окна обнаружения депозита (15 минут).", "Наблюдать, что инвойс не отменяется досрочно и продолжает ожидание до expires_at."], "actual": "Инвойс не завершается по истечении 15-минутного окна обнаружения и ждёт до expires_at (5-10+ часов). Воркер Step_02 каждые ~2 минуты опрашивает oracle-pool и каждый раз получает \"Transaction still not found\". Виджет бесконечно остаётся в статусе «Ожидание оплаты», хотя транзакции нет и платёж можно было отменить. В примере с invoice 019df8b5-c956-78f2-abe7-e4f2c6234e4e ожидание длилось с 15:15 до 20:30 UTC без единого депозита.", "expected": "Двухуровневая модель таймаутов: 1) окно обнаружения депозита (payment_timeout + confirmation_timeout, по умолчанию 15 минут) — если oracle-pool не нашёл транзакцию, инвойс завершается досрочно; в течение окна инвойс остаётся отменяемым, а при найденной транзакции досрочного завершения быть не должно; 2) полный таймаут expires_at применяется только после обнаружения транзакции, когда инвойс ждёт подтверждений и обработки. Подписка на oracle-pool должна сниматься при любом завершении инвойса, а не только при ручной отмене.", "image": "assets/images/lunu-01-blurred.png", "image_caption": "Скриншот инвойса Order 019df89c-74c0-7953-a02d-7839ee3eeee7 (окно ожидания 5ч 15мин)", "rich": {"description": "<p>Когда крипто-инвойс переходит в состояние AwaitingCryptoDeposit, но транзакция в блокчейне так и не появляется, инвойс ждёт полного таймаута expires_at (5-10+ часов в зависимости от сети). Окно обнаружения депозита (payment_timeout + confirmation_timeout, по умолчанию 15 минут) не завершает инвойс досрочно, хотя в течение этого окна платёж ещё можно отменить.</p><p>Виджет всё это время показывает <code class=\"rich-code rich-quote\">«Ожидание оплаты»</code>, хотя клиент просто не отправил криптовалюту. На реальном инвойсе <code class=\"rich-code rich-trace\">019df8b5-c956-78f2-abe7-e4f2c6234e4e</code> (Order <code class=\"rich-code rich-trace\">019df89c-74c0-7953-a02d-7839ee3eeee7</code>, <code class=\"rich-code rich-time\">05.05.2026</code>) окно составило 5 ч 15 мин: создан <code class=\"rich-code rich-time\">15:15</code> UTC, expires_at <code class=\"rich-code rich-time\">20:30</code> UTC, депозита не было.</p>", "actual": "<p>Инвойс не завершается по истечении 15-минутного окна обнаружения и ждёт до expires_at (5-10+ часов). Воркер Step_02 каждые ~2 минуты опрашивает oracle-pool и каждый раз получает <code class=\"rich-code rich-quote\">&quot;Transaction still not found&quot;</code>.</p><p>Виджет бесконечно остаётся в статусе <code class=\"rich-code rich-quote\">«Ожидание оплаты»</code>, хотя транзакции нет и платёж можно было отменить. В примере с invoice <code class=\"rich-code rich-trace\">019df8b5-c956-78f2-abe7-e4f2c6234e4e</code> ожидание длилось с <code class=\"rich-code rich-time\">15:15</code> до <code class=\"rich-code rich-time\">20:30</code> UTC без единого депозита.</p>", "expected": "<p>Двухуровневая модель таймаутов: 1) окно обнаружения депозита (payment_timeout + confirmation_timeout, по умолчанию 15 минут) — если oracle-pool не нашёл транзакцию, инвойс завершается досрочно; в течение окна инвойс остаётся отменяемым, а при найденной транзакции досрочного завершения быть не должно; 2) полный таймаут expires_at применяется только после обнаружения транзакции, когда инвойс ждёт подтверждений и обработки.</p><p>Подписка на oracle-pool должна сниматься при любом завершении инвойса, а не только при ручной отмене.</p>", "preconditions": "", "steps": ["Создать крипто-инвойс и перейти в платежный виджет Lunu Pay.", "Зафиксировать переход в состояние AwaitingCryptoDeposit.", "Не отправлять депозит и дождаться истечения стандартного окна обнаружения депозита (15 минут).", "Наблюдать, что инвойс не отменяется досрочно и продолжает ожидание до expires_at."], "image_caption": "Скриншот инвойса Order <code class=\"rich-code rich-trace\">019df89c-74c0-7953-a02d-7839ee3eeee7</code> (окно ожидания 5ч 15мин)"}}, {"id": "bug-lunu-02", "code": "BUG-LUNU-02", "project": "Lunu.io • Ingestion Service", "title": "Polygon RPC: Сбой десериализации DeserError на BlockTransactions из-за EIP-4844", "severity": "Критический", "priority": "Высокий", "status": "Open", "env": "Polygon RPC (Infura, Alchemy, GetBlock)", "badge_cls": "badge-crit", "description": "Внешние RPC-провайдеры Polygon (Infura, Alchemy, GetBlock) периодически возвращают данные блоков, которые не проходят десериализацию в Rust-парсере: DeserError { err: Error(\"data did not match any variant of untagged enum BlockTransactions\") }. Наиболее вероятная причина — blob-транзакции, появившиеся после хардфорка Cancun (EIP-4844), которые не покрыты текущей моделью BlockTransactions. Ошибка проявляется нестабильно и зависит от провайдера и конкретного блока.", "steps": ["Подключиться к Polygon RPC через Infura или Alchemy.", "Запросить блок через вызов eth_getBlockByNumber с флагом полных транзакций.", "Попытаться десериализовать BlockTransactions через стандартный парсер.", "Зафиксировать периодическую ошибку DeserError."], "actual": "Десериализация падает с DeserError, поэтому RPC-бэкенд пропускает затронутые блоки, а входящие транзакции клиентов остаются необработанными. При этом резервный бэкенд Etherscan корректно читает и обрабатывает те же блоки, то есть проблема именно в парсере ответа Polygon RPC, а не в самих транзакциях.", "expected": "Парсер должен корректно десериализовать все типы транзакций блока, включая blob-транзакции EIP-4844 после Cancun, либо при ошибке десериализации автоматически переключаться на резервный бэкенд Etherscan, чтобы ни один блок не терялся и платежи клиентов продолжали обрабатываться.", "rich": {"description": "<p>Внешние RPC-провайдеры Polygon (Infura, Alchemy, GetBlock) периодически возвращают данные блоков, которые не проходят десериализацию в Rust-парсере: DeserError { err: Error(<code class=\"rich-code rich-quote\">&quot;data did not match any variant of untagged enum BlockTransactions&quot;</code>) }. Наиболее вероятная причина — blob-транзакции, появившиеся после хардфорка Cancun (EIP-4844), которые не покрыты текущей моделью BlockTransactions.</p><p>Ошибка проявляется нестабильно и зависит от провайдера и конкретного блока.</p>", "actual": "<p>Десериализация падает с DeserError, поэтому RPC-бэкенд пропускает затронутые блоки, а входящие транзакции клиентов остаются необработанными. При этом резервный бэкенд Etherscan корректно читает и обрабатывает те же блоки, то есть проблема именно в парсере ответа Polygon RPC, а не в самих транзакциях.</p>", "expected": "<p>Парсер должен корректно десериализовать все типы транзакций блока, включая blob-транзакции EIP-4844 после Cancun, либо при ошибке десериализации автоматически переключаться на резервный бэкенд Etherscan, чтобы ни один блок не терялся и платежи клиентов продолжали обрабатываться.</p>", "preconditions": "", "steps": ["Подключиться к Polygon RPC через Infura или Alchemy.", "Запросить блок через вызов eth_getBlockByNumber с флагом полных транзакций.", "Попытаться десериализовать BlockTransactions через стандартный парсер.", "Зафиксировать периодическую ошибку DeserError."]}}, {"id": "bug-lunu-03", "code": "BUG-LUNU-03", "project": "Lunu.io • Processing & Compliance", "title": "C2F: Процессинг не останавливает поиск транзакций при отказе Travel Rule", "severity": "Критический", "priority": "Высокий", "status": "Open", "env": "dev / processing-service / travel-rule", "badge_cls": "badge-crit", "description": "Processing-service продолжает циклический поиск и обработку транзакций даже после того, как модуль Travel Rule вернул decline. По задумке процесс должен останавливаться уже в момент начала комплаенс-проверки: после отказа дальнейшая обработка бессмысленна и создаёт регуляторный риск. Продолжение поиска даёт лишнюю нагрузку и может привести к несогласованным состояниям и ошибкам бизнес-логики.", "steps": ["Создать инвойс или транзакцию на сумму свыше комплаенс-лимита.", "Дождаться запуска верификации Travel Rule.", "Сэмулировать ответ сервиса Travel Rule со статусом decline.", "Наблюдать за поведением processing-service.", "Проверить, что поиск транзакции продолжается вопреки отказу."], "actual": "После ответа Travel Rule со статусом decline processing-service не прерывается и продолжает искать и обрабатывать транзакцию. Возникает лишняя нагрузка на сервисы и сохраняется риск несогласованного состояния инвойса или транзакции при уже отклонённой комплаенс-проверке.", "expected": "Processing-service должен немедленно прекращать поиск и обработку транзакции, как только начинается проверка Travel Rule или получен ответ decline. Дальнейшие шаги обработки не запускаются, что исключает лишнюю нагрузку, несогласованные состояния и регуляторный риск.", "rich": {"description": "<p>Processing-service продолжает циклический поиск и обработку транзакций даже после того, как модуль Travel Rule вернул decline. По задумке процесс должен останавливаться уже в момент начала комплаенс-проверки: после отказа дальнейшая обработка бессмысленна и создаёт регуляторный риск.</p><p>Продолжение поиска даёт лишнюю нагрузку и может привести к несогласованным состояниям и ошибкам бизнес-логики.</p>", "actual": "<p>После ответа Travel Rule со статусом decline processing-service не прерывается и продолжает искать и обрабатывать транзакцию. Возникает лишняя нагрузка на сервисы и сохраняется риск несогласованного состояния инвойса или транзакции при уже отклонённой комплаенс-проверке.</p>", "expected": "<p>Processing-service должен немедленно прекращать поиск и обработку транзакции, как только начинается проверка Travel Rule или получен ответ decline. Дальнейшие шаги обработки не запускаются, что исключает лишнюю нагрузку, несогласованные состояния и регуляторный риск.</p>", "preconditions": "", "steps": ["Создать инвойс или транзакцию на сумму свыше комплаенс-лимита.", "Дождаться запуска верификации Travel Rule.", "Сэмулировать ответ сервиса Travel Rule со статусом decline.", "Наблюдать за поведением processing-service.", "Проверить, что поиск транзакции продолжается вопреки отказу."]}}, {"id": "bug-lunu-04", "code": "BUG-LUNU-04", "project": "Lunu.io • Invoicing API", "title": "C2F: GetInvoice возвращает 500 после колбэка от oracle-pool", "severity": "Критический", "priority": "Высокий", "status": "Open", "env": "dev / payment-invoices", "badge_cls": "badge-crit", "description": "После колбэка от oracle-pool (POST /v1/callbacks/oracle-pool, status=1, confirmations=1), подтверждающего депозит, эндпоинт GetInvoice возвращает 500 Internal Server Error вместо валидного объекта инвойса. До колбэка тот же GetInvoice с тем же invoice_id работает нормально, поэтому клиент получает ошибку именно на этапе подтверждения платежа, когда должен видеть актуальный статус.", "steps": ["Создать инвойс через PaymentInvoicesService.CreateInvoice (статус pending.awaiting_crypto_deposit).", "Проверить, что GetInvoice успешно возвращает данные инвойса до колбэка.", "Отправить колбэк: POST /v1/callbacks/oracle-pool (status=1, confirmations=1).", "Повторно вызвать GetInvoice с тем же invoice_id."], "actual": "Повторный вызов GetInvoice после колбэка oracle-pool завершается HTTP 500 Internal Server Error; объект инвойса не возвращается и клиентский экран показывает ошибку вместо подтверждения оплаты. Воспроизведено на invoice_id aea05b95-2e24-4ec8-a4f1-942c3106104b; до колбэка тот же запрос возвращал корректные данные.", "expected": "GetInvoice должен продолжать возвращать валидный объект инвойса с актуальным промежуточным статусом — pending.awaiting_checks, pending.awaiting_exchange или expired — и не падать с 500 после колбэка oracle-pool. Клиент должен видеть текущий статус платежа, а не ошибку сервера.", "image": "assets/images/lunu-04-blurred.png", "image_caption": "Скриншот экрана ошибки 500 на инвойсе aea05b95-2e24-4ec8-a4f1-942c3106104b", "rich": {"description": "<p>После колбэка от oracle-pool (POST /v1/callbacks/oracle-pool, <code class=\"rich-code rich-kv\">status=1</code>, <code class=\"rich-code rich-kv\">confirmations=1</code>), подтверждающего депозит, эндпоинт GetInvoice возвращает <code class=\"rich-code rich-status\">500</code> Internal Server Error вместо валидного объекта инвойса. До колбэка тот же GetInvoice с тем же invoice_id работает нормально, поэтому клиент получает ошибку именно на этапе подтверждения платежа, когда должен видеть актуальный статус.</p>", "actual": "<p>Повторный вызов GetInvoice после колбэка oracle-pool завершается <code class=\"rich-code rich-status\">HTTP 500</code> Internal Server Error; объект инвойса не возвращается и клиентский экран показывает ошибку вместо подтверждения оплаты. Воспроизведено на invoice_id <code class=\"rich-code rich-trace\">aea05b95-2e24-4ec8-a4f1-942c3106104b</code>; до колбэка тот же запрос возвращал корректные данные.</p>", "expected": "<p>GetInvoice должен продолжать возвращать валидный объект инвойса с актуальным промежуточным статусом — <code class=\"rich-code rich-domain\">pending.awaiting</code>_checks, <code class=\"rich-code rich-domain\">pending.awaiting</code>_exchange или expired — и не падать с <code class=\"rich-code rich-status\">500</code> после колбэка oracle-pool. Клиент должен видеть текущий статус платежа, а не ошибку сервера.</p>", "preconditions": "", "steps": ["Создать инвойс через <code class=\"rich-code rich-domain\">PaymentInvoicesService.CreateInvoice</code> (статус <code class=\"rich-code rich-domain\">pending.awaiting</code>_crypto_deposit).", "Проверить, что GetInvoice успешно возвращает данные инвойса до колбэка.", "Отправить колбэк: POST /v1/callbacks/oracle-pool (<code class=\"rich-code rich-kv\">status=1</code>, <code class=\"rich-code rich-kv\">confirmations=1</code>).", "Повторно вызвать GetInvoice с тем же invoice_id."], "image_caption": "Скриншот экрана ошибки <code class=\"rich-code rich-status\">500</code> на инвойсе <code class=\"rich-code rich-trace\">aea05b95-2e24-4ec8-a4f1-942c3106104b</code>"}}], "cases": [{"id": "ryo-80", "code": "RYO-80", "project": "POS-F01 — Блоттер", "title": "[POS-F01][POS-TC-001] Вкладки Open/Closed/All переключают видимый набор строк", "description": "Проверяем, что блоттер — таблица позиций — корректно делит строки по статусу: во вкладке Open только открытые позиции, в Closed только закрытые, в All все. Счётчики на вкладках должны совпадать с фактическим количеством отображаемых строк.", "preconditions": "QA-аккаунт авторизован на https://dev.app-ryochan.com (сборка dev, режим Paper). Никогда не подтверждать действия с реальными средствами.", "steps": [{"action": "Открыть раздел Positions (блоттер).", "expected_result": "Открывается таблица позиций с вкладками Open, Closed и All."}, {"action": "Переключить вкладки Open, Closed и All.", "expected_result": "Каждая вкладка показывает только свои строки; счётчик совпадает с количеством отображаемых позиций."}], "priority": "Средний", "env": "DEV", "rich": {"description": "<p>Проверяем, что блоттер — таблица позиций — корректно делит строки по статусу: во вкладке Open только открытые позиции, в Closed только закрытые, в All все. Счётчики на вкладках должны совпадать с фактическим количеством отображаемых строк.</p>", "actual": "", "expected": "", "preconditions": "<p>QA-аккаунт авторизован на https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code> (сборка dev, режим Paper). Никогда не подтверждать действия с реальными средствами.</p>", "steps": [{"action": "Открыть раздел Positions (блоттер).", "expected_result": "Открывается таблица позиций с вкладками Open, Closed и All."}, {"action": "Переключить вкладки Open, Closed и All.", "expected_result": "Каждая вкладка показывает только свои строки; счётчик совпадает с количеством отображаемых позиций."}]}}, {"id": "ryo-85", "code": "RYO-85", "project": "POS-F02 — Открытие позиции", "title": "[POS-F02][POS-TC-006] Подтверждение превью открывает позицию с подтверждающей полосой", "description": "Проверяем основной сценарий открытия позиции в Paper-режиме: после подтверждения карточки превью позиция должна открыться, в чате появиться подтверждение, а новая строка — в блоттере.", "preconditions": "QA-аккаунт авторизован на https://dev.app-ryochan.com (сборка dev, режим Paper). Никогда не подтверждать действия с реальными средствами.", "steps": [{"action": "Запросить позицию в чате и дождаться карточки превью.", "expected_result": "Появляется карточка превью с параметрами позиции и кнопкой Approve & open."}, {"action": "Нажать Approve & open в Paper-режиме.", "expected_result": "В чате появляется зелёная полоса «Position opened»."}, {"action": "Открыть блоттер (вкладка Open).", "expected_result": "Новая позиция отображается среди открытых с параметрами из подтверждённой карточки."}], "priority": "Средний", "env": "DEV", "rich": {"description": "<p>Проверяем основной сценарий открытия позиции в Paper-режиме: после подтверждения карточки превью позиция должна открыться, в чате появиться подтверждение, а новая строка — в блоттере.</p>", "actual": "", "expected": "", "preconditions": "<p>QA-аккаунт авторизован на https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code> (сборка dev, режим Paper). Никогда не подтверждать действия с реальными средствами.</p>", "steps": [{"action": "Запросить позицию в чате и дождаться карточки превью.", "expected_result": "Появляется карточка превью с параметрами позиции и кнопкой Approve &amp; open."}, {"action": "Нажать Approve &amp; open в Paper-режиме.", "expected_result": "В чате появляется зелёная полоса <code class=\"rich-code rich-quote\">«Position opened»</code>."}, {"action": "Открыть блоттер (вкладка Open).", "expected_result": "Новая позиция отображается среди открытых с параметрами из подтверждённой карточки."}]}}, {"id": "ryo-403", "code": "RYO-403", "project": "POS-F02 — Открытие позиции", "title": "[POS-F02][POS-TC-020] Открытие Live-позиции на Base через сценарий в чате", "description": "Проверяем полный Live-сценарий открытия позиции на Base через чат: от карточки превью до on-chain подтверждения и появления строки в Live-блоттере.", "preconditions": "QA-аккаунт авторизован на https://dev.app-ryochan.com (сборка dev, режим Live в чате). В кошельке небольшой баланс Base (нативная монета для gas + актив залога) — при необходимости пополнить перед прогоном. Подтверждать только внутри карточки превью позиции. Не использовать личные или производственные аккаунты.", "steps": [{"action": "В Live-режиме отправить в чат: open long ETH $5 on Base, default levels.", "expected_result": "Карточка превью ограничена сетью Base: видны ENTRY/STOP/TP, размер позиции и метка Live."}, {"action": "Если карточка показывает Preview expired — нажать Get fresh quote, затем Approve & open.", "expected_result": "Появляется подтверждение «Position opened» с хешем транзакции Base."}, {"action": "Открыть /app/positions (Live) и проверить хеш в Base explorer.", "expected_result": "Строка ETH/LONG/Base/LIVE присутствует; entry, mark, SL и TP совпадают с подтверждённой карточкой, on-chain состояние совпадает с чеком."}], "priority": "Средний", "env": "DEV", "rich": {"description": "<p>Проверяем полный Live-сценарий открытия позиции на Base через чат: от карточки превью до on-chain подтверждения и появления строки в Live-блоттере.</p>", "actual": "", "expected": "", "preconditions": "<p>QA-аккаунт авторизован на https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code> (сборка dev, режим Live в чате). В кошельке небольшой баланс Base (нативная монета для gas + актив залога) — при необходимости пополнить перед прогоном.</p><p>Подтверждать только внутри карточки превью позиции. Не использовать личные или производственные аккаунты.</p>", "steps": [{"action": "В Live-режиме отправить в чат: open long ETH $5 on Base, default levels.", "expected_result": "Карточка превью ограничена сетью Base: видны ENTRY/STOP/TP, размер позиции и метка Live."}, {"action": "Если карточка показывает Preview expired — нажать Get fresh quote, затем Approve &amp; open.", "expected_result": "Появляется подтверждение <code class=\"rich-code rich-quote\">«Position opened»</code> с хешем транзакции Base."}, {"action": "Открыть /app/positions (Live) и проверить хеш в Base explorer.", "expected_result": "Строка ETH/LONG/Base/LIVE присутствует; entry, mark, SL и TP совпадают с подтверждённой карточкой, on-chain состояние совпадает с чеком."}]}}, {"id": "ryo-405", "code": "RYO-405", "project": "POS-F02 — Открытие позиции", "title": "[POS-F02][POS-TC-022] Открытие Live-позиции на BNB Chain через сценарий в чате", "description": "Проверяем полный Live-сценарий открытия позиции на BNB Chain через чат: от карточки превью до on-chain подтверждения и появления строки в Live-блоттере.", "preconditions": "QA-аккаунт авторизован на https://dev.app-ryochan.com (сборка dev, режим Live в чате). В кошельке небольшой баланс BNB Chain (нативная монета для gas + актив залога) — при необходимости пополнить перед прогоном. Подтверждать только внутри карточки превью позиции. Не использовать личные или производственные аккаунты.", "steps": [{"action": "В Live-режиме отправить в чат: open long BNB $5 on BNB Chain, default levels.", "expected_result": "Карточка превью ограничена сетью BNB Chain: видны ENTRY/STOP/TP, размер позиции и метка Live."}, {"action": "Если карточка показывает Preview expired — нажать Get fresh quote, затем Approve & open.", "expected_result": "Появляется подтверждение «Position opened» с хешем транзакции BNB Chain."}, {"action": "Открыть /app/positions (Live) и проверить хеш в BNB Chain explorer.", "expected_result": "Строка BNB/LONG/BNB Chain/LIVE присутствует; entry, mark, SL и TP совпадают с подтверждённой карточкой, on-chain состояние совпадает с чеком."}], "priority": "Средний", "env": "DEV", "rich": {"description": "<p>Проверяем полный Live-сценарий открытия позиции на BNB Chain через чат: от карточки превью до on-chain подтверждения и появления строки в Live-блоттере.</p>", "actual": "", "expected": "", "preconditions": "<p>QA-аккаунт авторизован на https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code> (сборка dev, режим Live в чате). В кошельке небольшой баланс BNB Chain (нативная монета для gas + актив залога) — при необходимости пополнить перед прогоном.</p><p>Подтверждать только внутри карточки превью позиции. Не использовать личные или производственные аккаунты.</p>", "steps": [{"action": "В Live-режиме отправить в чат: open long BNB $5 on BNB Chain, default levels.", "expected_result": "Карточка превью ограничена сетью BNB Chain: видны ENTRY/STOP/TP, размер позиции и метка Live."}, {"action": "Если карточка показывает Preview expired — нажать Get fresh quote, затем Approve &amp; open.", "expected_result": "Появляется подтверждение <code class=\"rich-code rich-quote\">«Position opened»</code> с хешем транзакции BNB Chain."}, {"action": "Открыть /app/positions (Live) и проверить хеш в BNB Chain explorer.", "expected_result": "Строка BNB/LONG/BNB Chain/LIVE присутствует; entry, mark, SL и TP совпадают с подтверждённой карточкой, on-chain состояние совпадает с чеком."}]}}, {"id": "ryo-381", "code": "RYO-381", "project": "SWP-F02 — Безопасность выполнения", "title": "[SWP-F02][SWP-TC-017] Очередь кошелька сериализует подтверждения, второй параллельный свап корректно истекает без дедлока", "description": "Проверяем, что кошелёк не теряет и не блокирует параллельные действия: пока первый свап выполняется, второй должен либо встать в очередь, либо корректно истечь с понятным сообщением. После завершения первого свапа очередь должна очищаться.", "preconditions": "QA-аккаунт авторизован на https://dev.app-ryochan.com (сборка dev, режим Live в чате). Подтверждать только внутри карточки свапа. Не использовать личные или производственные аккаунты.", "steps": [{"action": "Отправить первый свап, подтвердить его и сразу отправить второй независимый свап, подтвердив карточку, пока первый ещё выполняется.", "expected_result": "Второе действие либо встаёт в очередь, либо корректно истекает с сообщением (approval window elapsed / wallet busy). Нет падения, тихой потери или зависшей карточки."}, {"action": "После завершения первого свапа отправить новый свап и подтвердить его.", "expected_result": "Запрос принимается штатно — очередь очищена."}, {"action": "Если новый свап отклонён с WALLET_EXECUTION_BUSY, хотя в кошельке и Task Log ничего не выполняется.", "expected_result": "Это дефект: зафиксировать trace id, состояние Task Log и время попытки перед отправкой отчёта."}], "priority": "Средний", "env": "DEV", "rich": {"description": "<p>Проверяем, что кошелёк не теряет и не блокирует параллельные действия: пока первый свап выполняется, второй должен либо встать в очередь, либо корректно истечь с понятным сообщением. После завершения первого свапа очередь должна очищаться.</p>", "actual": "", "expected": "", "preconditions": "<p>QA-аккаунт авторизован на https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code> (сборка dev, режим Live в чате). Подтверждать только внутри карточки свапа.</p><p>Не использовать личные или производственные аккаунты.</p>", "steps": [{"action": "Отправить первый свап, подтвердить его и сразу отправить второй независимый свап, подтвердив карточку, пока первый ещё выполняется.", "expected_result": "Второе действие либо встаёт в очередь, либо корректно истекает с сообщением (approval window elapsed / wallet busy). Нет падения, тихой потери или зависшей карточки."}, {"action": "После завершения первого свапа отправить новый свап и подтвердить его.", "expected_result": "Запрос принимается штатно — очередь очищена."}, {"action": "Если новый свап отклонён с WALLET_EXECUTION_BUSY, хотя в кошельке и Task Log ничего не выполняется.", "expected_result": "Это дефект: зафиксировать trace id, состояние Task Log и время попытки перед отправкой отчёта."}]}}, {"id": "ryo-168", "code": "RYO-168", "project": "WAL-F02 — Депозит и отображение", "title": "[WAL-F02][WAL-TC-010] Адрес депозита одинаков для всех поддерживаемых сетей", "description": "Проверяем, что для депозита используется один адрес на все поддерживаемые сети: пользователь не должен получать разные адреса для разных сетей. Этот же адрес должен совпадать с адресом в карточке кошелька в профиле.", "preconditions": "QA-аккаунт авторизован на https://dev.app-ryochan.com (сборка dev, вкладка Live на странице Wallet). Не использовать личные или производственные аккаунты.", "steps": [{"action": "Открыть окно депозита и записать адрес для первой поддерживаемой сети.", "expected_result": "Окно депозита открывается и показывает адрес."}, {"action": "Проверить адрес для каждой другой сети в окне депозита.", "expected_result": "Адрес депозита одинаков для всех сетей; отдельные адреса по сетям не появляются."}, {"action": "Сверить адрес с карточкой кошелька агента в профиле.", "expected_result": "Везде отображается один и тот же адрес."}], "priority": "Высокий", "env": "DEV", "rich": {"description": "<p>Проверяем, что для депозита используется один адрес на все поддерживаемые сети: пользователь не должен получать разные адреса для разных сетей. Этот же адрес должен совпадать с адресом в карточке кошелька в профиле.</p>", "actual": "", "expected": "", "preconditions": "<p>QA-аккаунт авторизован на https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code> (сборка dev, вкладка Live на странице Wallet). Не использовать личные или производственные аккаунты.</p>", "steps": [{"action": "Открыть окно депозита и записать адрес для первой поддерживаемой сети.", "expected_result": "Окно депозита открывается и показывает адрес."}, {"action": "Проверить адрес для каждой другой сети в окне депозита.", "expected_result": "Адрес депозита одинаков для всех сетей; отдельные адреса по сетям не появляются."}, {"action": "Сверить адрес с карточкой кошелька агента в профиле.", "expected_result": "Везде отображается один и тот же адрес."}]}}, {"id": "ryo-99", "code": "RYO-99", "project": "WAL-F02 — Депозит и отображение", "title": "[WAL-F02][WAL-TC-007] Свап из пустого кошелька отклоняется с подсказкой пополнить баланс", "description": "Проверяем обработку свапа при нулевом балансе: приложение должно сразу отказать и предложить пополнить кошелёк, не показывая фиктивную котировку и не запуская выполнение.", "preconditions": "QA-аккаунт (специальный пустой аккаунт, нулевые балансы) авторизован на https://dev.app-ryochan.com (сборка dev, вкладка Live). Требуется рабочий price feed. Не использовать личные или производственные аккаунты.", "steps": [{"action": "Запросить свап, когда соответствующий баланс равен нулю.", "expected_result": "Запрос на свап отправлен."}, {"action": "Дождаться ответа приложения.", "expected_result": "Свап отклонён с подсказкой пополнить кошелёк; ESTIMATED RECEIVE показывает прочерк, выполнение не запускается."}], "priority": "Средний", "env": "DEV", "rich": {"description": "<p>Проверяем обработку свапа при нулевом балансе: приложение должно сразу отказать и предложить пополнить кошелёк, не показывая фиктивную котировку и не запуская выполнение.</p>", "actual": "", "expected": "", "preconditions": "<p>QA-аккаунт (специальный пустой аккаунт, нулевые балансы) авторизован на https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code> (сборка dev, вкладка Live). Требуется рабочий price feed.</p><p>Не использовать личные или производственные аккаунты.</p>", "steps": [{"action": "Запросить свап, когда соответствующий баланс равен нулю.", "expected_result": "Запрос на свап отправлен."}, {"action": "Дождаться ответа приложения.", "expected_result": "Свап отклонён с подсказкой пополнить кошелёк; ESTIMATED RECEIVE показывает прочерк, выполнение не запускается."}]}}, {"id": "ryo-264", "code": "RYO-264", "project": "MCP-F07 — Протокол, авторизация и лимиты", "title": "[MCP-F07][MCP-TC-011] initialize и tools/list возвращают ровно 6 задокументированных инструментов", "description": "Проверяем, что MCP-сервер корректно проходит инициализацию и публикует ровно 6 инструментов из документации, каждый с валидной схемой входных параметров.", "preconditions": "MCP API key (Bearer ryo_mcp_... с областью tools:read) и доступ к endpoint https://dev.app-ryochan.com/api/mcp (JSON-RPC 2.0; сначала вызвать initialize с protocolVersion 2024-11-05). Инструменты вызываются через tools/call.", "steps": [{"action": "Вызвать initialize с protocolVersion 2024-11-05.", "expected_result": "Сервер возвращает capabilities и версию протокола."}, {"action": "Вызвать tools/list.", "expected_result": "Ровно 6 инструментов: market_overview, scan_market, analyze_token, deep_analysis, compare_tokens, monitor_market_sentiment_shift — каждый со схемой входных параметров."}], "priority": "Не задан", "env": "DEV", "rich": {"description": "<p>Проверяем, что MCP-сервер корректно проходит инициализацию и публикует ровно 6 инструментов из документации, каждый с валидной схемой входных параметров.</p>", "actual": "", "expected": "", "preconditions": "<p>MCP API key (Bearer ryo_mcp_... с областью tools:read) и доступ к endpoint https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code><code class=\"rich-code rich-endpoint\">/api/mcp</code> (JSON-RPC 2.0; сначала вызвать initialize с protocolVersion 2024-11-05). Инструменты вызываются через tools/call.</p>", "steps": [{"action": "Вызвать initialize с protocolVersion 2024-11-05.", "expected_result": "Сервер возвращает capabilities и версию протокола."}, {"action": "Вызвать tools/list.", "expected_result": "Ровно 6 инструментов: market_overview, scan_market, analyze_token, deep_analysis, compare_tokens, monitor_market_sentiment_shift — каждый со схемой входных параметров."}]}}, {"id": "ryo-265", "code": "RYO-265", "project": "MCP-F07 — Протокол, авторизация и лимиты", "title": "[MCP-F07][MCP-TC-012] Неизвестный инструмент и ошибки инструментов возвращают корректные ошибки", "description": "Проверяем обработку ошибок MCP: неизвестный инструмент должен возвращать JSON-RPC -32602, а сбой инструмента — isError: true и trace_id без ложного частичного успеха.", "preconditions": "MCP API key (Bearer ryo_mcp_... с областью tools:read) и доступ к endpoint https://dev.app-ryochan.com/api/mcp (JSON-RPC 2.0; сначала вызвать initialize с protocolVersion 2024-11-05). Инструменты вызываются через tools/call.", "steps": [{"action": "Вызвать tools/call с несуществующим именем инструмента.", "expected_result": "Возвращается ошибка JSON-RPC -32602 (invalid params)."}, {"action": "Спровоцировать сбой инструмента (ошибка upstream).", "expected_result": "Ответ содержит isError: true и trace_id для поддержки; частичный успех не заявляется."}], "priority": "Не задан", "env": "DEV", "rich": {"description": "<p>Проверяем обработку ошибок MCP: неизвестный инструмент должен возвращать JSON-RPC -32602, а сбой инструмента — isError: true и trace_id без ложного частичного успеха.</p>", "actual": "", "expected": "", "preconditions": "<p>MCP API key (Bearer ryo_mcp_... с областью tools:read) и доступ к endpoint https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code><code class=\"rich-code rich-endpoint\">/api/mcp</code> (JSON-RPC 2.0; сначала вызвать initialize с protocolVersion 2024-11-05). Инструменты вызываются через tools/call.</p>", "steps": [{"action": "Вызвать tools/call с несуществующим именем инструмента.", "expected_result": "Возвращается ошибка JSON-RPC -32602 (invalid params)."}, {"action": "Спровоцировать сбой инструмента (ошибка upstream).", "expected_result": "Ответ содержит isError: true и trace_id для поддержки; частичный успех не заявляется."}]}}, {"id": "ryo-267", "code": "RYO-267", "project": "MCP-F07 — Протокол, авторизация и лимиты", "title": "[MCP-F07][MCP-TC-014] Запросы без валидного bearer-ключа отклоняются", "description": "Проверяем защиту MCP-эндпоинта: запросы без Authorization, с некорректным или просроченным ключом либо без scope tools:read должны отклоняться без возврата данных инструментов.", "preconditions": "MCP API key (Bearer ryo_mcp_... с областью tools:read) и доступ к endpoint https://dev.app-ryochan.com/api/mcp (JSON-RPC 2.0; сначала вызвать initialize с protocolVersion 2024-11-05). Инструменты вызываются через tools/call.", "steps": [{"action": "Вызвать endpoint без заголовка Authorization.", "expected_result": "Запрос отклонён с 401 Unauthorized."}, {"action": "Вызвать с некорректным или просроченным ключом либо с ключом без scope tools:read.", "expected_result": "Запрос отклонён, данные инструментов не возвращаются."}], "priority": "Не задан", "env": "DEV", "rich": {"description": "<p>Проверяем защиту MCP-эндпоинта: запросы без Authorization, с некорректным или просроченным ключом либо без scope tools:read должны отклоняться без возврата данных инструментов.</p>", "actual": "", "expected": "", "preconditions": "<p>MCP API key (Bearer ryo_mcp_... с областью tools:read) и доступ к endpoint https://<code class=\"rich-code rich-domain\">dev.app-ryochan.com</code><code class=\"rich-code rich-endpoint\">/api/mcp</code> (JSON-RPC 2.0; сначала вызвать initialize с protocolVersion 2024-11-05). Инструменты вызываются через tools/call.</p>", "steps": [{"action": "Вызвать endpoint без заголовка Authorization.", "expected_result": "Запрос отклонён с 401 Unauthorized."}, {"action": "Вызвать с некорректным или просроченным ключом либо с ключом без scope tools:read.", "expected_result": "Запрос отклонён, данные инструментов не возвращаются."}]}}], "plans": [{"id": "plan-01", "code": "PLAN-LUNU-01", "project": "Lunu.io • Master Test Plan", "title": "Комплексный тест-план приемочного тестирования интеграции Lunu Crypto Gateway & Web3 POS в кассовые системы", "severity": "Critical", "priority": "Highest", "status": "Active Master Template", "env": "Staging, Hardware POS Pool, Shopify / SAP Sandbox", "badge_cls": "badge-plan", "description": "Сквозная стратегия приемочного тестирования эквайринга криптовалют в международных торговых сетях. Охватывает функциональное тестирование API, нагрузочное тестирование (150 tx/сек), сетевую устойчивость и соответствие стандартам комплаенса.", "steps": ["Фаза 1: Функциональное тестирование API & Шлюза (создание инвойсов, фиксация курса, генерация QR, обработка недоплат и переплат).", "Фаза 2: Нагрузочное и стресс-тестирование (симуляция 150 одновременных платежей в секунду через Locust).", "Фаза 3: Тестирование физических POS-терминалов (потеря и восстановление связи LTE/Wi-Fi, печать фискальных чеков).", "Фаза 4: Безопасность и регуляторный комплаенс (валидация HMAC-SHA256 подписей вебхуков, FATF Travel Rule, SumSub AML)."], "actual": "Тест-план утвержден и внедрен в производственный цикл Lunu Solutions GmbH: позволило выявить 14 критических дефектов до релиза и сократить регрессионный цикл.", "expected": "Стандартизированная процедура приемочного тестирования для интеграции шлюза с кассовыми системами мерчантов.", "rich": {"description": "<p>Сквозная стратегия приемочного тестирования эквайринга криптовалют в международных торговых сетях. Охватывает функциональное тестирование API, нагрузочное тестирование (150 tx/сек), сетевую устойчивость и соответствие стандартам комплаенса.</p>", "actual": "<p>Тест-план утвержден и внедрен в производственный цикл Lunu Solutions GmbH: позволило выявить 14 критических дефектов до релиза и сократить регрессионный цикл.</p>", "expected": "<p>Стандартизированная процедура приемочного тестирования для интеграции шлюза с кассовыми системами мерчантов.</p>", "preconditions": "", "steps": ["Фаза 1: Функциональное тестирование API &amp; Шлюза (создание инвойсов, фиксация курса, генерация QR, обработка недоплат и переплат).", "Фаза 2: Нагрузочное и стресс-тестирование (симуляция 150 одновременных платежей в секунду через Locust).", "Фаза 3: Тестирование физических POS-терминалов (потеря и восстановление связи LTE/Wi-Fi, печать фискальных чеков).", "Фаза 4: Безопасность и регуляторный комплаенс (валидация HMAC-SHA256 подписей вебхуков, FATF Travel Rule, SumSub AML)."]}}]};
+
+		document.addEventListener('DOMContentLoaded', () => {
+			// Tab switching (Bugs / Cases / Plans) with a ?tab= URL flag
+			const tabBtns = document.querySelectorAll('.tab-nav-btn');
+			const panes = document.querySelectorAll('.tab-content-pane');
+			const VALID_TABS = ['bugs', 'cases', 'plans'];
+
+			function tabFromUrl() {
+				const value = new URLSearchParams(window.location.search).get('tab');
+				return VALID_TABS.includes(value) ? value : 'bugs';
+			}
+
+			function activateTab(tab, updateUrl) {
+				const targetId = 'section' + tab.charAt(0).toUpperCase() + tab.slice(1);
+				tabBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-target') === targetId));
+				panes.forEach(p => p.style.display = (p.id === targetId ? 'block' : 'none'));
+				if (updateUrl !== false) {
+					const url = new URL(window.location.href);
+					url.searchParams.set('tab', tab);
+					history.pushState({ tab: tab }, '', url.pathname + url.search + url.hash);
+				}
+			}
+
+			tabBtns.forEach(btn => {
+				btn.addEventListener('click', () => {
+					const targetId = btn.getAttribute('data-target');
+					activateTab(targetId.replace('section', '').toLowerCase(), true);
+				});
+			});
+
+			window.addEventListener('popstate', () => activateTab(tabFromUrl(), false));
+			activateTab(tabFromUrl(), false);
+
+			function showToast(text) {
+				const t = document.getElementById('toastMsg');
+				if (text) t.textContent = text;
+				t.classList.add('show');
+				setTimeout(() => t.classList.remove('show'), 2200);
+			}
+
+			// Render Bug Detail
+			function renderBug(idx) {
+				const b = HUB_DATA.bugs[idx];
+				const container = document.getElementById('bugDetailSheet');
+				if (!container || !b) return;
+
+				document.querySelectorAll('#bugsList .sidebar-item').forEach((el, i) => {
+					el.classList.toggle('active', i === idx);
+				});
+
+				let imageHtml = '';
+				if (b.image) {
+					imageHtml = `
+						<div class="evidence-img-wrap">
+							<img src="${b.image}" class="evidence-img" alt="${b.code}" onclick="window.open(this.src)">
+						</div>
+						<p class="evidence-caption text-muted"><i class="fas fa-info-circle me-1"></i> ${b.rich.image_caption || ''}</p>
+					`;
+				}
+
+				let videoHtml = '';
+				if (b.video) {
+					let jamLinkHtml = '';
+					if (b.video_link) {
+						jamLinkHtml = ` · <a href="${b.video_link}" target="_blank" rel="noopener" class="fw-bold">${b.video_link_label || 'Jam'}</a>`;
+					}
+					videoHtml = `
+						<div class="evidence-video-wrap">
+							<video class="evidence-video" controls preload="metadata" poster="${b.video_poster || b.image || ''}">
+								<source src="${b.video}" type="video/mp4">
+							</video>
+						</div>
+						<p class="evidence-caption text-muted"><i class="fas fa-video me-1"></i> ${b.rich.video_caption || ''}${jamLinkHtml}</p>
+					`;
+				}
+
+				let evidenceHtml = '';
+				if (b.image || b.video) {
+					evidenceHtml = `
+						<div class="sheet-section">
+							<div class="sheet-section-title"><i class="fas fa-paperclip"></i> ${HUB_DATA.lbl_evidence}</div>
+							<div class="evidence-card">
+								${videoHtml}
+								${imageHtml}
+							</div>
+						</div>
+					`;
+				} else if (b.evidence_link) {
+					evidenceHtml = `
+						<div class="sheet-section">
+							<div class="sheet-section-title"><i class="fas fa-paperclip"></i> ${HUB_DATA.lbl_evidence}</div>
+							<div class="evidence-card">
+								<p class="mb-1"><i class="fas fa-external-link-alt me-1 text-primary"></i> <a href="${b.evidence_link}" target="_blank" rel="noopener" class="fw-bold">${b.evidence_link}</a></p>
+								<p class="evidence-caption text-muted">${b.rich.evidence_note || ''}</p>
+							</div>
+						</div>
+					`;
+				}
+
+				container.innerHTML = `
+					<div class="sheet-top-header">
+						<div class="sheet-meta-tags">
+							<span class="tag-pill tag-code" title="Click to copy ID" onclick="navigator.clipboard.writeText('${b.code}').then(() => showToast())">
+								<i class="far fa-copy me-1"></i>${b.code}
+							</span>
+							<span class="tag-pill ${b.severity.includes('Крит') || b.severity.includes('Crit') ? 'tag-crit' : (b.severity.includes('Сред') || b.severity.includes('Med') ? 'tag-med' : 'tag-high')}">${b.severity}</span>
+							<span class="tag-pill tag-status">${b.status}</span>
+							<span class="tag-project">• ${b.project}</span>
+						</div>
+						<h2 class="sheet-title">${b.title}</h2>
+					</div>
+					<div class="sheet-body">
+						<!-- Meta Fields Table -->
+						<div class="meta-meta-table">
+							<div class="meta-meta-cell">
+								<span class="meta-meta-lbl">${HUB_DATA.lbl_severity}</span>
+								<span class="meta-meta-val">${b.severity}</span>
+							</div>
+							<div class="meta-meta-cell">
+								<span class="meta-meta-lbl">${HUB_DATA.lbl_priority}</span>
+								<span class="meta-meta-val">${b.priority}</span>
+							</div>
+							<div class="meta-meta-cell">
+								<span class="meta-meta-lbl">${HUB_DATA.lbl_status}</span>
+								<span class="meta-meta-val">${b.status}</span>
+							</div>
+							<div class="meta-meta-cell" style="grid-column: 1 / -1;">
+								<span class="meta-meta-lbl">${HUB_DATA.lbl_env}</span>
+								<span class="meta-meta-val font-monospace">${b.env}</span>
+							</div>
+						</div>
+
+						<!-- Description -->
+						<div class="sheet-section">
+							<div class="sheet-section-title"><i class="fas fa-align-left"></i> ${HUB_DATA.lbl_description}</div>
+							<div class="sheet-desc-text rich-text">${b.rich.description}</div>
+						</div>
+
+						<!-- Steps to Reproduce -->
+						<div class="sheet-section">
+							<div class="sheet-section-title"><i class="fas fa-list-ol"></i> ${HUB_DATA.lbl_steps}</div>
+							<ol class="meta-steps-list">
+								${b.steps.map((st, i) => `
+									<li class="meta-step-row">
+										<span class="meta-step-num">${i + 1}</span>
+										<span class="rich-text">${b.rich.steps[i] || st}</span>
+									</li>
+								`).join('')}
+							</ol>
+						</div>
+
+						<!-- Results -->
+						<div class="sheet-section">
+							<div class="result-box result-box-actual">
+								<div class="result-box-title"><i class="fas fa-times-circle"></i> ${HUB_DATA.lbl_actual}</div>
+								<div class="rich-text">${b.rich.actual}</div>
+							</div>
+							<div class="result-box result-box-expected">
+								<div class="result-box-title"><i class="fas fa-check-circle"></i> ${HUB_DATA.lbl_expected}</div>
+								<div class="rich-text">${b.rich.expected}</div>
+							</div>
+						</div>
+
+						${evidenceHtml}
+					</div>
+				`;
+			}
+
+			// Click handler on bug items
+			document.querySelectorAll('#bugsList .sidebar-item').forEach(item => {
+				item.addEventListener('click', () => {
+					const idx = parseInt(item.getAttribute('data-index'), 10);
+					renderBug(idx);
+				});
+			});
+			renderBug(0);
+
+			// Render Cases
+			function renderCase(idx) {
+				const c = HUB_DATA.cases[idx];
+				const container = document.getElementById('caseDetailSheet');
+				if (!container || !c) return;
+
+				document.querySelectorAll('#casesList .sidebar-item').forEach((el, i) => {
+					el.classList.toggle('active', i === idx);
+				});
+
+				const stepsRows = c.steps.map((st, i) => {
+					const rs = c.rich.steps[i] || {};
+					const action = (typeof st === 'string') ? rs : (rs.action || st.action);
+					const expected = (typeof st === 'string') ? '' : (rs.expected_result || st.expected_result);
+					return '<tr><td class="case-steps__num">' + (i + 1) + '</td><td>' + action + '</td><td>' + (expected || '—') + '</td></tr>';
+				}).join('');
+
+				let preconditionsHtml = '';
+				if (c.preconditions) {
+					preconditionsHtml = '<section class="case-block"><h3 class="case-block__title">' + HUB_DATA.lbl_preconditions + '</h3><div class="case-block__body rich-text">' + c.rich.preconditions + '</div></section>';
+				}
+
+				container.innerHTML = `
+					<div class="case-card">
+						<div class="case-card__head">
+							<div class="case-card__meta">
+								<span class="case-card__code" onclick="navigator.clipboard.writeText('${c.code}').then(() => showToast())"><i class="far fa-copy me-1"></i>${c.code}</span>
+								<span class="case-card__suite">${c.project}</span>
+							</div>
+							<h2 class="case-card__title">${c.title}</h2>
+						</div>
+						<div class="case-meta">
+							<div class="case-meta__cell">
+								<span class="case-meta__lbl">${HUB_DATA.lbl_priority}</span>
+								<span class="case-meta__val">${c.priority}</span>
+							</div>
+							<div class="case-meta__cell">
+								<span class="case-meta__lbl">${HUB_DATA.lbl_env}</span>
+								<span class="case-meta__val">${c.env}</span>
+							</div>
+						</div>
+						<div class="case-card__body">
+							<section class="case-block">
+								<h3 class="case-block__title">${HUB_DATA.lbl_case_description}</h3>
+								<div class="case-block__body rich-text">${c.rich.description}</div>
+							</section>
+							${preconditionsHtml}
+							<section class="case-block">
+								<h3 class="case-block__title">${HUB_DATA.lbl_case_steps}</h3>
+								<table class="case-steps">
+									<thead><tr><th class="case-steps__num">#</th><th>${HUB_DATA.lbl_case_step}</th><th>${HUB_DATA.lbl_step_expected}</th></tr></thead>
+									<tbody>${stepsRows}</tbody>
+								</table>
+							</section>
+						</div>
+					</div>
+				`;
+			}
+
+			document.querySelectorAll('#casesList .sidebar-item').forEach(item => {
+				item.addEventListener('click', () => {
+					const idx = parseInt(item.getAttribute('data-index'), 10);
+					renderCase(idx);
+				});
+			});
+			renderCase(0);
+
+			// Render Plans
+			function renderPlan(idx) {
+				const p = HUB_DATA.plans[idx];
+				const container = document.getElementById('planDetailSheet');
+				if (!container || !p) return;
+
+				document.querySelectorAll('#plansList .sidebar-item').forEach((el, i) => {
+					el.classList.toggle('active', i === idx);
+				});
+
+				container.innerHTML = `
+					<div class="sheet-top-header">
+						<div class="sheet-meta-tags">
+							<span class="tag-pill tag-code" onclick="navigator.clipboard.writeText('${p.code}').then(() => showToast())"><i class="far fa-copy me-1"></i>${p.code}</span>
+							<span class="tag-pill tag-crit">${p.severity}</span>
+							<span class="tag-pill tag-status">${p.status}</span>
+							<span class="tag-project">• ${p.project}</span>
+						</div>
+						<h2 class="sheet-title">${p.title}</h2>
+					</div>
+					<div class="sheet-body">
+						<div class="meta-meta-table">
+							<div class="meta-meta-cell">
+								<span class="meta-meta-lbl">${HUB_DATA.lbl_severity}</span>
+								<span class="meta-meta-val">${p.severity}</span>
+							</div>
+							<div class="meta-meta-cell">
+								<span class="meta-meta-lbl">${HUB_DATA.lbl_priority}</span>
+								<span class="meta-meta-val">${p.priority}</span>
+							</div>
+							<div class="meta-meta-cell">
+								<span class="meta-meta-lbl">${HUB_DATA.lbl_status}</span>
+								<span class="meta-meta-val">${p.status}</span>
+							</div>
+							<div class="meta-meta-cell" style="grid-column: 1 / -1;">
+								<span class="meta-meta-lbl">${HUB_DATA.lbl_env}</span>
+								<span class="meta-meta-val font-monospace">${p.env}</span>
+							</div>
+						</div>
+						<div class="sheet-section">
+							<div class="sheet-section-title"><i class="fas fa-align-left"></i> ${HUB_DATA.lbl_description}</div>
+							<div class="sheet-desc-text rich-text">${p.rich.description}</div>
+						</div>
+						<div class="sheet-section">
+							<div class="sheet-section-title"><i class="fas fa-layer-group"></i> Phases & Scope</div>
+							<ol class="meta-steps-list">
+								${p.steps.map((st, i) => `
+									<li class="meta-step-row">
+										<span class="meta-step-num">${i + 1}</span>
+										<span class="rich-text">${p.rich.steps[i] || st}</span>
+									</li>
+								`).join('')}
+							</ol>
+						</div>
+						<div class="sheet-section">
+							<div class="result-box result-box-actual">
+								<div class="result-box-title"><i class="fas fa-award"></i> ${HUB_DATA.lbl_actual}</div>
+								<div class="rich-text">${p.rich.actual}</div>
+							</div>
+							<div class="result-box result-box-expected">
+								<div class="result-box-title"><i class="fas fa-check-circle"></i> ${HUB_DATA.lbl_expected}</div>
+								<div class="rich-text">${p.rich.expected}</div>
+							</div>
+						</div>
+					</div>
+				`;
+			}
+
+			document.querySelectorAll('#plansList .sidebar-item').forEach(item => {
+				item.addEventListener('click', () => {
+					const idx = parseInt(item.getAttribute('data-index'), 10);
+					renderPlan(idx);
+				});
+			});
+			renderPlan(0);
+
+			// Burger
+			const burger = document.querySelector('.site-nav__burger');
+			const menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) {
+				burger.addEventListener('click', () => menu.classList.toggle('open'));
+			}
+
+			// Moving Intertwined Particle Web Animation (Scoped strictly to main-wrapper)
+			(function initParticleWeb() {
+				const canvas = document.getElementById('particleWebCanvas');
+				if (!canvas) return;
+				const ctx = canvas.getContext('2d');
+				const wrapper = canvas.parentElement;
+
+				let width, height;
+				let particles = [];
+				const particleCount = 85;
+				const maxDistance = 150;
+
+				function resize() {
+					const rect = wrapper.getBoundingClientRect();
+					width = canvas.width = wrapper.scrollWidth || rect.width || window.innerWidth;
+					height = canvas.height = wrapper.scrollHeight || rect.height || window.innerHeight;
+				}
+				resize();
+				window.addEventListener('resize', resize);
+				setTimeout(resize, 200);
+				setTimeout(resize, 1000);
+
+				// Particle class
+				class Particle {
+					constructor() {
+						this.x = Math.random() * (width || window.innerWidth);
+						this.y = Math.random() * (height || window.innerHeight);
+						this.vx = (Math.random() - 0.5) * 0.8;
+						this.vy = (Math.random() - 0.5) * 0.8;
+						this.radius = Math.random() * 2 + 1.8;
+					}
+					update() {
+						this.x += this.vx;
+						this.y += this.vy;
+
+						if (this.x < 0) this.x = width;
+						else if (this.x > width) this.x = 0;
+
+						if (this.y < 0) this.y = height;
+						else if (this.y > height) this.y = 0;
+					}
+					draw() {
+						ctx.beginPath();
+						ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+						ctx.fillStyle = '#2563eb';
+						ctx.fill();
+					}
+				}
+
+				for (let i = 0; i < particleCount; i++) {
+					particles.push(new Particle());
+				}
+
+				// Mouse interaction
+				let mouse = { x: null, y: null, radius: 180 };
+				window.addEventListener('mousemove', (e) => {
+					const rect = wrapper.getBoundingClientRect();
+					mouse.x = e.clientX - rect.left;
+					mouse.y = e.clientY - rect.top;
+				});
+				window.addEventListener('mouseleave', () => {
+					mouse.x = null;
+					mouse.y = null;
+				});
+
+				function animate() {
+					ctx.clearRect(0, 0, width, height);
+
+					// Connect lines between nearby particles
+					for (let i = 0; i < particles.length; i++) {
+						for (let j = i + 1; j < particles.length; j++) {
+							const dx = particles[i].x - particles[j].x;
+							const dy = particles[i].y - particles[j].y;
+							const dist = Math.hypot(dx, dy);
+
+							if (dist < maxDistance) {
+								const alpha = (1 - dist / maxDistance) * 0.35;
+								ctx.beginPath();
+								ctx.moveTo(particles[i].x, particles[i].y);
+								ctx.lineTo(particles[j].x, particles[j].y);
+								ctx.strokeStyle = `rgba(37, 99, 235, ${alpha})`;
+								ctx.lineWidth = 1;
+								ctx.stroke();
+							}
+						}
+					}
+
+					// Connect lines to mouse cursor
+					if (mouse.x !== null && mouse.y !== null) {
+						for (let i = 0; i < particles.length; i++) {
+							const dx = particles[i].x - mouse.x;
+							const dy = particles[i].y - mouse.y;
+							const dist = Math.hypot(dx, dy);
+
+							if (dist < mouse.radius) {
+								const alpha = (1 - dist / mouse.radius) * 0.55;
+								ctx.beginPath();
+								ctx.moveTo(particles[i].x, particles[i].y);
+								ctx.lineTo(mouse.x, mouse.y);
+								ctx.strokeStyle = `rgba(29, 78, 216, ${alpha})`;
+								ctx.lineWidth = 1.3;
+								ctx.stroke();
+							}
+						}
+					}
+
+					// Update & draw particles
+					for (let i = 0; i < particles.length; i++) {
+						particles[i].update();
+						particles[i].draw();
+					}
+
+					requestAnimationFrame(animate);
+				}
+				animate();
+			})();
+		});
+	</script>
+</body>
+</html>

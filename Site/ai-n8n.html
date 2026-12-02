@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<title>n8n Automation Workflows — AI · Александр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Три production-пайплайна: контент, продажи, поддержка. Редактор наружу не публикуется — диаграмма воркфлоу + JSON + демо-запись.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Александр Сиротенко</div>
+					<div class="site-nav__role">Lead QA & AI Автоматизация</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index.html"     class="site-nav__link">Главная</a></li>
+				<li><a href="portfolio.html" class="site-nav__link">Портфолио</a></li>
+				<li><a href="resume.html"    class="site-nav__link">Резюме</a></li>
+				<li><a href="docs.html"      class="site-nav__link">Документация</a></li>
+				<li><a href="ai.html"        class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-en.html" class="lang-btn">EN</a>
+					<a href="ai.html"    class="lang-btn active">RU</a>
+					<a href="ai-ua.html" class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Открыть меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · n8n</div>
+					<h1 class="ai-hero__title">n8n Automation Workflows</h1>
+					<p class="ai-hero__lead">Три production-пайплайна: контент, продажи, поддержка. Редактор наружу не публикуется — диаграмма воркфлоу + JSON + демо-запись.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Разделы AI">
+				<a href="ai.html" class="ai-subnav__link">Обзор</a>
+				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n.html" class="ai-subnav__link is-active">🔗 n8n</a>
+				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects.html" class="ai-subnav__link">🧩 Проекты</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations.html" class="ai-subnav__link">🔌 Интеграции</a>
+				<a href="ai-security.html" class="ai-subnav__link">🔐 Безопасность</a>
+				<a href="ai-testing.html" class="ai-subnav__link">🧪 Тестирование</a>
+			</nav>
+
+<section class="ai-section" id="p-n8n">
+				
+
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--draft">макет · воркфлоу не подключены</span>
+					<span class="ai-chip">n8n</span>
+					<span class="ai-chip">PostgreSQL</span>
+					<span class="ai-chip">Telegram API</span>
+					<span class="ai-chip">A/B промптов</span>
+					<span class="ai-chip">cost tracking</span>
+				</div>
+
+				<div class="ai-grid ai-grid--3" style="margin-bottom: 20px;">
+					<div class="ai-card ai-card--soft">
+						<div class="ai-card__title">📰 Content Publisher</div>
+						<p class="ai-card__text">Автономная новостная редакция: 7 RSS → дедуп → LLM → Telegram.</p>
+						<div class="ai-card__meta">26 узлов · 27 связей</div>
+					</div>
+					<div class="ai-card ai-card--soft">
+						<div class="ai-card__title">🎯 Lead Qualification</div>
+						<p class="ai-card__text">B2B-квалификация лидов с A/B-тестом промптов и записью в CRM.</p>
+						<div class="ai-card__meta">22 узла · 23 связи</div>
+					</div>
+					<div class="ai-card ai-card--soft">
+						<div class="ai-card__title">💬 AI Support</div>
+						<p class="ai-card__text">Интеллектуальная техподдержка с передачей оператору.</p>
+						<div class="ai-card__meta">20 узлов · 20 связей</div>
+					</div>
+				</div>
+
+				<details class="ai-acc" open>
+					<summary>📰 Automated AI Content Publisher — «Автономная новостная редакция»</summary>
+					<div class="ai-acc__body">
+						<p class="ai-text">
+							7 RSS-лент (Forklog, Habr, Habr AI, TechCrunch AI, MIT Tech Review, Decoder, DailyAI)
+							→ единый дедуп: ссылки в пачке + история публикаций (similarity по заголовкам, реестр в staticData)
+							→ очистка текста и извлечение обложки (enclosure / media:content / og:image, при промахе — SERP fallback)
+							→ детектор темы (crypto / AI) и предфильтр по интересам
+							→ LLM переводит и сжимает материал в строгий JSON (важность, релевантность, заголовок, 3–4 предложения,
+							вывод, теги; temperature 0.2 для стабильного JSON) → форматирование поста (HTML)
+							→ порог релевантности (relevance_score от LLM) → публикация в Telegram (фото или текст);
+							стоимость LLM-шага (usage → $) пишется в llm_usage. Человека в цикле нет.
+						</p>
+
+						<div class="ai-block">
+							<h4 class="ai-block__title">Цепочка узлов</h4>
+							<div class="ai-pipeline">
+								<div class="ai-step"><div class="ai-step__title">7 × RSS</div><div class="ai-step__text">Forklog · Habr · Habr AI · TechCrunch AI · MIT · Decoder · DailyAI</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Deduplication</div><div class="ai-step__text">ссылки + similarity заголовков</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Preprocessing</div><div class="ai-step__text">текст + обложка</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Topic Detector</div><div class="ai-step__text">crypto / AI</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Interest Pre-Filter</div><div class="ai-step__text">отсев нерелевантного</div></div>
+							</div>
+							<div class="ai-pipeline" style="margin-top: 8px;">
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">AI Translate</div><div class="ai-step__text">LLM → строгий JSON</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Final Formatting</div><div class="ai-step__text">HTML-пост</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Relevance Gate</div><div class="ai-step__text">порог relevance_score</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">SERP Image Fallback</div><div class="ai-step__text">если обложки нет</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--ok"><div class="ai-step__title">Telegram</div><div class="ai-step__text">фото или текст</div></div>
+							</div>
+						</div>
+
+						<div class="ai-split ai-split--even ai-block">
+							<div>
+								<div class="ai-card">
+									<div class="ai-card__title">Технологии</div>
+									<p class="ai-card__text">n8n · 7 × RSS · Code (JS) · LLM JSON · og:image + SerpAPI fallback · cost tracking · Telegram · LLM: OpenAI / Compatible LLM</p>
+									<div class="ai-card__meta">Воркфлоу: AI &amp; Crypto News Analytics (Advanced) v2</div>
+								</div>
+							</div>
+							<div>
+								<div class="ai-video">
+									<div>
+										<div class="ai-video__play"><i class="fas fa-play"></i></div>
+										<div class="ai-video__label">Демо-запись</div>
+										<div class="ai-video__hint">news_demo.mp4 · подключим после VPS</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</details>
+
+				<details class="ai-acc">
+					<summary>🎯 Lead Qualification &amp; Scoring — «B2B-квалификация лидов с A/B-тестом промптов»</summary>
+					<div class="ai-acc__body">
+						<p class="ai-text">
+							Лид приходит с веб-формы (webhook, Basic Auth) → валидация email/телефона → обогащение из Postgres-CRM
+							нативной нодой (контакт/компания, параметризованный SQL $1..$9) → A/B два промпта скорринга
+							(conservative vs aggressive) → JSON-score (0–100, tier, next action) → ветка «hot &gt; 70»
+							→ Telegram-алерт + upsert лида в CRM (нативная Postgres-нода, INSERT … ON CONFLICT, параметры $1..$16)
+							→ стоимость скоринга (usage → $ через прайс-таблицу) в llm_usage
+							→ в ответ вебхука идёт сводка A/B (n и средний скор каждой руки, текущий победитель) и cost_usd.
+						</p>
+
+						<div class="ai-block">
+							<h4 class="ai-block__title">Цепочка узлов</h4>
+							<div class="ai-pipeline">
+								<div class="ai-step"><div class="ai-step__title">Webhook</div><div class="ai-step__text">Basic Auth · веб-форма</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Validate Lead</div><div class="ai-step__text">email / телефон</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Enrich Contact</div><div class="ai-step__text">Postgres: контакт + компания</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">A/B IF</div><div class="ai-step__text">conservative vs aggressive</div></div>
+							</div>
+							<div class="ai-pipeline" style="margin-top: 8px;">
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">LLM Scorer</div><div class="ai-step__text">JSON: score 0–100 · tier · next action</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Score &gt; 70?</div><div class="ai-step__text">hot-лид</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Telegram Hot Alert</div><div class="ai-step__text">менеджер получает лида</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--ok"><div class="ai-step__title">Save Lead (Postgres)</div><div class="ai-step__text">INSERT … ON CONFLICT</div></div>
+							</div>
+						</div>
+
+						<div class="ai-split ai-split--even ai-block">
+							<div>
+								<div class="ai-card">
+									<div class="ai-card__title">Технологии</div>
+									<p class="ai-card__text">n8n · Webhook (Basic Auth) · Postgres CRM (native nodes, params) · A/B prompt testing · cost tracking · Telegram · LLM: OpenAI / Compatible LLM</p>
+									<div class="ai-card__meta">Воркфлоу: Lead Qualification Flow · порог hot &gt; 70</div>
+								</div>
+							</div>
+							<div>
+								<div class="ai-video">
+									<div>
+										<div class="ai-video__play"><i class="fas fa-play"></i></div>
+										<div class="ai-video__label">Демо-запись</div>
+										<div class="ai-video__hint">leadqual_demo.mp4 · подключим после VPS</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</details>
+
+				<details class="ai-acc">
+					<summary>💬 AI Support &amp; Escalation — «Интеллектуальная техподдержка с передачей оператору»</summary>
+					<div class="ai-acc__body">
+						<p class="ai-text">
+							Telegram-триггер → сообщение и состояние пользователя пишутся в Postgres (user_states) → в режиме оператора
+							диалог сразу пересылается оператору → нативный Text Classifier (AI-нода n8n + LLM Chat Model) решает
+							simple / operator, с fallback «other» → простые вопросы закрывает локальный RAG-сервис (FastAPI + Qdrant),
+							сложные (оплаты, жалобы, недовольный клиент) переводят пользователя в режим оператора; оператору уходит алерт
+							с ID пользователя и текстом вопроса, а ответ доставляется обычным Reply на алерт; есть закрытие диалога
+							и сброс в режим бота.
+						</p>
+
+						<div class="ai-block">
+							<h4 class="ai-block__title">Ветки диалога</h4>
+							<div class="ai-pipeline">
+								<div class="ai-step"><div class="ai-step__title">Telegram Trigger</div><div class="ai-step__text">сообщение пользователя</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Register User</div><div class="ai-step__text">Postgres user_states</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">Classify</div><div class="ai-step__text">simple / operator / other</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--ok"><div class="ai-step__title">RAG Answer</div><div class="ai-step__text">FastAPI + Qdrant</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Send to User</div><div class="ai-step__text">ответ в Telegram</div></div>
+							</div>
+						</div>
+
+						<div class="ai-split ai-split--even ai-block">
+							<div>
+								<div class="ai-card">
+									<div class="ai-card__title">Технологии</div>
+									<p class="ai-card__text">n8n · Telegram API · Postgres (user_states) · AI nodes (Text Classifier) · RAG (FastAPI + Qdrant) · human handoff</p>
+									<div class="ai-card__meta">Воркфлоу: AI Support &amp; Escalation</div>
+								</div>
+							</div>
+							<div>
+								<div class="ai-video">
+									<div>
+										<div class="ai-video__play"><i class="fas fa-play"></i></div>
+										<div class="ai-video__label">Демо-запись</div>
+										<div class="ai-video__hint">support_demo.mp4 · подключим после VPS</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</details>
+
+				<div class="ai-block">
+					<div class="ai-callout">
+						<div class="ai-callout__icon">📄</div>
+						<div>
+							<p>Диаграмма строится из реального графа воркфлоу (JSON, экспортированный из n8n): узлы и связи — как в редакторе.
+							n8n-редактор и креды наружу не публикуются, секреты в JSON заменены плейсхолдерами.
+							Полный JSON каждого воркфлоу доступен для скачивания в демо.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Александр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA & AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Александр Сиротенко. Все права защищены.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="portfolio.html">Портфолио</a></li>
+					<li><a href="resume.html">Резюме</a></li>
+					<li><a href="docs.html">Документация</a></li>
+					<li><a href="ai.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

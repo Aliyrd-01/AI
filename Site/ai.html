@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<title>AI Портфолио — RAG, n8n, агенты, MCP — Александр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="AI-портфолио: production RAG с гибридным поиском и реранкингом, n8n-автоматизации, мультиагентные системы, собственные MCP-серверы, бенчмарки LLM и Unified Agent.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Александр Сиротенко</div>
+					<div class="site-nav__role">Lead QA & AI Автоматизация</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index.html"     class="site-nav__link">Главная</a></li>
+				<li><a href="portfolio.html" class="site-nav__link">Портфолио</a></li>
+				<li><a href="resume.html"    class="site-nav__link">Резюме</a></li>
+				<li><a href="docs.html"      class="site-nav__link">Документация</a></li>
+				<li><a href="ai.html"        class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-en.html" class="lang-btn">EN</a>
+					<a href="ai.html"    class="lang-btn active">RU</a>
+					<a href="ai-ua.html" class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Открыть меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+<header class="ai-hero">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow">
+						<span class="ai-hero__dot"></span>
+						Products
+					</div>
+					<h1 class="ai-hero__title">AI Портфолио:<br>RAG, автоматизации и <span>агенты</span></h1>
+					<p class="ai-hero__lead">
+						Разборы рабочих пайплайнов и замеренные метрики: production RAG с гибридным поиском,
+						n8n-воркфлоу, мультиагентные системы, собственные MCP-серверы и Unified Agent.
+					</p>
+					<div class="ai-hero__cta">
+						<a href="ai-rag.html" class="ai-btn ai-btn--primary">
+							<i class="fas fa-search"></i> Смотреть RAG
+						</a>
+						<a href="#products" class="ai-btn ai-btn--ghost">
+							Все продукты <i class="fas fa-arrow-down"></i>
+						</a>
+					</div>
+					<div class="ai-hero__stats">
+						<div>
+							<div class="ai-hero__stat-value">12</div>
+							<div class="ai-hero__stat-label">разделов</div>
+						</div>
+						<div>
+							<div class="ai-hero__stat-value">0.867</div>
+							<div class="ai-hero__stat-label">Hit@5 · hybrid + CE</div>
+						</div>
+						<div>
+							<div class="ai-hero__stat-value">10</div>
+							<div class="ai-hero__stat-label">MCP-инструментов</div>
+						</div>
+						<div>
+							<div class="ai-hero__stat-value">1.000</div>
+							<div class="ai-hero__stat-label">валидных цитат</div>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Разделы AI">
+				<a href="ai.html" class="ai-subnav__link is-active">Обзор</a>
+				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n.html" class="ai-subnav__link">🔗 n8n</a>
+				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects.html" class="ai-subnav__link">🧩 Проекты</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations.html" class="ai-subnav__link">🔌 Интеграции</a>
+				<a href="ai-security.html" class="ai-subnav__link">🔐 Безопасность</a>
+				<a href="ai-testing.html" class="ai-subnav__link">🧪 Тестирование</a>
+			</nav>
+
+<section class="ai-section" id="products">
+				<div class="ai-section__head">
+					<div class="ai-section__icon">🧠</div>
+					<div>
+						<h2 class="ai-section__title">Products</h2>
+						<p class="ai-section__caption">
+							Витрина решений: каждый сервис — отдельная страница с настройками, примерами и интерактивным демо.
+						</p>
+					</div>
+					<span class="ai-section__num">01</span>
+				</div>
+
+				<div class="ai-products">
+					<a href="ai-rag.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🔎</div>
+							<h3 class="ai-product__name">RAG</h3>
+						</div>
+						<p class="ai-product__desc">
+							Гибридный retrieval (dense+sparse RRF), CrossEncoder-реранкинг, цитаты, честный отказ,
+							11 стратегий, замеренные метрики.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">Qdrant</span>
+							<span class="ai-product__tag">FastEmbed</span>
+							<span class="ai-product__tag">LangChain</span>
+						</div>
+						<div class="ai-product__foot"><span>Открыть демо</span><span>→</span></div>
+					</a>
+
+					<a href="ai-n8n.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🔗</div>
+							<h3 class="ai-product__name">n8n</h3>
+						</div>
+						<p class="ai-product__desc">
+							3 воркфлоу: Content Publisher (RSS→LLM→Telegram), Lead Qualification (MCP + A/B промптов + CRM),
+							AI Support &amp; Escalation.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">n8n</span>
+							<span class="ai-product__tag">PostgreSQL</span>
+							<span class="ai-product__tag">Telegram</span>
+						</div>
+						<div class="ai-product__foot"><span>Пайплайны</span><span>→</span></div>
+					</a>
+
+					<a href="ai-agents.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🤖</div>
+							<h3 class="ai-product__name">Agents</h3>
+						</div>
+						<p class="ai-product__desc">
+							Многоагентная система AutoAgent (triage → File/Web/Coding, multi-model по фазам)
+							и 3 примера реализации.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">AutoAgent</span>
+							<span class="ai-product__tag">Multi-model</span>
+						</div>
+						<div class="ai-product__foot"><span>Агенты</span><span>→</span></div>
+					</a>
+
+					<a href="ai-mcp.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🔌</div>
+							<h3 class="ai-product__name">MCP</h3>
+						</div>
+						<p class="ai-product__desc">
+							MCP-серверы к PostgreSQL/MySQL (Streamable HTTP): агент делает SQL через чат.
+							Используются в n8n Lead Qualification и Unified Agent.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">MCP</span>
+							<span class="ai-product__tag">Node.js</span>
+							<span class="ai-product__tag">Bearer</span>
+						</div>
+						<div class="ai-product__foot"><span>MCP серверы</span><span>→</span></div>
+					</a>
+
+					<a href="ai-benchmarks.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">📊</div>
+							<h3 class="ai-product__name">Benchmarks</h3>
+						</div>
+						<p class="ai-product__desc">
+							Метрики retrieval/генерации (Hit@5, NDCG@10, faithfulness) и сравнение LLM
+							по TruthfulQA / GSM8K / BBH.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">RAGAS</span>
+							<span class="ai-product__tag">Eval</span>
+						</div>
+						<div class="ai-product__foot"><span>Метрики</span><span>→</span></div>
+					</a>
+
+					<a href="ai-unified.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🧭</div>
+							<h3 class="ai-product__name">Unified Agent</h3>
+						</div>
+						<p class="ai-product__desc">
+							Один tool-calling агент: сам выбирает RAG-поиск или CRM (PostgreSQL через MCP).
+							Read-only SQL, белый список таблиц, PII-маскирование, трейс и eval-базлайн.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">Tool calling</span>
+							<span class="ai-product__tag">Guardrails</span>
+						</div>
+						<div class="ai-product__foot"><span>Демо агента</span><span>→</span></div>
+					</a>
+
+
+
+				</div>
+			</section>
+
+			<!-- ===== Информационные разделы ===== -->
+			<section class="ai-section" id="info">
+				<div class="ai-section__head">
+					<div class="ai-section__icon">🗂</div>
+					<div>
+						<h2 class="ai-section__title">Информационные разделы</h2>
+						<p class="ai-section__caption">
+							Матрица интеграций, слои защиты, методика тестирования и контакты — отдельные страницы
+							с артефактами и примерами из демо.
+						</p>
+					</div>
+					<span class="ai-section__num">02</span>
+				</div>
+
+				<div class="ai-grid ai-grid--2">
+					<a href="ai-integrations.html" class="ai-card ai-card--hover" style="display: block; text-decoration: none; color: inherit;">
+						<div class="ai-card__title">🔌 Интеграции</div>
+						<p class="ai-card__text">Матрица связей: источники данных и приёмники — протокол, статус в демо и что нужно для подключения. Схема без мокапов.</p>
+						<div class="ai-card__meta">Qdrant · PostgreSQL · Telegram · n8n · MCP</div>
+					</a>
+					<a href="ai-security.html" class="ai-card ai-card--hover" style="display: block; text-decoration: none; color: inherit;">
+						<div class="ai-card__title">🔐 Безопасность и Guardrails</div>
+						<p class="ai-card__text">Read-only SQL, белый список таблиц, PII-маскирование, Bearer-авторизация, лимиты шагов — слои защиты и проверенные примеры.</p>
+						<div class="ai-card__meta">read-only · allowlist · PII · audit</div>
+					</a>
+					<a href="ai-testing.html" class="ai-card ai-card--hover" style="display: block; text-decoration: none; color: inherit;">
+						<div class="ai-card__title">🧪 Тестирование RAG и Agents</div>
+						<p class="ai-card__text">Quality gates и evalы: что именно проверяется в RAG, агентах и воркфлоу, как это встроить в CI и что попадёт в отчёт.</p>
+						<div class="ai-card__meta">RAGAS · Hit@K · MRR · NDCG</div>
+					</a>
+
+				</div>
+			</section>
+
+
+<section class="ai-section" id="p-video">
+				<div class="ai-section__head">
+					<div class="ai-section__icon">🎬</div>
+					<div>
+						<h2 class="ai-section__title">Демо-видео</h2>
+						<p class="ai-section__caption">Тур по хабу: все разделы и живые демо.</p>
+					</div>
+					<span class="ai-section__num">03</span>
+				</div>
+
+				<div class="ai-split ai-split--even">
+					<div>
+						<h4 class="ai-block__title">Русская озвучка</h4>
+						<div class="ai-video">
+							<div>
+								<div class="ai-video__play"><i class="fas fa-play"></i></div>
+								<div class="ai-video__label">hub-demo-ru.mp4</div>
+								<div class="ai-video__hint">плеер появится после подключения</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<h4 class="ai-block__title">English voiceover</h4>
+						<div class="ai-video">
+							<div>
+								<div class="ai-video__play"><i class="fas fa-play"></i></div>
+								<div class="ai-video__label">hub-demo-en.mp4</div>
+								<div class="ai-video__hint">плеер появится после подключения</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<div class="ai-callout">
+						<div class="ai-callout__icon">🧰</div>
+						<div>
+							<p><strong>Стек:</strong> Python · Streamlit · Qdrant · FastEmbed · LangChain · n8n · PostgreSQL · MCP · Docker</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Александр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA & AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Александр Сиротенко. Все права защищены.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="portfolio.html">Портфолио</a></li>
+					<li><a href="resume.html">Резюме</a></li>
+					<li><a href="docs.html">Документация</a></li>
+					<li><a href="ai.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

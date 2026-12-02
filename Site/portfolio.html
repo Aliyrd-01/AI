@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ru"> 
+<head>
+	<title>Александр Сиротенко — Портфолио проектов QA &amp; AI</title>
+	
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" href="favicon.ico"> 
+	
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+	
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+	
+	<!-- DevResume Theme CSS -->  
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+	
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- Shared page hero (same look as ai.html) -->
+	<link rel="stylesheet" href="assets/css/site-hero.css">
+
+	<style>
+		.project-nav-btn {
+			font-weight: 600;
+			font-size: 0.9rem;
+			padding: 8px 18px;
+			border-radius: 6px;
+			transition: all 0.2s ease;
+		}
+		.project-nav-btn.active {
+			background-color: #434e5e !important;
+			color: #ffffff !important;
+			border-color: #434e5e !important;
+			box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+		}
+		.project-hero-frame {
+			position: relative;
+			border-radius: 12px;
+			overflow: hidden;
+			border: 1px solid #e1e7ee;
+			box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+			background-color: #0e1117;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+			min-height: 320px;
+			width: 100%;
+		}
+		.project-hero-frame img {
+			width: 100%;
+			height: 100%;
+			display: block;
+			object-fit: cover;
+			object-position: center top;
+			transition: transform 0.3s ease;
+		}
+		.project-hero-frame:hover img {
+			transform: scale(1.02);
+		}
+		.image-zoom-btn {
+			position: absolute;
+			top: 14px;
+			right: 14px;
+			width: 36px;
+			height: 36px;
+			background: rgba(14, 17, 23, 0.75);
+			backdrop-filter: blur(4px);
+			color: #ffffff;
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			border-radius: 8px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 0.9rem;
+			text-decoration: none;
+			transition: all 0.2s ease;
+			z-index: 10;
+		}
+		.image-zoom-btn:hover {
+			background: #434e5e;
+			color: #ffffff;
+			transform: scale(1.1);
+		}
+		.slider-btn {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 44px;
+			height: 44px;
+			background: rgba(255, 255, 255, 0.92);
+			color: #434e5e;
+			border: 1px solid rgba(0, 0, 0, 0.1);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			font-size: 1.15rem;
+			box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+			transition: all 0.2s ease;
+			z-index: 10;
+		}
+		.slider-btn:hover {
+			background: #434e5e;
+			color: #ffffff;
+			transform: translateY(-50%) scale(1.08);
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+		}
+		.slider-btn--prev {
+			left: 16px;
+		}
+		.slider-btn--next {
+			right: 16px;
+		}
+		.slider-indicators {
+			position: absolute;
+			bottom: 14px;
+			left: 50%;
+			transform: translateX(-50%);
+			background: rgba(14, 17, 23, 0.82);
+			backdrop-filter: blur(4px);
+			color: #ffffff;
+			padding: 4px 16px;
+			border-radius: 20px;
+			font-size: 0.8rem;
+			font-weight: 600;
+			letter-spacing: 0.03em;
+			z-index: 5;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+			white-space: nowrap;
+		}
+		.thumb-card {
+			cursor: pointer;
+			transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+		}
+		.thumb-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 6px 18px rgba(0,0,0,0.1) !important;
+			border-color: #434e5e !important;
+		}
+		.thumb-card.active {
+			border: 2px solid #434e5e !important;
+			background-color: #f8fafc;
+		}
+		/* Lightbox overlay */
+		.lightbox-overlay {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.88);
+			backdrop-filter: blur(6px);
+			z-index: 9999;
+			justify-content: center;
+			align-items: center;
+			cursor: zoom-out;
+			animation: lightboxFadeIn 0.25s ease;
+		}
+		.lightbox-overlay.active {
+			display: flex;
+		}
+		@keyframes lightboxFadeIn {
+			from { opacity: 0; }
+			to { opacity: 1; }
+		}
+		.lightbox-overlay img {
+			max-width: 92vw;
+			max-height: 90vh;
+			border-radius: 8px;
+			box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+			cursor: default;
+			animation: lightboxZoomIn 0.3s ease;
+		}
+		@keyframes lightboxZoomIn {
+			from { transform: scale(0.85); opacity: 0; }
+			to { transform: scale(1); opacity: 1; }
+		}
+		.lightbox-close {
+			position: absolute;
+			top: 20px;
+			right: 24px;
+			width: 44px;
+			height: 44px;
+			background: rgba(255, 255, 255, 0.15);
+			backdrop-filter: blur(4px);
+			color: #ffffff;
+			border: 1px solid rgba(255, 255, 255, 0.25);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.3rem;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			z-index: 10000;
+		}
+		.lightbox-close:hover {
+			background: rgba(255, 255, 255, 0.3);
+			transform: scale(1.1);
+		}
+		.lightbox-title {
+			position: absolute;
+			bottom: 20px;
+			left: 50%;
+			transform: translateX(-50%);
+			color: #ffffff;
+			background: rgba(0, 0, 0, 0.6);
+			backdrop-filter: blur(4px);
+			padding: 6px 20px;
+			border-radius: 20px;
+			font-size: 0.85rem;
+			font-weight: 500;
+			white-space: nowrap;
+		}
+	</style>
+</head> 
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+	<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Александр Сиротенко</div>
+					<div class="site-nav__role">Lead QA &amp; AI Автоматизация</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index.html"      class="site-nav__link">Главная</a></li>
+				<li><a href="portfolio.html" class="site-nav__link active">Портфолио</a></li>
+				<li><a href="resume.html"    class="site-nav__link">Резюме</a></li>
+				<li><a href="docs.html"      class="site-nav__link">Документация</a></li>
+				<li><a href="ai.html"        class="site-nav__link">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="portfolio-en.html" class="lang-btn ">EN</a>
+					<a href="portfolio.html"    class="lang-btn active">RU</a>
+					<a href="portfolio-ua.html" class="lang-btn ">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Toggle menu">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Main Wrapper ===== -->
+	<div class="main-wrapper">
+		<div class="container">
+
+			<header class="page-hero">
+				<div class="page-hero__inner">
+					<div class="page-hero__eyebrow">
+						<span class="page-hero__dot"></span>
+						Коммерческие IT-продукты
+					</div>
+					<h1 class="page-hero__title">Портфолио проектов</h1>
+					<p class="page-hero__lead">Коммерческие IT-продукты, сложные интеграции и комплексное обеспечение качества.</p>
+				</div>
+			</header>
+
+			<article class="resume-wrapper mx-auto theme-bg-light p-4 p-md-5 mb-5 shadow-lg">
+
+				<!-- Top Project Navigation Tabs -->
+				<div class="d-flex flex-wrap gap-2 mb-4">
+					<button class="btn btn-outline-secondary project-nav-btn active" data-target="lunu">
+						Lunu.io
+					</button>
+					<button class="btn btn-outline-secondary project-nav-btn " data-target="lunu-terminal">
+						Lunu POS Terminal
+					</button>
+					<button class="btn btn-outline-secondary project-nav-btn " data-target="ryo">
+						RYO Digital
+					</button>
+					<button class="btn btn-outline-secondary project-nav-btn " data-target="expofp">
+						ExpoFP
+					</button>
+					<button class="btn btn-outline-secondary project-nav-btn " data-target="sqlbak">
+						SQLBak
+					</button>
+					<button class="btn btn-outline-secondary project-nav-btn " data-target="sbf">
+						SQLBackupAndFTP
+					</button>
+				</div>
+
+				<hr class="my-4">
+
+				<!-- Project Showcases -->
+				<div id="project-container">
+
+					<!-- Showcase: lunu -->
+					<div class="project-showcase " id="showcase-lunu">
+						
+						<!-- Row 1: Sidebar Meta + Hero Screenshot -->
+						<div class="row g-4 align-items-stretch mb-4">
+							
+							<!-- Left Meta Column (4 cols) -->
+							<div class="col-12 col-lg-4 d-flex flex-column">
+								<div class="p-4 rounded border bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
+									<div>
+										<div class="mb-3">
+											<span class="badge bg-primary px-3 py-1 text-uppercase small">QA (Senior) / AI Automation Engineer</span>
+										</div>
+										
+										<h4 class="fw-bold mb-1" style="color: #434e5e;">Lunu.io (Lunu Pay)</h4>
+										<div class="text-muted small mb-3">Lunu Solutions GmbH (Германия, lunu.io) • Сентябрь 2020 — июль 2026</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Описание проекта:</div>
+											<p class="small text-muted mb-0" style="line-height: 1.6;">Lunu — платежный шлюз и экосистема криптовалютных платежей Web3, позволяющая принимать и оплачивать покупки криптовалютой онлайн и в розничных магазинах (терминалы Lunu POS, виджет Lunu Pay, мобильные кошельки).</p>
+										</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Навыки и технологии:</div>
+											<div class="d-flex flex-wrap gap-1">
+											<span class="badge bg-light text-dark border small">Blockchain</span>
+											<span class="badge bg-light text-dark border small">Cryptocurrency</span>
+											<span class="badge bg-light text-dark border small">Crypto Wallet</span>
+											<span class="badge bg-light text-dark border small">KYC/AML</span>
+											<span class="badge bg-light text-dark border small">Anti-fraud</span>
+											<span class="badge bg-light text-dark border small">Postman</span>
+											<span class="badge bg-light text-dark border small">gRPC</span>
+											<span class="badge bg-light text-dark border small">SQL</span>
+											<span class="badge bg-light text-dark border small">n8n Automation</span>
+											<span class="badge bg-light text-dark border small">RAG (Qdrant)</span>
+											<span class="badge bg-light text-dark border small">GitLab CI</span>
+										</div>
+									</div>
+
+									<div class="mb-3">
+										<div class="fw-bold small text-dark text-uppercase mb-1">Платформа:</div>
+										<div class="small text-muted"><i class="fas fa-desktop me-1 text-primary"></i>Web, iOS, Android, POS-терминалы</div>
+									</div>
+									</div>
+
+									<div class="pt-3">
+										<a href="https://lunu.io" target="_blank" class="btn btn-sm btn-outline-primary w-100">
+											<i class="fas fa-external-link-alt me-1"></i> Перейти на сайт
+										</a>
+									</div>
+								</div>
+							</div>
+
+							<!-- Right Hero Screenshot Column (8 cols) -->
+							<div class="col-12 col-lg-8 d-flex flex-column">
+								<div class="project-hero-frame shadow-sm position-relative h-100 flex-grow-1">
+									<img src="assets/images/project-lunu.jpg" alt="Lunu.io (Lunu Pay)">
+
+									<!-- Zoom / Lightbox -->
+									<button class="image-zoom-btn" data-lightbox-src="assets/images/project-lunu.jpg" data-lightbox-alt="Lunu.io (Lunu Pay)" title="Open full image" aria-label="Open full image">
+										<i class="fas fa-expand"></i>
+									</button>
+
+									<!-- Slider Controls -->
+									<button class="slider-btn slider-btn--prev" data-target="sbf" aria-label="Предыдущий проект" title="SQLBackupAndFTP">
+										<i class="fas fa-chevron-left"></i>
+									</button>
+									<button class="slider-btn slider-btn--next" data-target="lunu-terminal" aria-label="Следующий проект" title="Lunu POS Terminal">
+										<i class="fas fa-chevron-right"></i>
+									</button>
+
+									<!-- Slide Info Indicator -->
+									<div class="slider-indicators">
+										<span><i class="fas fa-layer-group me-1"></i> 1 / 6 • Lunu.io</span>
+									</div>
+								</div>
+							</div>
+
+						</div>
+
+						<!-- Row 2: Responsibilities -->
+						<div class="p-4 rounded border bg-white shadow-sm mb-4">
+							<h5 class="fw-bold text-uppercase mb-3" style="color: #434e5e; border-bottom: 2px solid #58677c; padding-bottom: 0.5rem; letter-spacing: 0.05rem;">
+								<i class="fas fa-tasks me-2 text-primary"></i>Обязанности и выполненная работа
+							</h5>
+							<ul class="ps-3 mb-0 small" style="color: #4a5568; line-height: 1.75;">
+								<li class="mb-2">Тестирование KYC/AML-процессов: верификация пользователей, проверки лимитов, anti-fraud сценарии и compliance-флоу</li>
+								<li class="mb-2">Тестирование transaction monitoring, risk scoring и обработки подозрительных транзакций</li>
+								<li class="mb-2">Тестирование жизненного цикла блокчейн-транзакций: pending, confirmation, failed, refunded</li>
+								<li class="mb-2">Валидация webhook-уведомлений и интеграций с внешними платёжными провайдерами</li>
+								<li class="mb-2">Валидация логирования, audit trail и обработки платёжных ошибок</li>
+								<li class="mb-2">Тестирование сценариев с несколькими валютами и конвертации crypto-to-fiat</li>
+								<li class="mb-2">Анализ бэкенд-логов и ответов API для выявления проблем интеграции</li>
+								<li class="mb-2">Использование Postman, gRPC-инструментов и SQL-запросов для тестирования бэкенд-сервисов</li>
+								<li class="mb-2">Тестирование высоконагруженных и edge-case платёжных сценариев</li>
+								<li class="mb-2">Автоматизация API-тестов (создание REST / gRPC тестов и запуск в GitLab CI)</li>
+								<li class="mb-2">Участие в валидации релизов и production smoke-тестировании</li>
+								<li class="mb-2">Разрабатывал n8n-воркфлоу для генерации тестовых данных, API-регрессии и многошаговых тестовых сценариев с условным ветвлением и обработкой ошибок</li>
+								<li class="mb-2">Построил RAG-систему внутреннего поиска знаний на n8n + LangChain + Qdrant для быстрого доступа к документации проектов и истории решённых задач</li>
+								<li class="mb-2">Интегрировал LLM-пайплайн анализа логов для автоматической классификации ошибок и инсайтов по отладке из бэкенд-логов</li>
+								<li class="mb-2">Спроектировал AI-отчётность по тестированию: автоматическая агрегация результатов с GPT-саммари и анализом трендов</li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Showcase: lunu-terminal -->
+					<div class="project-showcase d-none" id="showcase-lunu-terminal">
+						
+						<!-- Row 1: Sidebar Meta + Hero Screenshot -->
+						<div class="row g-4 align-items-stretch mb-4">
+							
+							<!-- Left Meta Column (4 cols) -->
+							<div class="col-12 col-lg-4 d-flex flex-column">
+								<div class="p-4 rounded border bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
+									<div>
+										<div class="mb-3">
+											<span class="badge bg-primary px-3 py-1 text-uppercase small">QA (Senior) / Embedded &amp; Payment Systems</span>
+										</div>
+										
+										<h4 class="fw-bold mb-1" style="color: #434e5e;">Lunu POS Terminal (lunu.io/terminal)</h4>
+										<div class="text-muted small mb-3">Lunu Solutions GmbH (Германия, lunu.io) • Сентябрь 2020 — июль 2026</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Описание проекта:</div>
+											<p class="small text-muted mb-0" style="line-height: 1.6;">Lunu Terminal — инновационный автономный POS-терминал для розничной торговли, позволяющий мерчантам принимать оплату криптовалютой (BTC, ETH, USDT и др.) в офлайн-магазинах с мгновенной конвертацией в фиат, генерацией динамических QR-кодов и поддержкой NFC.</p>
+										</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Навыки и технологии:</div>
+											<div class="d-flex flex-wrap gap-1">
+											<span class="badge bg-light text-dark border small">POS Terminal</span>
+											<span class="badge bg-light text-dark border small">Hardware / Embedded</span>
+											<span class="badge bg-light text-dark border small">Cryptocurrency</span>
+											<span class="badge bg-light text-dark border small">NFC Payments</span>
+											<span class="badge bg-light text-dark border small">Dynamic QR Code</span>
+											<span class="badge bg-light text-dark border small">Crypto-to-Fiat</span>
+											<span class="badge bg-light text-dark border small">OTA Firmware Updates</span>
+											<span class="badge bg-light text-dark border small">gRPC / REST API</span>
+											<span class="badge bg-light text-dark border small">Transaction Lifecycle</span>
+										</div>
+									</div>
+
+									<div class="mb-3">
+										<div class="fw-bold small text-dark text-uppercase mb-1">Платформа:</div>
+										<div class="small text-muted"><i class="fas fa-desktop me-1 text-primary"></i>Hardware POS Terminal (Custom Android OS / Linux), NFC, QR Scanner</div>
+									</div>
+									</div>
+
+									<div class="pt-3">
+										<a href="https://lunu.io/terminal" target="_blank" class="btn btn-sm btn-outline-primary w-100">
+											<i class="fas fa-external-link-alt me-1"></i> Перейти на сайт
+										</a>
+									</div>
+								</div>
+							</div>
+
+							<!-- Right Hero Screenshot Column (8 cols) -->
+							<div class="col-12 col-lg-8 d-flex flex-column">
+								<div class="project-hero-frame shadow-sm position-relative h-100 flex-grow-1">
+									<img src="assets/images/project-lunu-terminal.jpg" alt="Lunu POS Terminal (lunu.io/terminal)">
+
+									<!-- Zoom / Lightbox -->
+									<button class="image-zoom-btn" data-lightbox-src="assets/images/project-lunu-terminal.jpg" data-lightbox-alt="Lunu POS Terminal (lunu.io/terminal)" title="Open full image" aria-label="Open full image">
+										<i class="fas fa-expand"></i>
+									</button>
+
+									<!-- Slider Controls -->
+									<button class="slider-btn slider-btn--prev" data-target="lunu" aria-label="Предыдущий проект" title="Lunu.io">
+										<i class="fas fa-chevron-left"></i>
+									</button>
+									<button class="slider-btn slider-btn--next" data-target="ryo" aria-label="Следующий проект" title="RYO Digital">
+										<i class="fas fa-chevron-right"></i>
+									</button>
+
+									<!-- Slide Info Indicator -->
+									<div class="slider-indicators">
+										<span><i class="fas fa-layer-group me-1"></i> 2 / 6 • Lunu POS Terminal</span>
+									</div>
+								</div>
+							</div>
+
+						</div>
+
+						<!-- Row 2: Responsibilities -->
+						<div class="p-4 rounded border bg-white shadow-sm mb-4">
+							<h5 class="fw-bold text-uppercase mb-3" style="color: #434e5e; border-bottom: 2px solid #58677c; padding-bottom: 0.5rem; letter-spacing: 0.05rem;">
+								<i class="fas fa-tasks me-2 text-primary"></i>Обязанности и выполненная работа
+							</h5>
+							<ul class="ps-3 mb-0 small" style="color: #4a5568; line-height: 1.75;">
+								<li class="mb-2">Сквозное тестирование жизненного цикла криптоплатежей на аппаратном терминале: выбор валюты, расчёт курса (crypto-to-fiat), генерация динамического QR-кода на экране, подтверждение в блокчейне и мгновенная печать чека</li>
+								<li class="mb-2">Тестирование сценариев оплаты через бесконтактный модуль NFC и сканирование QR-кодов мобильными криптокошельками (MetaMask, Trust Wallet, Binance Pay и др.)</li>
+								<li class="mb-2">Тестирование фиксации обменного курса и защиты от волатильности (slippage protection / lock price interval) с обработкой тайм-аута платежной сессии</li>
+								<li class="mb-2">Проверка граничных и нештатных платежных сценариев: недоплата (underpayment), переплата (overpayment), отмена транзакции покупателем, задержки подтверждения транзакции в блокчейне</li>
+								<li class="mb-2">Тестирование устойчивости к сетевым сбоям: обрывы Wi-Fi, LTE (4G) и Ethernet в момент проведения транзакции, retry-механизмы и восстановление статусов без дублирования списаний</li>
+								<li class="mb-2">Валидация интеграции POS-терминала с облачным бэкендом Lunu по gRPC и REST API, проверка доставки вебхуков в кассовые POS-системы и CRM мерчанта</li>
+								<li class="mb-2">Тестирование аппаратных интерфейсов и безопасности: отклик сенсорного экрана, NFC-антенна, сканер кодов, термопринтер чеков и соответствие стандартам защиты от взлома (anti-tamper)</li>
+								<li class="mb-2">Тестирование обновлений прошивки «по воздуху» (OTA — Over-The-Air firmware updates): проверка целостности пакетов, откат при сбоях (rollback) и сохранение настроек мерчанта</li>
+								<li class="mb-2">Валидация журнала аудита (audit trail), локальной истории транзакций на устройстве и синхронизации с личным кабинетом мерчанта (Lunu Merchant Dashboard)</li>
+								<li class="mb-2">Стресс- и нагрузочное тестирование: непрерывная печать чеков при интенсивном потоке покупателей, проверка температурного режима и быстродействия интерфейса</li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Showcase: ryo -->
+					<div class="project-showcase d-none" id="showcase-ryo">
+						
+						<!-- Row 1: Sidebar Meta + Hero Screenshot -->
+						<div class="row g-4 align-items-stretch mb-4">
+							
+							<!-- Left Meta Column (4 cols) -->
+							<div class="col-12 col-lg-4 d-flex flex-column">
+								<div class="p-4 rounded border bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
+									<div>
+										<div class="mb-3">
+											<span class="badge bg-primary px-3 py-1 text-uppercase small">Lead QA</span>
+										</div>
+										
+										<h4 class="fw-bold mb-1" style="color: #434e5e;">RYO Digital (ryochan.com)</h4>
+										<div class="text-muted small mb-3">RYO Digital (Япония, ryochan.com) • Июль 2026 — настоящее время</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Описание проекта:</div>
+											<p class="small text-muted mb-0" style="line-height: 1.6;">Инновационный диалоговый AI-терминал для трейдинга (Conversational AI), сканирование рисков смарт-контрактов, валидация рыночных данных, система геймификации и токен-кошелек.</p>
+										</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Навыки и технологии:</div>
+											<div class="d-flex flex-wrap gap-1">
+											<span class="badge bg-light text-dark border small">Conversational AI</span>
+											<span class="badge bg-light text-dark border small">MCP Protocol</span>
+											<span class="badge bg-light text-dark border small">Playwright</span>
+											<span class="badge bg-light text-dark border small">Python</span>
+											<span class="badge bg-light text-dark border small">pytest</span>
+											<span class="badge bg-light text-dark border small">Supabase</span>
+											<span class="badge bg-light text-dark border small">PostgreSQL</span>
+											<span class="badge bg-light text-dark border small">Gamification</span>
+											<span class="badge bg-light text-dark border small">CoinMarketCap API</span>
+										</div>
+									</div>
+
+									<div class="mb-3">
+										<div class="fw-bold small text-dark text-uppercase mb-1">Платформа:</div>
+										<div class="small text-muted"><i class="fas fa-desktop me-1 text-primary"></i>Web, Telegram Bot, REST API</div>
+									</div>
+									</div>
+
+									<div class="pt-3">
+										<a href="https://ryochan.com" target="_blank" class="btn btn-sm btn-outline-primary w-100">
+											<i class="fas fa-external-link-alt me-1"></i> Перейти на сайт
+										</a>
+									</div>
+								</div>
+							</div>
+
+							<!-- Right Hero Screenshot Column (8 cols) -->
+							<div class="col-12 col-lg-8 d-flex flex-column">
+								<div class="project-hero-frame shadow-sm position-relative h-100 flex-grow-1">
+									<img src="assets/images/project-ryo.jpg" alt="RYO Digital (ryochan.com)">
+
+									<!-- Zoom / Lightbox -->
+									<button class="image-zoom-btn" data-lightbox-src="assets/images/project-ryo.jpg" data-lightbox-alt="RYO Digital (ryochan.com)" title="Open full image" aria-label="Open full image">
+										<i class="fas fa-expand"></i>
+									</button>
+
+									<!-- Slider Controls -->
+									<button class="slider-btn slider-btn--prev" data-target="lunu-terminal" aria-label="Предыдущий проект" title="Lunu POS Terminal">
+										<i class="fas fa-chevron-left"></i>
+									</button>
+									<button class="slider-btn slider-btn--next" data-target="expofp" aria-label="Следующий проект" title="ExpoFP">
+										<i class="fas fa-chevron-right"></i>
+									</button>
+
+									<!-- Slide Info Indicator -->
+									<div class="slider-indicators">
+										<span><i class="fas fa-layer-group me-1"></i> 3 / 6 • RYO Digital</span>
+									</div>
+								</div>
+							</div>
+
+						</div>
+
+						<!-- Row 2: Responsibilities -->
+						<div class="p-4 rounded border bg-white shadow-sm mb-4">
+							<h5 class="fw-bold text-uppercase mb-3" style="color: #434e5e; border-bottom: 2px solid #58677c; padding-bottom: 0.5rem; letter-spacing: 0.05rem;">
+								<i class="fas fa-tasks me-2 text-primary"></i>Обязанности и выполненная работа
+							</h5>
+							<ul class="ps-3 mb-0 small" style="color: #4a5568; line-height: 1.75;">
+								<li class="mb-2">Управлял командой QA из 2 тестировщиков: планирование спринтов, ревью тест-кейсов, координация регрессии и релизов</li>
+								<li class="mb-2">Основал и внедрил автоматизацию тестирования с нуля (Playwright, Python, pytest): построил UI- и API-регрессионные сьюты и интегрировал их в CI</li>
+								<li class="mb-2">End-to-end тестирование MCP-серверов: валидация схем инструментов, вызов инструментов, запросы к базе данных, качество извлечения контекста и обработка ошибок для AI-ассистента</li>
+								<li class="mb-2">Валидация системы геймификации: расчёт XP, прогрессия уровней, квесты, рефералы и начисление очков в лидерборде</li>
+								<li class="mb-2">Тестирование портфолио и кошелька: отслеживание позиций, отображение баланса, история транзакций и поддержка нескольких аккаунтов</li>
+								<li class="mb-2">Проверил флоу подачи заявки на хакатон: сохранение черновика, валидация формы, логика условных полей и жизненный цикл заявки</li>
+								<li class="mb-2">API-тестирование бэкенда Supabase: авторизация, row-level security, real-time подписки и REST-эндпоинты</li>
+								<li class="mb-2">Тестирование AI-чат-ассистента: анализ рисков токенов, сканирование смарт-контрактов, получение рыночных данных и точность диалога</li>
+								<li class="mb-2">Валидация системы подачи заявок на хакатон: сохранение черновика, валидация формы, логика условных полей и жизненный цикл заявки</li>
+								<li class="mb-2">Валидация рыночных данных в реальном времени: индекс Fear &amp; Greed, цены токенов, breakout-сканер и лента топ-токенов CoinMarketCap</li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Showcase: expofp -->
+					<div class="project-showcase d-none" id="showcase-expofp">
+						
+						<!-- Row 1: Sidebar Meta + Hero Screenshot -->
+						<div class="row g-4 align-items-stretch mb-4">
+							
+							<!-- Left Meta Column (4 cols) -->
+							<div class="col-12 col-lg-4 d-flex flex-column">
+								<div class="p-4 rounded border bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
+									<div>
+										<div class="mb-3">
+											<span class="badge bg-primary px-3 py-1 text-uppercase small">QA Engineer</span>
+										</div>
+										
+										<h4 class="fw-bold mb-1" style="color: #434e5e;">ExpoFP (expofp.com)</h4>
+										<div class="text-muted small mb-3">Pranas.net (США) • Март 2018 — октябрь 2025</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Описание проекта:</div>
+											<p class="small text-muted mb-0" style="line-height: 1.6;">Ведущая мировая SaaS-платформа для планирования мероприятий и создания интерактивных планов залов (floor plans), используемая крупнейшими международными выставками, экспо и конференциями.</p>
+										</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Навыки и технологии:</div>
+											<div class="d-flex flex-wrap gap-1">
+											<span class="badge bg-light text-dark border small">Interactive Floor Plans</span>
+											<span class="badge bg-light text-dark border small">SaaS</span>
+											<span class="badge bg-light text-dark border small">Map Editor</span>
+											<span class="badge bg-light text-dark border small">Playwright</span>
+											<span class="badge bg-light text-dark border small">API Automation</span>
+											<span class="badge bg-light text-dark border small">LLM Test Generation</span>
+											<span class="badge bg-light text-dark border small">MCP Server</span>
+											<span class="badge bg-light text-dark border small">Grafana AI Log Analysis</span>
+										</div>
+									</div>
+
+									<div class="mb-3">
+										<div class="fw-bold small text-dark text-uppercase mb-1">Платформа:</div>
+										<div class="small text-muted"><i class="fas fa-desktop me-1 text-primary"></i>Web (Desktop, Mobile, Tablet)</div>
+									</div>
+									</div>
+
+									<div class="pt-3">
+										<a href="https://expofp.com" target="_blank" class="btn btn-sm btn-outline-primary w-100">
+											<i class="fas fa-external-link-alt me-1"></i> Перейти на сайт
+										</a>
+									</div>
+								</div>
+							</div>
+
+							<!-- Right Hero Screenshot Column (8 cols) -->
+							<div class="col-12 col-lg-8 d-flex flex-column">
+								<div class="project-hero-frame shadow-sm position-relative h-100 flex-grow-1">
+									<img src="assets/images/project-expofp.jpg" alt="ExpoFP (expofp.com)">
+
+									<!-- Zoom / Lightbox -->
+									<button class="image-zoom-btn" data-lightbox-src="assets/images/project-expofp.jpg" data-lightbox-alt="ExpoFP (expofp.com)" title="Open full image" aria-label="Open full image">
+										<i class="fas fa-expand"></i>
+									</button>
+
+									<!-- Slider Controls -->
+									<button class="slider-btn slider-btn--prev" data-target="ryo" aria-label="Предыдущий проект" title="RYO Digital">
+										<i class="fas fa-chevron-left"></i>
+									</button>
+									<button class="slider-btn slider-btn--next" data-target="sqlbak" aria-label="Следующий проект" title="SQLBak">
+										<i class="fas fa-chevron-right"></i>
+									</button>
+
+									<!-- Slide Info Indicator -->
+									<div class="slider-indicators">
+										<span><i class="fas fa-layer-group me-1"></i> 4 / 6 • ExpoFP</span>
+									</div>
+								</div>
+							</div>
+
+						</div>
+
+						<!-- Row 2: Responsibilities -->
+						<div class="p-4 rounded border bg-white shadow-sm mb-4">
+							<h5 class="fw-bold text-uppercase mb-3" style="color: #434e5e; border-bottom: 2px solid #58677c; padding-bottom: 0.5rem; letter-spacing: 0.05rem;">
+								<i class="fas fa-tasks me-2 text-primary"></i>Обязанности и выполненная работа
+							</h5>
+							<ul class="ps-3 mb-0 small" style="color: #4a5568; line-height: 1.75;">
+								<li class="mb-2">Тестировал SaaS-платформу для планирования мероприятий и интерактивных карт площадок (ExpoFP), используемую на выставках, конференциях и трейд-шоу.</li>
+								<li class="mb-2">Проверял функциональность фронтенда и бэкенда: редакторы карт, админ-панель, публичные страницы экспонентов.</li>
+								<li class="mb-2">Выполнял ручное тестирование ключевых пользовательских сценариев: выбор стенда, бронирование, настройка мероприятия и оплата.</li>
+								<li class="mb-2">Валидировал интерактивный редактор карт и рендеринг макета в разных браузерах и на разных устройствах.</li>
+								<li class="mb-2">Тестировал сторонние интеграции: платёжные системы, email-уведомления и публичный API для синхронизации с CRM.</li>
+								<li class="mb-2">Взаимодействовал с разработчиками, дизайнерами, продакт-менеджерами и поддержкой для уточнения требований и триажа багов.</li>
+								<li class="mb-2">Проводил регрессионное, кросс-браузерное и UI/визуальное тестирование.</li>
+								<li class="mb-2">Создавал и поддерживал тест-кейсы, баг-репорты и QA-документацию.</li>
+								<li class="mb-2">Автоматизация API-тестов.</li>
+								<li class="mb-2">Автоматизация UI-тестов с использованием Playwright.</li>
+								<li class="mb-2">Автоматическая генерация тест-кейсов на основе LLM-анализа требований и критериев приёмки</li>
+								<li class="mb-2">Интегрировал MCP-сервер для прямых запросов к базе данных и валидации тестовых данных в PostgreSQL и MySQL</li>
+								<li class="mb-2">Разработал AI-пайплайн анализа логов для автоматической классификации ошибок и отладки по бэкенд-логам в Grafana</li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Showcase: sqlbak -->
+					<div class="project-showcase d-none" id="showcase-sqlbak">
+						
+						<!-- Row 1: Sidebar Meta + Hero Screenshot -->
+						<div class="row g-4 align-items-stretch mb-4">
+							
+							<!-- Left Meta Column (4 cols) -->
+							<div class="col-12 col-lg-4 d-flex flex-column">
+								<div class="p-4 rounded border bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
+									<div>
+										<div class="mb-3">
+											<span class="badge bg-primary px-3 py-1 text-uppercase small">QA Engineer</span>
+										</div>
+										
+										<h4 class="fw-bold mb-1" style="color: #434e5e;">SQLBak (sqlbak.com)</h4>
+										<div class="text-muted small mb-3">Pranas.net (США) • Март 2018 — октябрь 2025</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Описание проекта:</div>
+											<p class="small text-muted mb-0" style="line-height: 1.6;">Надежный облачный сервис для автоматического создания, шифрования, сжатия и восстановления резервных копий баз данных MS SQL, MySQL, PostgreSQL в Amazon S3, Google Drive, Wasabi, Azure.</p>
+										</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Навыки и технологии:</div>
+											<div class="d-flex flex-wrap gap-1">
+											<span class="badge bg-light text-dark border small">Cloud Backups</span>
+											<span class="badge bg-light text-dark border small">MS SQL Server</span>
+											<span class="badge bg-light text-dark border small">PostgreSQL</span>
+											<span class="badge bg-light text-dark border small">MySQL</span>
+											<span class="badge bg-light text-dark border small">Linux Daemons</span>
+											<span class="badge bg-light text-dark border small">Windows Service</span>
+											<span class="badge bg-light text-dark border small">AES Encryption</span>
+											<span class="badge bg-light text-dark border small">S3 / MinIO / Backblaze</span>
+											<span class="badge bg-light text-dark border small">PITR</span>
+										</div>
+									</div>
+
+									<div class="mb-3">
+										<div class="fw-bold small text-dark text-uppercase mb-1">Платформа:</div>
+										<div class="small text-muted"><i class="fas fa-desktop me-1 text-primary"></i>Windows, Linux (Ubuntu, Debian, CentOS), Web SaaS</div>
+									</div>
+									</div>
+
+									<div class="pt-3">
+										<a href="https://sqlbak.com" target="_blank" class="btn btn-sm btn-outline-primary w-100">
+											<i class="fas fa-external-link-alt me-1"></i> Перейти на сайт
+										</a>
+									</div>
+								</div>
+							</div>
+
+							<!-- Right Hero Screenshot Column (8 cols) -->
+							<div class="col-12 col-lg-8 d-flex flex-column">
+								<div class="project-hero-frame shadow-sm position-relative h-100 flex-grow-1">
+									<img src="assets/images/project-sqlbak.jpg" alt="SQLBak (sqlbak.com)">
+
+									<!-- Zoom / Lightbox -->
+									<button class="image-zoom-btn" data-lightbox-src="assets/images/project-sqlbak.jpg" data-lightbox-alt="SQLBak (sqlbak.com)" title="Open full image" aria-label="Open full image">
+										<i class="fas fa-expand"></i>
+									</button>
+
+									<!-- Slider Controls -->
+									<button class="slider-btn slider-btn--prev" data-target="expofp" aria-label="Предыдущий проект" title="ExpoFP">
+										<i class="fas fa-chevron-left"></i>
+									</button>
+									<button class="slider-btn slider-btn--next" data-target="sbf" aria-label="Следующий проект" title="SQLBackupAndFTP">
+										<i class="fas fa-chevron-right"></i>
+									</button>
+
+									<!-- Slide Info Indicator -->
+									<div class="slider-indicators">
+										<span><i class="fas fa-layer-group me-1"></i> 5 / 6 • SQLBak</span>
+									</div>
+								</div>
+							</div>
+
+						</div>
+
+						<!-- Row 2: Responsibilities -->
+						<div class="p-4 rounded border bg-white shadow-sm mb-4">
+							<h5 class="fw-bold text-uppercase mb-3" style="color: #434e5e; border-bottom: 2px solid #58677c; padding-bottom: 0.5rem; letter-spacing: 0.05rem;">
+								<i class="fas fa-tasks me-2 text-primary"></i>Обязанности и выполненная работа
+							</h5>
+							<ul class="ps-3 mb-0 small" style="color: #4a5568; line-height: 1.75;">
+								<li class="mb-2">Установка и работа Windows-агента в различных дистрибутивах</li>
+								<li class="mb-2">Установка и работа Linux-агента в различных дистрибутивах (Ubuntu 20.04/22.04/24.04, Debian, CentOS)</li>
+								<li class="mb-2">Тестирование совместимости, установки и обновления</li>
+								<li class="mb-2">Тестирование веб-интерфейса: создание и выполнение задач бэкапа</li>
+								<li class="mb-2">Валидация логирования и мониторинга</li>
+								<li class="mb-2">Тестирование бэкапов по версиям БД: MS SQL 2016–2022, MySQL 5.7/8.0/8.4, PostgreSQL 13–17</li>
+								<li class="mb-2">Кросс-версионная совместимость и валидация восстановления</li>
+								<li class="mb-2">Точность расписаний и edge-кейсы перехода на летнее/зимнее время (DST)</li>
+								<li class="mb-2">Email-уведомления</li>
+								<li class="mb-2">Политики хранения: гибридные схемы daily/weekly/monthly</li>
+								<li class="mb-2">Выполнение pre/post-backup скриптов</li>
+								<li class="mb-2">AES-шифрование и сжатие (gzip, zstd) с проверкой целостности</li>
+								<li class="mb-2">Edge-кейсы с cron-выражениями</li>
+								<li class="mb-2">Ручное и автоматизированное восстановление</li>
+								<li class="mb-2">Point-in-time recovery</li>
+								<li class="mb-2">Кросс-серверное и кросс-версионное восстановление</li>
+								<li class="mb-2">Частичное восстановление на уровне таблиц</li>
+								<li class="mb-2">Восстановление из разных типов хранилищ с валидацией целостности данных</li>
+								<li class="mb-2">Загрузка в облачные хранилища: Google Drive, Dropbox, S3-совместимые (MinIO, Wasabi, Backblaze B2)</li>
+								<li class="mb-2">Multi-part загрузка больших файлов и тестирование в нескольких регионах</li>
+								<li class="mb-2">Нагрузочное тестирование: бэкапы больших баз данных (100+ ГБ)</li>
+								<li class="mb-2">Параллельные бэкапы нескольких серверов</li>
+								<li class="mb-2">Влияние бэкапа на производительность БД</li>
+								<li class="mb-2">Сетевые сценарии: обрывы соединения, retry-логика, восстановление после ошибок</li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Showcase: sbf -->
+					<div class="project-showcase d-none" id="showcase-sbf">
+						
+						<!-- Row 1: Sidebar Meta + Hero Screenshot -->
+						<div class="row g-4 align-items-stretch mb-4">
+							
+							<!-- Left Meta Column (4 cols) -->
+							<div class="col-12 col-lg-4 d-flex flex-column">
+								<div class="p-4 rounded border bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
+									<div>
+										<div class="mb-3">
+											<span class="badge bg-primary px-3 py-1 text-uppercase small">QA Engineer</span>
+										</div>
+										
+										<h4 class="fw-bold mb-1" style="color: #434e5e;">SQLBackupAndFTP (sqlbackupandftp.com)</h4>
+										<div class="text-muted small mb-3">Pranas.net (США) • Март 2018 — октябрь 2025</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Описание проекта:</div>
+											<p class="small text-muted mb-0" style="line-height: 1.6;">SQLBackupAndFTP (SBF) — популярное десктопное Windows-приложение для автоматического создания бэкапов MS SQL Server, MySQL, PostgreSQL, Azure SQL и Amazon RDS с шифрованием, сжатием и выгрузкой в локальные/сетевые хранилища, FTP/SFTP и облака.</p>
+										</div>
+
+										<div class="mb-3">
+											<div class="fw-bold small text-dark text-uppercase mb-1">Навыки и технологии:</div>
+											<div class="d-flex flex-wrap gap-1">
+											<span class="badge bg-light text-dark border small">Windows Desktop</span>
+											<span class="badge bg-light text-dark border small">.NET / WPF</span>
+											<span class="badge bg-light text-dark border small">Windows Service</span>
+											<span class="badge bg-light text-dark border small">MS SQL Server</span>
+											<span class="badge bg-light text-dark border small">MySQL</span>
+											<span class="badge bg-light text-dark border small">PostgreSQL</span>
+											<span class="badge bg-light text-dark border small">AES Encryption</span>
+											<span class="badge bg-light text-dark border small">FTP / SFTP</span>
+											<span class="badge bg-light text-dark border small">Cloud Storage (S3 / Azure / GDrive)</span>
+											<span class="badge bg-light text-dark border small">Automated Restore</span>
+										</div>
+									</div>
+
+									<div class="mb-3">
+										<div class="fw-bold small text-dark text-uppercase mb-1">Платформа:</div>
+										<div class="small text-muted"><i class="fas fa-desktop me-1 text-primary"></i>Windows Desktop (.NET / WPF), Windows Service</div>
+									</div>
+									</div>
+
+									<div class="pt-3">
+										<a href="https://sqlbackupandftp.com" target="_blank" class="btn btn-sm btn-outline-primary w-100">
+											<i class="fas fa-external-link-alt me-1"></i> Перейти на сайт
+										</a>
+									</div>
+								</div>
+							</div>
+
+							<!-- Right Hero Screenshot Column (8 cols) -->
+							<div class="col-12 col-lg-8 d-flex flex-column">
+								<div class="project-hero-frame shadow-sm position-relative h-100 flex-grow-1">
+									<img src="assets/images/project-sbf.jpg" alt="SQLBackupAndFTP (sqlbackupandftp.com)">
+
+									<!-- Zoom / Lightbox -->
+									<button class="image-zoom-btn" data-lightbox-src="assets/images/project-sbf.jpg" data-lightbox-alt="SQLBackupAndFTP (sqlbackupandftp.com)" title="Open full image" aria-label="Open full image">
+										<i class="fas fa-expand"></i>
+									</button>
+
+									<!-- Slider Controls -->
+									<button class="slider-btn slider-btn--prev" data-target="sqlbak" aria-label="Предыдущий проект" title="SQLBak">
+										<i class="fas fa-chevron-left"></i>
+									</button>
+									<button class="slider-btn slider-btn--next" data-target="lunu" aria-label="Следующий проект" title="Lunu.io">
+										<i class="fas fa-chevron-right"></i>
+									</button>
+
+									<!-- Slide Info Indicator -->
+									<div class="slider-indicators">
+										<span><i class="fas fa-layer-group me-1"></i> 6 / 6 • SQLBackupAndFTP</span>
+									</div>
+								</div>
+							</div>
+
+						</div>
+
+						<!-- Row 2: Responsibilities -->
+						<div class="p-4 rounded border bg-white shadow-sm mb-4">
+							<h5 class="fw-bold text-uppercase mb-3" style="color: #434e5e; border-bottom: 2px solid #58677c; padding-bottom: 0.5rem; letter-spacing: 0.05rem;">
+								<i class="fas fa-tasks me-2 text-primary"></i>Обязанности и выполненная работа
+							</h5>
+							<ul class="ps-3 mb-0 small" style="color: #4a5568; line-height: 1.75;">
+								<li class="mb-2">Тестирование десктопного GUI-интерфейса (.NET / WPF) и фоновой службы Windows Service (автономное выполнение задач без входа пользователя)</li>
+								<li class="mb-2">Функциональное тестирование бэкапов БД: MS SQL Server (включая Express, 2012–2022), MySQL (5.7/8.0/8.4), PostgreSQL (12–17), Azure SQL и Amazon RDS</li>
+								<li class="mb-2">Проверка типов бэкапов: полное (Full), дифференциальное (Differential), бэкап журналов транзакций (Transaction Log) и инкрементальное копирование</li>
+								<li class="mb-2">Тестирование интеграций с хранилищами: локальные/сетевые папки (LAN/SMB/NAS), FTP, FTPS, SFTP, Google Drive, Dropbox, OneDrive, Amazon S3, Azure Blob, Wasabi, Backblaze B2</li>
+								<li class="mb-2">Валидация алгоритмов безопасности: сжатие архивов (zip, 7z) и надежное шифрование по стандарту AES (128/256-bit) перед отправкой</li>
+								<li class="mb-2">Тестирование автоматического и ручного восстановления баз данных из резервных копий с проверкой целостности структуры и данных</li>
+								<li class="mb-2">Тестирование подсистемы уведомлений: доставка email-отчетов, вебхуки и нотификации в Telegram, Slack, Discord, Microsoft Teams</li>
+								<li class="mb-2">Тестирование планировщика заданий, edge-кейсов расписаний, интервалов выполнения и перехода на летнее/зимнее время (DST)</li>
+								<li class="mb-2">Тестирование стабильности при сетевых сбоях: обрывы связи, механизмы повторных попыток (retry-логика), докачка больших файлов</li>
+								<li class="mb-2">Тестирование инсталлятора (MSI/EXE), silent-установки, процессов обновления версии и миграции конфигураций задач</li>
+							</ul>
+						</div>
+
+					</div>
+
+				</div>
+
+				<hr class="my-4">
+
+				<!-- Bottom: More Projects Gallery -->
+				<section class="mt-4">
+					<h5 class="fw-bold text-uppercase mb-3" style="color: #434e5e; letter-spacing: 0.05rem;">
+						<i class="fas fa-th-large me-2 text-primary"></i>Другие проекты
+					</h5>
+
+					<div class="row g-3">
+
+						<div class="col-12 col-sm-6 col-lg-4">
+							<div class="card h-100 border shadow-sm thumb-card active" data-target="lunu">
+								<div style="height: 140px; overflow: hidden; background: #0e1117;" class="rounded-top">
+									<img src="assets/images/project-lunu.jpg" alt="Lunu.io (Lunu Pay)" style="width: 100%; height: 100%; object-fit: cover;">
+								</div>
+								<div class="card-body p-3">
+									<h6 class="fw-bold mb-1" style="color: #434e5e; font-size: 0.95rem;">Lunu.io</h6>
+									<div class="text-primary small fw-semibold mb-2">QA (Senior) / AI Automation Engineer</div>
+									<p class="card-text text-muted small mb-0" style="font-size: 0.8rem; line-height: 1.4;">
+										Криптовалютный платежный шлюз и Web3-экосистема
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-12 col-sm-6 col-lg-4">
+							<div class="card h-100 border shadow-sm thumb-card " data-target="lunu-terminal">
+								<div style="height: 140px; overflow: hidden; background: #0e1117;" class="rounded-top">
+									<img src="assets/images/project-lunu-terminal.jpg" alt="Lunu POS Terminal (lunu.io/terminal)" style="width: 100%; height: 100%; object-fit: cover;">
+								</div>
+								<div class="card-body p-3">
+									<h6 class="fw-bold mb-1" style="color: #434e5e; font-size: 0.95rem;">Lunu POS Terminal</h6>
+									<div class="text-primary small fw-semibold mb-2">QA (Senior) / Embedded &amp; Payment Systems</div>
+									<p class="card-text text-muted small mb-0" style="font-size: 0.8rem; line-height: 1.4;">
+										Аппаратный криптотерминал для розничных платежей в магазинах
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-12 col-sm-6 col-lg-4">
+							<div class="card h-100 border shadow-sm thumb-card " data-target="ryo">
+								<div style="height: 140px; overflow: hidden; background: #0e1117;" class="rounded-top">
+									<img src="assets/images/project-ryo.jpg" alt="RYO Digital (ryochan.com)" style="width: 100%; height: 100%; object-fit: cover;">
+								</div>
+								<div class="card-body p-3">
+									<h6 class="fw-bold mb-1" style="color: #434e5e; font-size: 0.95rem;">RYO Digital</h6>
+									<div class="text-primary small fw-semibold mb-2">Lead QA</div>
+									<p class="card-text text-muted small mb-0" style="font-size: 0.8rem; line-height: 1.4;">
+										Интеллектуальный диалоговый AI-терминал для трейдинга
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-12 col-sm-6 col-lg-4">
+							<div class="card h-100 border shadow-sm thumb-card " data-target="expofp">
+								<div style="height: 140px; overflow: hidden; background: #0e1117;" class="rounded-top">
+									<img src="assets/images/project-expofp.jpg" alt="ExpoFP (expofp.com)" style="width: 100%; height: 100%; object-fit: cover;">
+								</div>
+								<div class="card-body p-3">
+									<h6 class="fw-bold mb-1" style="color: #434e5e; font-size: 0.95rem;">ExpoFP</h6>
+									<div class="text-primary small fw-semibold mb-2">QA Engineer</div>
+									<p class="card-text text-muted small mb-0" style="font-size: 0.8rem; line-height: 1.4;">
+										SaaS-платформа интерактивных карт выставок и конференций
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-12 col-sm-6 col-lg-4">
+							<div class="card h-100 border shadow-sm thumb-card " data-target="sqlbak">
+								<div style="height: 140px; overflow: hidden; background: #0e1117;" class="rounded-top">
+									<img src="assets/images/project-sqlbak.jpg" alt="SQLBak (sqlbak.com)" style="width: 100%; height: 100%; object-fit: cover;">
+								</div>
+								<div class="card-body p-3">
+									<h6 class="fw-bold mb-1" style="color: #434e5e; font-size: 0.95rem;">SQLBak</h6>
+									<div class="text-primary small fw-semibold mb-2">QA Engineer</div>
+									<p class="card-text text-muted small mb-0" style="font-size: 0.8rem; line-height: 1.4;">
+										Облачный сервис автоматизации резервного копирования баз данных
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-12 col-sm-6 col-lg-4">
+							<div class="card h-100 border shadow-sm thumb-card " data-target="sbf">
+								<div style="height: 140px; overflow: hidden; background: #0e1117;" class="rounded-top">
+									<img src="assets/images/project-sbf.jpg" alt="SQLBackupAndFTP (sqlbackupandftp.com)" style="width: 100%; height: 100%; object-fit: cover;">
+								</div>
+								<div class="card-body p-3">
+									<h6 class="fw-bold mb-1" style="color: #434e5e; font-size: 0.95rem;">SQLBackupAndFTP</h6>
+									<div class="text-primary small fw-semibold mb-2">QA Engineer</div>
+									<p class="card-text text-muted small mb-0" style="font-size: 0.8rem; line-height: 1.4;">
+										Десктопное приложение для автоматизации резервного копирования баз данных под Windows
+									</p>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</section>
+
+			</article>
+
+		</div>
+	</div>
+
+	<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Александр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Автоматизация
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Александр Сиротенко. Все права защищены.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="portfolio.html">Портфолио</a></li>
+					<li><a href="resume.html">Резюме</a></li>
+					<li><a href="docs.html">Документация</a></li>
+					<li><a href="ai.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<!-- ===== Lightbox Modal ===== -->
+	<div class="lightbox-overlay" id="lightboxOverlay">
+		<button class="lightbox-close" aria-label="Close"><i class="fas fa-times"></i></button>
+		<img src="" alt="" id="lightboxImage">
+		<div class="lightbox-title" id="lightboxTitle"></div>
+	</div>
+
+	<script>
+		// Lightbox
+		const lightboxOverlay = document.getElementById('lightboxOverlay');
+		const lightboxImage = document.getElementById('lightboxImage');
+		const lightboxTitle = document.getElementById('lightboxTitle');
+
+		document.querySelectorAll('.image-zoom-btn').forEach(btn => {
+			btn.addEventListener('click', (e) => {
+				e.stopPropagation();
+				const src = btn.getAttribute('data-lightbox-src');
+				const alt = btn.getAttribute('data-lightbox-alt') || '';
+				lightboxImage.src = src;
+				lightboxImage.alt = alt;
+				lightboxTitle.textContent = alt;
+				lightboxOverlay.classList.add('active');
+				document.body.style.overflow = 'hidden';
+			});
+		});
+
+		function closeLightbox() {
+			lightboxOverlay.classList.remove('active');
+			document.body.style.overflow = '';
+			lightboxImage.src = '';
+		}
+
+		lightboxOverlay.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+		lightboxOverlay.addEventListener('click', (e) => {
+			if (e.target === lightboxOverlay) closeLightbox();
+		});
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && lightboxOverlay.classList.contains('active')) closeLightbox();
+		});
+
+		// Interactive Project Switcher
+		const navBtns = document.querySelectorAll('.project-nav-btn');
+		const thumbCards = document.querySelectorAll('.thumb-card');
+		const showcases = document.querySelectorAll('.project-showcase');
+
+		function switchProject(targetId) {
+			// Update nav buttons
+			navBtns.forEach(btn => {
+				btn.classList.toggle('active', btn.getAttribute('data-target') === targetId);
+			});
+			// Update thumb cards
+			thumbCards.forEach(card => {
+				card.classList.toggle('active', card.getAttribute('data-target') === targetId);
+			});
+			// Update showcase views
+			showcases.forEach(sc => {
+				if (sc.id === 'showcase-' + targetId) {
+					sc.classList.remove('d-none');
+				} else {
+					sc.classList.add('d-none');
+				}
+			});
+			// Scroll slightly to showcase top if user clicked from bottom
+			const showcaseContainer = document.getElementById('project-container');
+			if (showcaseContainer) {
+				const rect = showcaseContainer.getBoundingClientRect();
+				if (rect.top < 0 || rect.top > window.innerHeight / 2) {
+					showcaseContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				}
+			}
+		}
+
+		navBtns.forEach(btn => {
+			btn.addEventListener('click', () => {
+				switchProject(btn.getAttribute('data-target'));
+			});
+		});
+
+		thumbCards.forEach(card => {
+			card.addEventListener('click', () => {
+				switchProject(card.getAttribute('data-target'));
+			});
+		});
+
+		// Hero Slider Arrow Navigation
+		document.querySelectorAll('.slider-btn').forEach(btn => {
+			btn.addEventListener('click', (e) => {
+				e.stopPropagation();
+				const target = btn.getAttribute('data-target');
+				if (target) switchProject(target);
+			});
+		});
+
+		// Keyboard Arrow Navigation
+		document.addEventListener('keydown', (e) => {
+			const projectIds = Array.from(document.querySelectorAll('.project-showcase')).map(el => el.id.replace('showcase-', ''));
+			const activeBtn = document.querySelector('.project-nav-btn.active');
+			if (!activeBtn) return;
+			const currentId = activeBtn.getAttribute('data-target');
+			const currentIndex = projectIds.indexOf(currentId);
+			if (e.key === 'ArrowRight') {
+				const nextIndex = (currentIndex + 1) % projectIds.length;
+				switchProject(projectIds[nextIndex]);
+			} else if (e.key === 'ArrowLeft') {
+				const prevIndex = (currentIndex - 1 + projectIds.length) % projectIds.length;
+				switchProject(projectIds[prevIndex]);
+			}
+		});
+
+		// Mobile Burger
+		const burger = document.querySelector('.site-nav__burger');
+		const menu = document.querySelector('.site-nav__menu');
+		if (burger && menu) {
+			burger.addEventListener('click', () => menu.classList.toggle('open'));
+		}
+	</script>
+</body>
+</html>

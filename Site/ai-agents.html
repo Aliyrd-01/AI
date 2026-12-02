@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<title>Agents — AI · Александр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Мультиагентный фреймворк AutoAgent: диспетчер раздаёт работу специализированным агентам (файлы, веб, код). Витрина кейсов с готовыми артефактами — интерактивный чат по вашим данным">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Александр Сиротенко</div>
+					<div class="site-nav__role">Lead QA & AI Автоматизация</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index.html"     class="site-nav__link">Главная</a></li>
+				<li><a href="portfolio.html" class="site-nav__link">Портфолио</a></li>
+				<li><a href="resume.html"    class="site-nav__link">Резюме</a></li>
+				<li><a href="docs.html"      class="site-nav__link">Документация</a></li>
+				<li><a href="ai.html"        class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-en.html" class="lang-btn">EN</a>
+					<a href="ai.html"    class="lang-btn active">RU</a>
+					<a href="ai-ua.html" class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Открыть меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · Agents</div>
+					<h1 class="ai-hero__title">Agents</h1>
+					<p class="ai-hero__lead">Мультиагентный фреймворк AutoAgent: диспетчер раздаёт работу специализированным агентам (файлы, веб, код). Витрина кейсов с готовыми артефактами — интерактивный чат по вашим данным смотрите в Unified Agent.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Разделы AI">
+				<a href="ai.html" class="ai-subnav__link">Обзор</a>
+				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n.html" class="ai-subnav__link">🔗 n8n</a>
+				<a href="ai-agents.html" class="ai-subnav__link is-active">🤖 Agents</a>
+				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects.html" class="ai-subnav__link">🧩 Проекты</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations.html" class="ai-subnav__link">🔌 Интеграции</a>
+				<a href="ai-security.html" class="ai-subnav__link">🔐 Безопасность</a>
+				<a href="ai-testing.html" class="ai-subnav__link">🧪 Тестирование</a>
+			</nav>
+
+<section class="ai-section" id="p-agents">
+				
+
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--draft">макет · офлайн-кейсы</span>
+					<span class="ai-chip">AutoAgent (HKUDS)</span>
+					<span class="ai-chip">multi-model</span>
+					<span class="ai-chip">pytest</span>
+					<span class="ai-chip">MCP</span>
+				</div>
+				<div class="ai-block" style="margin-top: 0;">
+					<h3 class="ai-block__title">Архитектура</h3>
+					<div class="ai-mermaid">
+						<pre class="mermaid">
+flowchart LR
+  U([Задача]) --> TR["System Triage Agent"]
+  TR --> CD["Coding Agent"]
+  TR --> WS["Web Surfer"]
+  TR --> FS["File Surfer"]
+  FS --> R([Итог])
+  WS --> R
+  CD --> R
+						</pre>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">Головной System Triage Agent принимает задачу на естественном языке и делегирует её под-агентам — File Surfer (локальные файлы и документы), Web Surfer (поиск в интернете) и Coding Agent (код, рефакторинг, тесты). Результаты собираются в один ответ.</p>
+				</div>
+
+
+				<!-- Comparison -->
+				<div class="ai-block">
+					<h3 class="ai-block__title">Чем Agents отличается от Unified Agent</h3>
+					<p class="ai-text" style="margin-bottom: 12px;">
+						Коротко: <strong>Agents</strong> — «сделай работу за меня» (многошагово, офлайн-кейсы).
+						<strong>Unified Agent</strong> — «ответь на вопрос по моим данным» (диалог, онлайн).
+					</p>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr>
+									<th></th>
+									<th>🤖 Agents</th>
+									<th>🧭 Unified Agent</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><strong>Что это</strong></td>
+									<td>Мультиагентный фреймворк AutoAgent: агент-диспетчер + специализированные агенты (файлы, веб, код)</td>
+									<td>Один агент с инструментами: база знаний и CRM</td>
+								</tr>
+								<tr>
+									<td><strong>Как работает</strong></td>
+									<td>Дробит задачу на подзадачи, раздаёт роли, собирает артефакты; модели подбираются по фазам</td>
+									<td>Сам выбирает инструмент под вопрос: поиск по документам или SQL в CRM</td>
+								</tr>
+								<tr>
+									<td><strong>Что на выходе</strong></td>
+									<td>Отчёт с источниками, исправленный код + тесты, таблица + SQL — готовые артефакты прогонов</td>
+									<td>Ответ в чате с пометками [KB]/[DB], трейс вызовов, токены и стоимость</td>
+								</tr>
+								<tr>
+									<td><strong>Как посмотреть</strong></td>
+									<td>Офлайн-кейсы: артефакты в репозитории, запуск из CLI</td>
+									<td>Интерактивное демо на сайте: спросите что угодно</td>
+								</tr>
+								<tr>
+									<td><strong>Когда выбирать</strong></td>
+									<td>Нужен автономный исполнитель сложной многошаговой задачи</td>
+									<td>Нужны ответы по вашим документам и данным CRM в диалоге</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="ai-inline-links">
+						<a href="ai-unified.html" class="ai-link">Перейти в Unified Agent →</a>
+					</div>
+				</div>
+
+				<!-- AutoAgent -->
+				<div class="ai-block">
+					<h3 class="ai-block__title">AutoAgent — маршрутизация задач по под-агентам</h3>
+					<p class="ai-lead">
+						Open-source фреймворк <strong>AutoAgent (HKUDS)</strong>: головной <strong>System Triage Agent</strong>
+						принимает задачу на естественном языке и делегирует её под-агентам — <strong>File Surfer</strong>
+						(локальные файлы и документы), <strong>Web Surfer</strong> (поиск в интернете) и
+						<strong>Coding Agent</strong> (код, рефакторинг, тесты). Результаты собираются в один ответ.
+					</p>
+
+					<div class="ai-metrics" style="margin-bottom: 16px;">
+						<div class="ai-metric">
+							<div class="ai-metric__label">Флоу</div>
+							<div class="ai-metric__value">3</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Модели</div>
+							<div class="ai-metric__value">4</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Агентов</div>
+							<div class="ai-metric__value">1 + 3</div>
+						</div>
+					</div>
+
+					<div class="ai-pipeline">
+						<div class="ai-step"><div class="ai-step__title">Задача</div><div class="ai-step__text">natural language</div></div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--accent"><div class="ai-step__title">System Triage Agent</div><div class="ai-step__text">маршрутизация</div></div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step"><div class="ai-step__title">Coding Agent</div><div class="ai-step__text">код · рефакторинг · тесты</div></div>
+						<div class="ai-step"><div class="ai-step__title">Web Surfer</div><div class="ai-step__text">поиск в интернете</div></div>
+						<div class="ai-step"><div class="ai-step__title">File Surfer</div><div class="ai-step__text">локальные файлы</div></div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--ok"><div class="ai-step__title">Итог</div><div class="ai-step__text">единый ответ</div></div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Модели по ролям (multi-model)</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Роль</th><th>Модель</th><th>Фаза</th></tr>
+							</thead>
+							<tbody>
+								<tr><td><strong>triage</strong></td><td><code>qwen3-32b</code></td><td>маршрутизация задачи</td></tr>
+								<tr><td><strong>planner</strong></td><td><code>qwen3-235b-a22b-2507</code></td><td>планирование, анализ багов</td></tr>
+								<tr><td><strong>coder</strong></td><td><code>glm-5.2</code></td><td>реализация, фиксы, тесты</td></tr>
+								<tr><td><strong>reporter</strong></td><td><code>glm-4.7-flash</code></td><td>отчёты, документация</td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">Модели настраиваются под конкретный флоу: цена, скорость, качество.</div>
+					</div>
+				</div>
+
+				<!-- Flows -->
+				<div class="ai-block">
+					<h3 class="ai-block__title">3 флоу</h3>
+
+					<details class="ai-acc" open>
+						<summary>📄 1 · Research-ассистент</summary>
+						<div class="ai-acc__body">
+							<p class="ai-text"><strong>Задача:</strong> по теме собрать факты из интернета и локальных документов, выдать отчёт со ссылками на источники.</p>
+							<ul class="ai-list">
+								<li><strong>Planner</strong> — 2–4 подзадачи + поисковые запросы</li>
+								<li><strong>Web Surfer</strong> — DuckDuckGo, дедупликация домена, текст страниц</li>
+								<li><strong>File Surfer</strong> — локальные <code>sources/</code> по совпадению ключевых слов</li>
+								<li><strong>Compiler</strong> — отчёт с ссылками <code>[n]</code>, расхождениями и ограничениями</li>
+							</ul>
+							<p class="ai-text" style="margin-top: 12px;"><strong>Ценность:</strong> отчёт с цитатами и проверкой источников; вход — вопрос, выход — <code>report.md</code> и <code>report.docx</code>.</p>
+
+							<div class="ai-pipeline" style="margin: 14px 0;">
+								<div class="ai-step"><div class="ai-step__title">Задача</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">Planner</div><div class="ai-step__text">подзадачи + запросы</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Web Surfer</div><div class="ai-step__text">интернет</div></div>
+								<div class="ai-step"><div class="ai-step__title">File Surfer</div><div class="ai-step__text">локальные sources</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--ok"><div class="ai-step__title">Compiler</div><div class="ai-step__text">report.md / .docx</div></div>
+							</div>
+
+							<div class="ai-metrics" style="margin-bottom: 14px;">
+								<div class="ai-metric"><div class="ai-metric__label">Подзадач</div><div class="ai-metric__value">4</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">Источников</div><div class="ai-metric__value">8</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">Локальные / web</div><div class="ai-metric__value">2 / 6</div></div>
+							</div>
+
+							<details class="ai-acc">
+								<summary>Отчёт: «Оценка качества RAG-систем в продакшене» (фрагмент)</summary>
+								<div class="ai-acc__body">
+									<p class="ai-text"><strong>Краткий ответ.</strong> Для оценки качества RAG-систем в продакшене необходимо разделять метрики на уровни: retrieval (точность поиска) и generation (качество ответа). На уровне поиска используют Hit Rate@K, MRR@K, NDCG@K и F1-Score [1][3]. На уровне генерации применяют метрики RAGAS (faithfulness, answer relevancy) и проверку grounding (наличие цитат) [1][4]. В продакшене критически важен мониторинг латентности, экономики (затраты на токены) и использование кеширования [1][6]. Для автоматизации оценки рекомендуется использовать LLM-as-a-Judge (кросс-модельная оценка) и инструменты трассировки (LangSmith, Ragas) [1][8].</p>
+									<p class="ai-text"><strong>Методы оценки точности ответов RAG-системы.</strong> Точность ответов оценивается через метрики генерации, которые проверяют соответствие ответа контексту и запросу: RAGAS metrics (faithfulness, answer relevancy) [1][4]; grounding/цитирование [1]; LLM-as-a-Judge отдельной моделью [1][5]; сравнение с эталонами или проверка фактической согласованности [4][5].</p>
+									<p class="ai-text" style="margin-bottom: 0;"><em>Фрагмент реального отчёта (вход на русском), полный текст — в артефактах прогона.</em></p>
+								</div>
+							</details>
+
+							<div class="ai-chips" style="margin-top: 14px;">
+								<span class="ai-chip ai-chip--dark">report.md</span>
+								<span class="ai-chip ai-chip--dark">report.docx</span>
+								<span class="ai-chip ai-chip--dark">sources.json</span>
+								<span class="ai-chip ai-chip--dark">sources.zip</span>
+							</div>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Реализация: <code>case1_research.py</code></p>
+						</div>
+					</details>
+
+					<details class="ai-acc">
+						<summary>🛠 2 · Агент по репозиторию</summary>
+						<div class="ai-acc__body">
+							<p class="ai-text"><strong>Задача:</strong> найти баги в репозитории, исправить их и подтвердить тестами, собрать отчёт с diff.</p>
+							<ul class="ai-list">
+								<li><strong>Planner</strong> — читает код и вывод pytest, находит причины падений</li>
+								<li><strong>Coding Agent</strong> — правит каждый файл, проверяет синтаксис</li>
+								<li><strong>Tester</strong> — pytest на копии, до 3 итераций</li>
+								<li><strong>Reporter</strong> — баги, diff, результат тестов</li>
+							</ul>
+							<p class="ai-text" style="margin-top: 12px;"><strong>Ценность:</strong> baseline → фикс → проверка тестами. Тесты агент менять не может.</p>
+
+							<div class="ai-pipeline" style="margin: 14px 0;">
+								<div class="ai-step"><div class="ai-step__title">Задача</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Baseline pytest</div><div class="ai-step__text">3 failed / 4 passed</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">Planner</div><div class="ai-step__text">анализ причин</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">Coding Agent</div><div class="ai-step__text">правки файлов</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">pytest</div><div class="ai-step__text">fail → до 3 итераций</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--ok"><div class="ai-step__title">Reporter</div><div class="ai-step__text">report + diff</div></div>
+							</div>
+
+							<div class="ai-metrics" style="margin-bottom: 14px;">
+								<div class="ai-metric"><div class="ai-metric__label">Baseline</div><div class="ai-metric__value" style="font-size: 1.15rem;">3 failed / 4 passed</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">После правок</div><div class="ai-metric__value ai-metric__value--ok">7 passed</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">Файлов изменено</div><div class="ai-metric__value">2</div></div>
+							</div>
+
+							<details class="ai-acc">
+								<summary>Финальный pytest</summary>
+								<div class="ai-acc__body">
+									<pre class="ai-pre">.......                                              [100%]
+7 passed in 0.11s</pre>
+								</div>
+							</details>
+
+							<div class="ai-chips" style="margin-top: 14px;">
+								<span class="ai-chip ai-chip--dark">report.md</span>
+								<span class="ai-chip ai-chip--dark">run_info.json</span>
+								<span class="ai-chip ai-chip--dark">diff.patch</span>
+								<span class="ai-chip ai-chip--dark">repo_fixed.zip</span>
+							</div>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Реализация: <code>case2_repo.py</code></p>
+						</div>
+					</details>
+
+					<details class="ai-acc">
+						<summary>🗂 3 · Документы → данные</summary>
+						<div class="ai-acc__body">
+							<p class="ai-text"><strong>Задача:</strong> пачка входящих файлов → извлечь поля → таблица CSV и запись в БД.</p>
+							<ul class="ai-list">
+								<li><strong>File Surfer</strong> — txt / md / docx / pdf</li>
+								<li><strong>Extraction</strong> — строгий JSON по схеме, повтор при невалидном ответе</li>
+								<li><strong>Validation</strong> — pandas: пропуски, арифметика, сумма позиций, дубликаты</li>
+								<li><strong>Output</strong> — CSV, JSON, сводка и SQL; в SQL только строки OK</li>
+							</ul>
+							<p class="ai-text" style="margin-top: 12px;"><strong>Ценность:</strong> входящие документы → таблица и готовый SQL; CHECK-строки уходят на ручную проверку.</p>
+
+							<div class="ai-pipeline" style="margin: 14px 0;">
+								<div class="ai-step"><div class="ai-step__title">Документы</div><div class="ai-step__text">txt / md / docx / pdf</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">File Surfer</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">Extraction</div><div class="ai-step__text">строгий JSON по схеме</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Validation</div><div class="ai-step__text">pandas-проверки</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">CSV / summary</div></div>
+								<div class="ai-step"><div class="ai-step__title">insert.sql</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--ok"><div class="ai-step__title">MCP PostgreSQL</div></div>
+							</div>
+
+							<div class="ai-metrics" style="margin-bottom: 14px;">
+								<div class="ai-metric"><div class="ai-metric__label">Документов</div><div class="ai-metric__value">4</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">OK / CHECK</div><div class="ai-metric__value">2 / 2</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">Сумма OK</div><div class="ai-metric__value">$2,959.60</div></div>
+							</div>
+
+							<h4 class="ai-block__title">Счета</h4>
+							<div class="ai-tablewrap" style="margin-bottom: 14px;">
+								<table class="ai-table">
+									<thead>
+										<tr><th>invoice_no</th><th>vendor</th><th>date</th><th>total</th><th>status</th><th>issues</th></tr>
+									</thead>
+									<tbody>
+										<tr><td>INV-1001</td><td>ACME SUPPLY CO.</td><td>2026-09-12</td><td class="num">264.60</td><td><span class="ai-chip ai-chip--ok">OK</span></td><td>—</td></tr>
+										<tr><td>INV-1002</td><td>Blue Harbor Consulting LLC</td><td>2026-09-15</td><td class="num">1368.00</td><td><span class="ai-chip ai-chip--warn">CHECK</span></td><td>дубликат invoice_no</td></tr>
+										<tr><td>INV-1003</td><td>Greenleaf Analytics GmbH</td><td>2026-09-18</td><td class="num">2695.00</td><td><span class="ai-chip ai-chip--ok">OK</span></td><td>—</td></tr>
+										<tr><td>INV-1002</td><td>Blue Harbor Consulting LLC</td><td>2026-09-18</td><td class="num">600.00</td><td><span class="ai-chip ai-chip--warn">CHECK</span></td><td>арифметика: 475.00 + 95.00 ≠ 600.00; дубликат invoice_no</td></tr>
+									</tbody>
+								</table>
+							</div>
+
+							<div class="ai-split ai-split--even">
+								<div>
+									<h4 class="ai-block__title">Правила валидации</h4>
+									<ul class="ai-list ai-list--check">
+										<li>обязательные поля не пустые</li>
+										<li>total &gt; 0</li>
+										<li>subtotal + tax = total</li>
+										<li>сумма позиций = subtotal</li>
+										<li>invoice_no уникален</li>
+									</ul>
+									<p class="ai-text" style="margin-top: 10px; font-size: 0.8rem;">Строки CHECK в SQL не попадают.</p>
+								</div>
+								<div>
+									<h4 class="ai-block__title">Артефакты</h4>
+									<div class="ai-chips">
+										<span class="ai-chip ai-chip--dark">summary.md</span>
+										<span class="ai-chip ai-chip--dark">invoices.csv</span>
+										<span class="ai-chip ai-chip--dark">items.csv</span>
+										<span class="ai-chip ai-chip--dark">extracted.json</span>
+										<span class="ai-chip ai-chip--dark">insert.sql</span>
+										<span class="ai-chip ai-chip--dark">documents.zip</span>
+									</div>
+									<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Реализация: <code>case3_docs_to_data.py</code></p>
+								</div>
+							</div>
+
+							<h4 class="ai-block__title" style="margin-top: 18px;">Позиции</h4>
+							<div class="ai-tablewrap">
+								<table class="ai-table">
+									<thead>
+										<tr><th>invoice_no</th><th>description</th><th>qty</th><th>unit_price</th><th>amount</th></tr>
+									</thead>
+									<tbody>
+										<tr><td>INV-1001</td><td>Widget A</td><td class="num">10</td><td class="num">12.50</td><td class="num">125.00</td></tr>
+										<tr><td>INV-1001</td><td>Widget B</td><td class="num">4</td><td class="num">30.00</td><td class="num">120.00</td></tr>
+										<tr><td>INV-1002</td><td>Consulting hours</td><td class="num">12</td><td class="num">95.00</td><td class="num">1140.00</td></tr>
+										<tr><td>INV-1003</td><td>Data pipeline audit</td><td class="num">1</td><td class="num">2000.00</td><td class="num">2000.00</td></tr>
+										<tr><td>INV-1003</td><td>Support plan</td><td class="num">3</td><td class="num">150.00</td><td class="num">450.00</td></tr>
+										<tr><td>INV-1002</td><td>Consulting hours</td><td class="num">5</td><td class="num">95.00</td><td class="num">475.00</td></tr>
+									</tbody>
+								</table>
+								<div class="ai-table__caption">SQL для PostgreSQL (через MCP): только строки OK, <code>ON CONFLICT (invoice_no) DO NOTHING</code>.</div>
+							</div>
+						</div>
+					</details>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Запуск</h3>
+					<p class="ai-text">Из корня проекта AutoAgent:</p>
+					<pre class="ai-pre">python cases/case1_research.py "&lt;question&gt;" --pages 8
+python cases/case2_repo.py
+python cases/case3_docs_to_data.py</pre>
+					<div class="ai-inline-links">
+						<a href="https://github.com/Aliyrd-01/AI" target="_blank" rel="noopener" class="ai-link">GitHub: репозиторий →</a>
+						<a href="https://github.com/Aliyrd-01/AI/tree/main/projects/autoagent/cases" target="_blank" rel="noopener" class="ai-link">Исходники трёх флоу →</a>
+					</div>
+					<p class="ai-text" style="margin-top: 12px; font-size: 0.8rem;">Стек: Python · httpx · BeautifulSoup · pandas · pytest · python-docx · MCP</p>
+				</div>
+			</section>
+		</div>
+	</div>
+
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Александр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA & AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Александр Сиротенко. Все права защищены.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="portfolio.html">Портфолио</a></li>
+					<li><a href="resume.html">Резюме</a></li>
+					<li><a href="docs.html">Документация</a></li>
+					<li><a href="ai.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

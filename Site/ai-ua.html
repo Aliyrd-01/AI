@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk"> 
+<head>
+	<title>AI Проєкти & Архітектура — Олександр Сиротенко</title>
+	
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" href="favicon.ico"> 
+	
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+	
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+	
+	<!-- DevResume Theme CSS -->  
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+	
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+</head> 
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+	<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-ua.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Олександр Сиротенко</div>
+					<div class="site-nav__role">Lead QA & AI Автоматизація</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-ua.html"     class="site-nav__link">Головна</a></li>
+				<li><a href="portfolio-ua.html" class="site-nav__link">Портфоліо</a></li>
+				<li><a href="resume-ua.html"    class="site-nav__link">Резюме</a></li>
+				<li><a href="docs-ua.html"      class="site-nav__link">Документація</a></li>
+				<li><a href="ai-ua.html"        class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-en.html" class="lang-btn">EN</a>
+					<a href="ai.html"    class="lang-btn">RU</a>
+					<a href="ai-ua.html" class="lang-btn active">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Відкрити меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== DevResume Main Wrapper ===== -->
+	<div class="main-wrapper">
+		<div class="container px-3 px-lg-5">
+
+			<article class="resume-wrapper mx-auto theme-bg-light p-4 p-md-5 mb-5 shadow-lg">
+				
+				<!-- Header Title -->
+				<div class="resume-header mb-4">
+					<h2 class="resume-name mb-1 text-uppercase">AI Проєкти & Архітектура</h2>
+					<div class="resume-tagline text-muted">Технічний розбір реалізованих рішень у сфері штучного інтелекту та автоматизації</div>
+				</div>
+
+				<!-- Nav tabs -->
+				<ul class="nav nav-pills mb-4 gap-2 flex-wrap" id="aiTabs">
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary active tab-switch" data-target="rag">RAG Pipeline</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="mcp">MCP Servers</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="n8n">n8n Automation</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="agents">AutoAgent</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="graph">GraphRAG</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="bench">Benchmarks</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="hub">Hub Dashboard</button>
+					</li>
+				</ul>
+
+				<hr class="my-4">
+
+				<!-- Tab 1: RAG -->
+				<div class="tab-pane-content" id="pane-rag">
+					<h3 class="resume-section-heading text-uppercase mb-3">Продакшн RAG Архітектура</h3>
+					<p class="small text-muted mb-3">
+						Дворівнева система пошуку: лексична відповідність (BM25) комбінується з косинусним семантичним пошуком (ChromaDB), після чого топ видачі переранжовується моделлю Cohere Rerank перед передачею в промпт генерації.
+					</p>
+					
+					<div class="p-3 bg-white rounded border mb-4">
+						<div class="fw-bold small text-muted text-uppercase mb-2">Потік обробки даних:</div>
+						<div class="d-flex align-items-center flex-wrap gap-2 small">
+							<span class="badge bg-light text-dark border p-2">Документи</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">Чанкінг</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">ChromaDB</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">Гібридний пошук</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-primary text-white p-2">Cohere Rerank</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-success text-white p-2">LLM відповідь</span>
+						</div>
+					</div>
+
+					<div class="row g-3">
+						<div class="col-12 col-md-6">
+							<div class="border p-3 rounded h-100 bg-white">
+								<h6 class="fw-bold"><i class="fas fa-search me-2 text-primary"></i>Гібридний пошук</h6>
+								<p class="small text-muted mb-0">Поєднує повнотекстовий пошук BM25 та векторний пошук ембедингів для максимального охоплення термінології.</p>
+							</div>
+						</div>
+						<div class="col-12 col-md-6">
+							<div class="border p-3 rounded h-100 bg-white">
+								<h6 class="fw-bold"><i class="fas fa-check-double me-2 text-primary"></i>Eval-фреймворк</h6>
+								<p class="small text-muted mb-0">Автоматична оцінка точності вилучення (MRR, Recall@K) та відсутності галюцинацій (Faithfulness).</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Tab 2: MCP -->
+				<div class="tab-pane-content d-none" id="pane-mcp">
+					<h3 class="resume-section-heading text-uppercase mb-3">Model Context Protocol Сервери</h3>
+					<p class="small text-muted mb-3">
+						Два незалежних сервери протоколу MCP (PostgreSQL та MySQL) для надання AI-асистентам безпечного інструментального доступу до реляційних баз даних.
+					</p>
+
+					<div class="p-3 bg-white rounded border mb-4">
+						<div class="fw-bold small text-muted text-uppercase mb-2">Архітектура MCP:</div>
+						<div class="d-flex align-items-center flex-wrap gap-2 small">
+							<span class="badge bg-light text-dark border p-2">LLM Асистент</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">MCP Client</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-primary text-white p-2">MCP Server (SSE / stdio)</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-success text-white p-2">PostgreSQL / MySQL</span>
+						</div>
+					</div>
+
+					<div class="row g-3">
+						<div class="col-12 col-md-6">
+							<div class="border p-3 rounded h-100 bg-white">
+								<h6 class="fw-bold"><i class="fas fa-shield-alt me-2 text-primary"></i>Безпечний доступ</h6>
+								<p class="small text-muted mb-0">Примусовий read-only режим, валідація типів параметрів та обмеження доступу до системних схем.</p>
+							</div>
+						</div>
+						<div class="col-12 col-md-6">
+							<div class="border p-3 rounded h-100 bg-white">
+								<h6 class="fw-bold"><i class="fas fa-sitemap me-2 text-primary"></i>Інтроспекція схем</h6>
+								<p class="small text-muted mb-0">Динамічне вилучення DDL, списку таблиць, зв'язків зовнішніх ключів та типів колонок.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Tab 3: n8n -->
+				<div class="tab-pane-content d-none" id="pane-n8n">
+					<h3 class="resume-section-heading text-uppercase mb-3">n8n Автоматизація & AI-воркфлоу</h3>
+					<p class="small text-muted mb-3">
+						Автоматизація бізнес-процесів та синтезу тестових даних з інтеграцією LangChain AI Agent нод, обробкою вебхуків та телеграм-ботів.
+					</p>
+					<div class="p-3 bg-white rounded border mb-3">
+						<div class="fw-bold small text-muted text-uppercase mb-2">Workflow Lead Qualification:</div>
+						<div class="d-flex align-items-center flex-wrap gap-2 small">
+							<span class="badge bg-light text-dark border p-2">Webhook / Форма</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">Валідація</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-primary text-white p-2">LLM Скоринг</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-success text-white p-2">Telegram Алерти</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Tab 4: AutoAgent -->
+				<div class="tab-pane-content d-none" id="pane-agents">
+					<h3 class="resume-section-heading text-uppercase mb-3">AutoAgent Мультиагентна система</h3>
+					<p class="small text-muted mb-3">
+						Автономна мультиагентна система на Python: декомпозиція задач, ієрархія планувальника та виконавців із динамічним викликом інструментів.
+					</p>
+				</div>
+
+				<!-- Tab 5: GraphRAG -->
+				<div class="tab-pane-content d-none" id="pane-graph">
+					<h3 class="resume-section-heading text-uppercase mb-3">GraphRAG / LightRAG Графи знань</h3>
+					<p class="small text-muted mb-3">
+						Побудова семантичного графа знань за документацією: вилучення сутностей, атрибутів та взаємозв'язків для точного multi-hop пошуку.
+					</p>
+				</div>
+
+				<!-- Tab 6: Benchmarks -->
+				<div class="tab-pane-content d-none" id="pane-bench">
+					<h3 class="resume-section-heading text-uppercase mb-3">LLM Бенчмарки & Аудит галюцинацій</h3>
+					<p class="small text-muted mb-3">
+						Фреймворк порівняльного тестування моделей на стандартних датасетах (MMLU, HumanEval, TruthfulQA) з розрахунком відсотка галюцинацій.
+					</p>
+				</div>
+
+				<!-- Tab 7: Hub -->
+				<div class="tab-pane-content d-none" id="pane-hub">
+					<h3 class="resume-section-heading text-uppercase mb-3">Інтерактивний дашборд AI Hub</h3>
+					<p class="small text-muted mb-3">
+						Єдиний дашборд-вітрина на Streamlit для наочного тестування всіх AI-пайплайнів з відео-турами та замірами затримок.
+					</p>
+				</div>
+
+			</article>
+
+		</div>
+	</div>
+
+	<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Олександр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA & AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Олександр Сиротенко. Всі права захищені.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-ua.html">Головна</a></li>
+					<li><a href="portfolio-ua.html">Портфоліо</a></li>
+					<li><a href="resume-ua.html">Резюме</a></li>
+					<li><a href="docs-ua.html">Документація</a></li>
+					<li><a href="ai-ua.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		// Tab switcher for AI page
+		document.querySelectorAll('.tab-switch').forEach(btn => {
+			btn.addEventListener('click', function() {
+				document.querySelectorAll('.tab-switch').forEach(b => b.classList.remove('active'));
+				this.classList.add('active');
+				const target = this.getAttribute('data-target');
+				document.querySelectorAll('.tab-pane-content').forEach(p => p.classList.add('d-none'));
+				const activePane = document.getElementById('pane-' + target);
+				if (activePane) activePane.classList.remove('d-none');
+			});
+		});
+
+		// Burger toggle
+		const burger = document.querySelector('.site-nav__burger');
+		const menu = document.querySelector('.site-nav__menu');
+		if (burger && menu) {
+			burger.addEventListener('click', () => menu.classList.toggle('open'));
+		}
+	</script>
+</body>
+</html>

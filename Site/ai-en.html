@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+	<title>AI Systems & Architecture — Alexander Syrotenko</title>
+	
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" href="favicon.ico"> 
+	
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+	
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+	
+	<!-- DevResume Theme CSS -->  
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+	
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+</head> 
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+	<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-en.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Alexander Syrotenko</div>
+					<div class="site-nav__role">Lead QA & AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-en.html"     class="site-nav__link">Home</a></li>
+				<li><a href="portfolio-en.html" class="site-nav__link">Portfolio</a></li>
+				<li><a href="resume-en.html"    class="site-nav__link">Resume</a></li>
+				<li><a href="docs-en.html"      class="site-nav__link">Documentation</a></li>
+				<li><a href="ai-en.html"        class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-en.html" class="lang-btn active">EN</a>
+					<a href="ai.html"    class="lang-btn">RU</a>
+					<a href="ai-ua.html" class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Toggle Menu">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== DevResume Main Wrapper ===== -->
+	<div class="main-wrapper">
+		<div class="container px-3 px-lg-5">
+
+			<article class="resume-wrapper mx-auto theme-bg-light p-4 p-md-5 mb-5 shadow-lg">
+				
+				<!-- Header Title -->
+				<div class="resume-header mb-4">
+					<h2 class="resume-name mb-1 text-uppercase">AI Systems & Architecture</h2>
+					<div class="resume-tagline text-muted">Technical overview of engineered AI and automation solutions</div>
+				</div>
+
+				<!-- Nav tabs -->
+				<ul class="nav nav-pills mb-4 gap-2 flex-wrap" id="aiTabs">
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary active tab-switch" data-target="rag">RAG Pipeline</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="mcp">MCP Servers</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="n8n">n8n Automation</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="agents">AutoAgent</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="graph">GraphRAG</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="bench">Benchmarks</button>
+					</li>
+					<li class="nav-item">
+						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="hub">Hub Dashboard</button>
+					</li>
+				</ul>
+
+				<hr class="my-4">
+
+				<!-- Tab 1: RAG -->
+				<div class="tab-pane-content" id="pane-rag">
+					<h3 class="resume-section-heading text-uppercase mb-3">Production RAG Architecture</h3>
+					<p class="small text-muted mb-3">
+						Two-stage retrieval architecture: lexical matching (BM25) combined with dense semantic vector search (ChromaDB), followed by Cohere Rerank model prior to final generation prompt assembly.
+					</p>
+					
+					<div class="p-3 bg-white rounded border mb-4">
+						<div class="fw-bold small text-muted text-uppercase mb-2">Data Processing Pipeline:</div>
+						<div class="d-flex align-items-center flex-wrap gap-2 small">
+							<span class="badge bg-light text-dark border p-2">Documents</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">Chunking</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">ChromaDB</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">Hybrid Retrieval</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-primary text-white p-2">Cohere Rerank</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-success text-white p-2">LLM Response</span>
+						</div>
+					</div>
+
+					<div class="row g-3">
+						<div class="col-12 col-md-6">
+							<div class="border p-3 rounded h-100 bg-white">
+								<h6 class="fw-bold"><i class="fas fa-search me-2 text-primary"></i>Hybrid Search</h6>
+								<p class="small text-muted mb-0">Combines keyword BM25 scoring with dense embeddings to maximize terminology recall and semantic match.</p>
+							</div>
+						</div>
+						<div class="col-12 col-md-6">
+							<div class="border p-3 rounded h-100 bg-white">
+								<h6 class="fw-bold"><i class="fas fa-check-double me-2 text-primary"></i>Eval Framework</h6>
+								<p class="small text-muted mb-0">Automated evaluation of retrieval quality (MRR, Recall@K) and generation fidelity (Faithfulness).</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Tab 2: MCP -->
+				<div class="tab-pane-content d-none" id="pane-mcp">
+					<h3 class="resume-section-heading text-uppercase mb-3">Model Context Protocol Servers</h3>
+					<p class="small text-muted mb-3">
+						Two standalone Model Context Protocol servers (PostgreSQL and MySQL) providing AI assistants with safe tool-based database execution.
+					</p>
+
+					<div class="p-3 bg-white rounded border mb-4">
+						<div class="fw-bold small text-muted text-uppercase mb-2">MCP Architecture:</div>
+						<div class="d-flex align-items-center flex-wrap gap-2 small">
+							<span class="badge bg-light text-dark border p-2">LLM Assistant</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">MCP Client</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-primary text-white p-2">MCP Server (SSE / stdio)</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-success text-white p-2">PostgreSQL / MySQL</span>
+						</div>
+					</div>
+
+					<div class="row g-3">
+						<div class="col-12 col-md-6">
+							<div class="border p-3 rounded h-100 bg-white">
+								<h6 class="fw-bold"><i class="fas fa-shield-alt me-2 text-primary"></i>Strict Security</h6>
+								<p class="small text-muted mb-0">Enforced read-only modes, parameter type checking, and system catalog execution boundaries.</p>
+							</div>
+						</div>
+						<div class="col-12 col-md-6">
+							<div class="border p-3 rounded h-100 bg-white">
+								<h6 class="fw-bold"><i class="fas fa-sitemap me-2 text-primary"></i>Schema Introspection</h6>
+								<p class="small text-muted mb-0">Dynamic schema discovery: table definitions, foreign key graphs, and column metadata.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Tab 3: n8n -->
+				<div class="tab-pane-content d-none" id="pane-n8n">
+					<h3 class="resume-section-heading text-uppercase mb-3">n8n Automation & Workflows</h3>
+					<p class="small text-muted mb-3">
+						Orchestrating end-to-end automation with LangChain AI Agent nodes, HTTP webhooks, conditional routing, and Telegram bots.
+					</p>
+					<div class="p-3 bg-white rounded border mb-3">
+						<div class="fw-bold small text-muted text-uppercase mb-2">Lead Qualification Flow:</div>
+						<div class="d-flex align-items-center flex-wrap gap-2 small">
+							<span class="badge bg-light text-dark border p-2">Webhook / Form</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-light text-dark border p-2">Validation</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-primary text-white p-2">LLM Scoring</span>
+							<i class="fas fa-arrow-right text-muted"></i>
+							<span class="badge bg-success text-white p-2">Telegram Alert</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Tab 4: AutoAgent -->
+				<div class="tab-pane-content d-none" id="pane-agents">
+					<h3 class="resume-section-heading text-uppercase mb-3">AutoAgent Multi-Agent System</h3>
+					<p class="small text-muted mb-3">
+						Autonomous multi-agent architecture in Python: task decomposition, hierarchical planning, and specialized tool invocation.
+					</p>
+				</div>
+
+				<!-- Tab 5: GraphRAG -->
+				<div class="tab-pane-content d-none" id="pane-graph">
+					<h3 class="resume-section-heading text-uppercase mb-3">GraphRAG / LightRAG Knowledge Graphs</h3>
+					<p class="small text-muted mb-3">
+						Constructing semantic knowledge graphs from documentation: entity and relationship extraction for accurate multi-hop search.
+					</p>
+				</div>
+
+				<!-- Tab 6: Benchmarks -->
+				<div class="tab-pane-content d-none" id="pane-bench">
+					<h3 class="resume-section-heading text-uppercase mb-3">LLM Benchmarks & Hallucination Audits</h3>
+					<p class="small text-muted mb-3">
+						Systematic model auditing on standardized benchmarks (MMLU, HumanEval, TruthfulQA) with hallucination rate metrics.
+					</p>
+				</div>
+
+				<!-- Tab 7: Hub -->
+				<div class="tab-pane-content d-none" id="pane-hub">
+					<h3 class="resume-section-heading text-uppercase mb-3">Interactive AI Hub Dashboard</h3>
+					<p class="small text-muted mb-3">
+						Centralized Streamlit dashboard for interactive demonstrations of all AI pipelines with video walk-throughs and metrics.
+					</p>
+				</div>
+
+			</article>
+
+		</div>
+	</div>
+
+	<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Alexander Syrotenko</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA & AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Alexander Syrotenko. All rights reserved.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-en.html">Home</a></li>
+					<li><a href="portfolio-en.html">Portfolio</a></li>
+					<li><a href="resume-en.html">Resume</a></li>
+					<li><a href="docs-en.html">Documentation</a></li>
+					<li><a href="ai-en.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		document.querySelectorAll('.tab-switch').forEach(btn => {
+			btn.addEventListener('click', function() {
+				document.querySelectorAll('.tab-switch').forEach(b => b.classList.remove('active'));
+				this.classList.add('active');
+				const target = this.getAttribute('data-target');
+				document.querySelectorAll('.tab-pane-content').forEach(p => p.classList.add('d-none'));
+				const activePane = document.getElementById('pane-' + target);
+				if (activePane) activePane.classList.remove('d-none');
+			});
+		});
+
+		const burger = document.querySelector('.site-nav__burger');
+		const menu = document.querySelector('.site-nav__menu');
+		if (burger && menu) {
+			burger.addEventListener('click', () => menu.classList.toggle('open'));
+		}
+	</script>
+</body>
+</html>

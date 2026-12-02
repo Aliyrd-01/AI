@@ -59,3 +59,7 @@ projects/mcp-servers/pg-mcp-server/.test-audit*
 
 .tmp_*
 _*
+
+# playwright MCP debug logs
+.playwright-mcp/
+Site/.playwright-mcp/

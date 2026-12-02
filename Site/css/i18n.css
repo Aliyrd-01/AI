@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Language Switcher & Multi-language display rules
+   ========================================================================== */
+
+/* Hide non-active language blocks */
+[data-lang] {
+  display: none !important;
+}
+
+[data-lang].lang-visible {
+  display: block;
+}
+
+span[data-lang].lang-visible {
+  display: inline;
+}
+
+a.nav__link[data-lang].lang-visible {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  a.nav__link[data-lang].lang-visible {
+    display: block;
+  }
+}

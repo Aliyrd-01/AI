@@ -1,0 +1,98 @@
+Alexander Syrotenko
+Male, 44 years old, born August 9, 1982
+Email: aliyrd.com@gmail.com
+Telegram: @pranson01
+YouTube: https://www.youtube.com/@automation-field-notes/videos
+Instagram: https://www.instagram.com/automation_field_notes
+Location: Ukraine, Kharkiv
+Desired Position and Salary
+QA EngineerSalary: $2200 | Remote work
+Work Experience
+RYO Digital (Japan, ryochan.com) — Lead QAJuly 2026 — Present
+🔹 Managed a QA team of 2 testers: sprint planning, test case review, regression and release coordination🔹 Established and implemented test automation from scratch (Playwright, Python, pytest): built UI and API regression suites and integrated them into CI🔹 End-to-end testing of MCP servers: tool schema validation, tool invocation, database queries, context retrieval quality, and error handling for AI assistant🔹 Validation of gamification system: XP calculations, level progression, quests, referrals, and leaderboard scoring🔹 Testing portfolio and wallet features: positions tracking, balance display, transaction history, and multi-account support🔹 Verified hackathon submission flow: draft autosave persistence, form validation, conditional field logic, and submission lifecycle🔹 API testing of Supabase backend: auth, row-level security, real-time subscriptions, and REST endpoints🔹 Testing AI chat assistant: token risk analysis, smart contract scanning, market data retrieval, and conversational accuracy🔹 Validated hackathon submission system: draft autosave persistence, form validation, conditional field logic, and submission lifecycle🔹 Validation of real-time market data: Fear & Greed index, token prices, breakout scanner, and CoinMarketCap top tokens feed
+Pranas.net (USA) — Senior QAApril 2018 — June 2026
+🔹 Tested a SaaS platform for event planning and interactive venue maps (ExpoFP), used for exhibitions, conferences, and trade shows.🔹 Verified both frontend and backend functionality: map editors, admin panel, public exhibitor pages.🔹 Performed manual testing of key user flows: booth selection, booking, event setup, and payment.🔹 Validated interactive map editor and layout rendering across different browsers and devices.🔹 Tested third-party integrations: payment systems, email notifications, and public API for CRM sync.🔹 Collaborated with developers, designers, product managers, and support team to clarify requirements and triage issues.🔹 Executed regression, cross-browser, and UI/visual testing.🔹 Created and maintained test cases, bug reports, and QA documentation.🔹 API test automation.🔹 UI test automation using Playwright.🔹 Automated test case generation using LLM-based analysis of requirements and acceptance criteria🔹 Integrated MCP server for direct database querying and test data validation across PostgreSQL and MySQL🔹 Developed AI-powered log analysis pipeline for automated error classification and debugging from backend logs in Grafana
+Also participated in testing the SQLBak project — a cloud-based service for creating and automating database backups (MS SQL Server, MySQL, PostgreSQL, Azure SQL, etc.).
+Platform testing:
+🔹 Installation and operation of Windows agent across distributions
+🔹 Installation and operation of Linux agent across distributions (Ubuntu 20.04/22.04/24.04, Debian, CentOS)
+🔹 Compatibility, installation, and upgrade testing
+🔹 Web interface testing: backup task creation and execution
+🔹 Logging and monitoring validation
+Functional testing:
+🔹 Backup testing across DB versions: MS SQL 2016–2022, MySQL 5.7/8.0/8.4, PostgreSQL 13–17
+🔹 Cross-version compatibility and restore validation
+🔹 Scheduling accuracy and DST transition edge cases
+🔹 Email notifications
+🔹 Retention policies: daily/weekly/monthly hybrid schemes
+🔹 Pre/post-backup script execution
+🔹 AES encryption and compression (gzip, zstd) with integrity verification
+🔹 Edge cases with cron expressions
+Restore testing:
+🔹 Manual and automated restore
+🔹 Point-in-time recovery
+🔹 Cross-server and cross-version restore
+🔹 Partial table-level recovery
+🔹 Restore from different storage types with data integrity validation
+Integration & load testing:
+🔹 Cloud storage uploads: Google Drive, Dropbox, S3-compatible (MinIO, Wasabi, Backblaze B2)
+🔹 Multi-part upload for large files and multi-region testing
+🔹 Load testing: backups of large databases (100+ GB)
+🔹 Concurrent multi-server backups
+🔹 DB performance impact during backup
+🔹 Network scenarios: connection drops, retry logic, error recovery
+Lunu Solutions GmbH (Germany, lunu.io) — QA (Senior) / AI Automation EngineerJune 2020 — 2024
+🔹 KYC/AML process testing: user verification, limit checks, anti-fraud scenarios, and compliance flows🔹 Testing transaction monitoring, risk scoring, and suspicious transaction handling🔹 Testing blockchain transaction lifecycle: pending, confirmation, failed, refunded transactions🔹 Validation of webhook notifications and integrations with external payment providers🔹 Validation of logging, audit trail, and payment error handling🔹 Testing multi-currency and crypto-to-fiat conversion scenarios🔹 Analysis of backend logs and API responses to identify integration issues🔹 Using Postman, gRPC tools, and SQL queries for backend service testing🔹 Testing high-load and edge-case payment scenarios🔹 API test automation (creating REST / gRPC tests and running them in GitLab CI)🔹 Participation in release validation and production smoke testing🔹 Developed n8n automation workflows for test data generation, API regression, and multi-step test scenarios with conditional branching and error handling🔹 Built RAG-based internal knowledge retrieval system using n8n + LangChain + Qdrant for rapid access to project documentation and resolved issue history🔹 Integrated LLM-based log analysis pipeline for automated error classification and debugging insights from backend logs🔹 Designed AI-powered test reporting: automated aggregation of test results with GPT-generated summaries and trend analysis
+Freelance — TesterMay 2012 — September 2017Testing projects with Upwork
+Education
+Kharkiv State Technical University of Civil Engineering and Architecture, 2006Faculty of Economics and Management, Economist
+Skills
+Testing
+🔹 Manual testing: functional, regression, UI, API🔹 API testing: REST, GraphQL, gRPC🔹 Test design: equivalence partitioning, boundary value analysis, decision table testing, pairwise testing, state transition testing, error guessing
+Test Management
+🔹 Jira🔹 Confluence🔹 TestRail🔹 Qase
+API Testing Tools
+🔹 Postman🔹 Swagger🔹 SoapUI
+CI/CD
+🔹 GitLab CI🔹 Jenkins
+Containerization & Infrastructure
+🔹 Docker🔹 Kubernetes🔹 VMware🔹 VirtualBox
+Messaging Systems
+🔹 RabbitMQ
+Monitoring & Logging
+🔹 Kibana🔹 Grafana🔹 Sentry
+Network Traffic Analysis
+🔹 Charles Proxy🔹 Fiddler🔹 Proxyman
+Databases
+🔹 SQL🔹 PostgreSQL🔹 MySQL🔹 MSSQL🔹 MongoDB
+Version Control
+🔹 Git🔹 GitHub🔹 GitLab
+Operating Systems & Development Environments
+🔹 Windows🔹 Linux🔹 macOS🔹 Android🔹 iOS🔹 Android Studio
+Test Automation
+🔹 API test automation (REST, gRPC) using Python (requests, pytest), gRPC — PowerShell: grpcurl + kubectl, scripts🔹 Development and maintenance of automated tests in Python (Pytest, test structure, fixtures)🔹 Working with HTTP clients, JSON serialization, and API response validation🔹 Creating test utilities and test data generators using Python🔹 Integration of automated tests into GitLab CI pipelines (execution and reporting)🔹 Writing helper scripts for log analysis and test data preparation🔹 Experience with mocks and stubs (pytest-mock / unittest.mock)🔹 Basic SQL usage in Python for backend data validation after API operations🔹 Experience in UI test automation using Playwright (Python)
+AI Tools
+🔹 Actively use AI assistants (ChatGPT, Claude, Codex, Gemini), N8N for:       - Accelerating test case design and test data generation
+- Writing and refactoring automated tests (API and UI)
+- Generating code snippets for test utilities and helpers
+- Analyzing logs and error messages for faster debugging
+- Creating documentation and test plans
+- Reviewing code and suggesting improvements
+- Generating SQL queries and API payloads for testing scenarios
+🔹 Leverage AI for exploratory testing ideas and edge case identification🔹 Use AI-powered tools for test maintenance and flaky test analysis
+Cloud Testing Platforms
+🔹 BrowserStack🔹 Sauce Labs🔹 LambdaTest🔹 Firebase Test Lab
+Languages
+Ukrainian — Native, Russian — Native, English — B1
+AI & Automation Engineering
+🔹 n8n workflow automation: AI Agent nodes (LangChain), HTTP Request, Webhook, Error Trigger, scheduling, expressions, credentials management
+🔹 LLM API integration: OpenAI (Chat Completions, Embeddings, Tool Calling), Claude (Anthropic SDK), prompt engineering (system prompts, few-shot, chain-of-thought, structured output)
+🔹 Building RAG pipelines: document loading, chunking strategies (recursive, semantic), embeddings, vector storage (Qdrant, pgvector), retrieval-augmented generation
+🔹 LangChain framework: chains (LLMChain, SequentialChain), agents (ReAct, tool-use), memory (ConversationBufferMemory), retrievers, output parsers
+🔹 Vector databases: Qdrant (self-hosted Docker), semantic search (cosine similarity), chunking strategies with overlap
+🔹 MCP (Model Context Protocol): MCP server architecture, SSE transport, integrating MCP tools with n8n workflows
+🔹 Docker & DevOps: multi-container deployment (n8n + Qdrant + FastAPI), Docker Compose, volumes, networking
+🔹 Python development: FastAPI (REST endpoints), asyncio/aiohttp, python-dotenv, regex for text parsing
+🔹 Local AI models: Ollama, LightRAG (graph-based RAG) for offline document indexing and querying
+🔹 Prompt management: versioning with Git, quality control with golden datasets, evaluation with LLM-as-Judge
+🔹 NLP evaluation: LLM-as-Judge, Ragas framework, faithfulness and relevance metrics for RAG quality assessment

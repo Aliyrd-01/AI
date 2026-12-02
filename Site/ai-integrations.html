@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<title>Интеграции — AI · Александр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="С чем соединяемся: источники данных на входе и приёмники на выходе. Для каждой связи — протокол, статус в демо и что нужно, чтобы её подключить.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Александр Сиротенко</div>
+					<div class="site-nav__role">Lead QA & AI Автоматизация</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index.html"     class="site-nav__link">Главная</a></li>
+				<li><a href="portfolio.html" class="site-nav__link">Портфолио</a></li>
+				<li><a href="resume.html"    class="site-nav__link">Резюме</a></li>
+				<li><a href="docs.html"      class="site-nav__link">Документация</a></li>
+				<li><a href="ai.html"        class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-en.html" class="lang-btn">EN</a>
+					<a href="ai.html"    class="lang-btn active">RU</a>
+					<a href="ai-ua.html" class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Открыть меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Информационные разделы</div>
+					<h1 class="ai-hero__title">Интеграции</h1>
+					<p class="ai-hero__lead">С чем соединяемся: источники данных на входе и приёмники на выходе. Для каждой связи — протокол, статус в демо и что нужно, чтобы её подключить.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Разделы AI">
+				<a href="ai.html" class="ai-subnav__link">Обзор</a>
+				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n.html" class="ai-subnav__link">🔗 n8n</a>
+				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects.html" class="ai-subnav__link">🧩 Проекты</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations.html" class="ai-subnav__link is-active">🔌 Интеграции</a>
+				<a href="ai-security.html" class="ai-subnav__link">🔐 Безопасность</a>
+				<a href="ai-testing.html" class="ai-subnav__link">🧪 Тестирование</a>
+			</nav>
+
+<section class="ai-section" id="p-integrations">
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--draft">макет · подключение после VPS</span>
+					<span class="ai-chip">✅ включено в демо</span>
+					<span class="ai-chip">⚪ есть в репозитории</span>
+				</div>
+
+				<div class="ai-block" style="margin-top: 0;">
+					<h3 class="ai-block__title">Схема</h3>
+					<div class="ai-mermaid">
+						<pre class="mermaid">
+flowchart LR
+  D[["Документы"]] --> R["RAG-индекс · Qdrant"]
+  W[["Веб / RSS"]] --> N["n8n-воркфлоу"]
+  F[["Web-форма"]] --> N
+  TG[["Telegram"]] <--> N
+  R <--> A["Агент · LLM"]
+  S[("PostgreSQL CRM")] <--> M["MCP-мост"]
+  M <--> A
+  A --> O[["Ответ / отчёт"]]
+  N --> S
+						</pre>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">Обработка посередине — это RAG-индекс (Qdrant), MCP-мост к SQL и n8n-воркфлоу; все связи на схеме реальные, без мокапов.</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Источники (вход)</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Источник</th><th>Протокол</th><th>Куда идёт</th><th>Статус</th><th>Что нужно для подключения</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Документы (txt, md, docx, pdf)</td><td>Файлы → чанки</td><td>RAG-индекс · Qdrant</td><td>✅ в демо</td><td>Папка/архив, правила чанкинга</td></tr>
+								<tr><td>Веб-страницы</td><td>HTTP + парсинг</td><td>Web Surfer · research-флоу</td><td>✅ в демо</td><td>Список доменов, лимиты глубины</td></tr>
+								<tr><td>PostgreSQL (CRM)</td><td>SQL read-only · MCP</td><td>Unified Agent, n8n</td><td>✅ в демо</td><td>Хост/порт/БД, read-only-роль, MCP_TOKEN</td></tr>
+								<tr><td>MySQL</td><td>SQL · MCP</td><td>MCP MySQL-сервер</td><td>⚪ в репо</td><td>Хост/порт/БД, креды</td></tr>
+								<tr><td>Telegram (входящие)</td><td>Long polling / webhook</td><td>n8n Support &amp; Escalation</td><td>✅ в демо</td><td>Bot token, chat id оператора</td></tr>
+								<tr><td>Web-форма лида</td><td>Webhook · Basic Auth</td><td>n8n Lead Qualification</td><td>✅ в демо</td><td>URL вебхука, креды формы</td></tr>
+								<tr><td>RSS-ленты</td><td>RSS / Atom</td><td>n8n Content Publisher</td><td>✅ в демо</td><td>URL фида, расписание запуска</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Приёмники (выход)</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Приёмник</th><th>Протокол</th><th>Что делает</th><th>Статус</th><th>Что нужно для подключения</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Qdrant Cloud</td><td>REST · vector DB</td><td>Хранит индекс и выдаёт чанки</td><td>✅ в демо</td><td>QDRANT_URL, API-ключ, коллекция</td></tr>
+								<tr><td>PostgreSQL (CRM)</td><td>SQL · native nodes / MCP</td><td>Чтение и upsert лидов</td><td>✅ в демо</td><td>Креды, схема таблиц</td></tr>
+								<tr><td>Telegram (ответы, алерты)</td><td>Bot API</td><td>Ответ клиенту, алерт оператору</td><td>✅ в демо</td><td>Bot token</td></tr>
+								<tr><td>LLM API (OpenAI-совместимый)</td><td>HTTPS · chat completions</td><td>RAG-генерация, агент, LLM-судья</td><td>✅ в демо</td><td>API-ключ, base URL, модель</td></tr>
+								<tr><td>MCP-клиенты (Claude, Inspector)</td><td>MCP · Streamable HTTP</td><td>Ходят в наши MCP-серверы</td><td>✅ в демо</td><td>URL /mcp + Bearer-токен</td></tr>
+								<tr><td>Любой HTTP/REST сервис</td><td>HTTP · n8n node</td><td>CRM, ERP, внутренние API</td><td>⚪ в репо</td><td>URL, метод, авторизация</td></tr>
+								<tr><td>Файлы результатов (CSV, SQL, DOCX)</td><td>Файлы</td><td>Выгрузка отчётов и данных</td><td>✅ в демо</td><td>—</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">LLM-провайдеры</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card">
+							<div class="ai-card__title">Primary LLM Gateway ✅</div>
+							<p class="ai-card__text">Основная модель демо: <code>qwen3-235b-a22b</code> (tool-calling).</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">8 моделей в бенчмарке ✅</div>
+							<p class="ai-card__text">Grok, Gemini, GLM, Kimi, Qwen, DeepSeek, Mistral, MiniMax.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Любой OpenAI-совместимый API ✅</div>
+							<p class="ai-card__text">Меняется base URL и модель в <code>.env</code>.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Как подключить новый источник</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">1 · Контракт</div>
+							<p class="ai-card__text">Описываем, как получаем данные: API/файл/вебхук, авторизация, частота, объём.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">2 · Связка</div>
+							<p class="ai-card__text">Tool в агенте, нода в n8n или ингест в RAG-индекс — в зависимости от сценария.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">3 · Проверка</div>
+							<p class="ai-card__text">Прогон на eval-наборе или сценариях: метрики до/после, трейс вызовов.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<div class="ai-callout">
+						<div class="ai-callout__icon">ℹ️</div>
+						<div>
+							<p>Статус «в демо» означает, что связь реально работает на этом сайте; «в репо» — код есть в репозитории, подключение выполняется под задачу.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Смотрите также</h3>
+					<div class="ai-inline-links">
+						<a href="ai-mcp.html" class="ai-link">🔌 MCP-серверы: SQL через чат</a>
+						<a href="ai-rag.html" class="ai-link">🔎 RAG-система: retrieval и цитаты</a>
+						<a href="ai-n8n.html" class="ai-link">🔗 n8n-пайплайны</a>
+						<a href="ai-unified.html" class="ai-link">🧭 Unified Agent: RAG + CRM</a>
+					</div>
+				</div>
+
+			</section>
+		</div>
+	</div>
+
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Александр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA & AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Александр Сиротенко. Все права защищены.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="portfolio.html">Портфолио</a></li>
+					<li><a href="resume.html">Резюме</a></li>
+					<li><a href="docs.html">Документация</a></li>
+					<li><a href="ai.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

@@ -445,6 +445,32 @@ class IngestResponse(BaseModel):
     n_chunks: int
 
 
+class AgentTurn(BaseModel):
+    role: str = Field(..., pattern="^(user|assistant)$")
+    content: str = Field(..., min_length=1, max_length=4000)
+
+
+class AgentAskRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=1000)
+    history: list[AgentTurn] = Field(default_factory=list)
+    redact_pii: bool = True
+
+
+class AgentStep(BaseModel):
+    tool: str = ""
+    args: dict = Field(default_factory=dict)
+    result: str = ""
+    elapsed: float = 0
+
+
+class AgentAskResponse(BaseModel):
+    answer: str
+    steps: list[AgentStep] = Field(default_factory=list)
+    model: str = ""
+    usage: dict = Field(default_factory=dict)
+    elapsed: float = 0
+
+
 # ─── UI ─────────────────────────────────────────────────────────────────
 
 @app.get("/", response_class=HTMLResponse)
@@ -483,6 +509,34 @@ async def health():
         pass
     ok = qdrant_ok
     return {"status": "ok" if ok else "degraded", "qdrant": qdrant_ok, "llm": True}
+
+
+# ─── Unified Agent ──────────────────────────────────────────────────────
+
+@app.post("/agent/ask", response_model=AgentAskResponse)
+async def agent_ask(req: AgentAskRequest, request: Request):
+    _check_auth(request)
+    client_ip = request.client.host if request.client else "unknown"
+    _check_rate(client_ip)
+
+    agents_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "agents"))
+    if agents_dir not in sys.path:
+        sys.path.insert(0, agents_dir)
+    import unified_agent as ua
+
+    history = [{"role": turn.role,
+                "content": ua.mask_pii(turn.content) if req.redact_pii else turn.content}
+               for turn in req.history[-6:]]
+    result = await asyncio.to_thread(
+        ua.run, req.question, max_steps=4, history=history, redact_pii=req.redact_pii
+    )
+    return {
+        "answer": result.get("answer", ""),
+        "steps": result.get("steps") or [],
+        "model": result.get("model", ""),
+        "usage": result.get("usage") or {},
+        "elapsed": result.get("elapsed", 0),
+    }
 
 
 # ─── Query ───────────────────────────────────────────────────────────────

@@ -25,7 +25,7 @@ _RAG = os.path.abspath(os.path.join(_HUB, "rag"))
 for _p in (_HUB, _RAG):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-load_dotenv(os.path.join(_HERE, "..", "..", ".env"), override=True)
+load_dotenv(os.path.join(_HERE, "..", "..", ".env"), override=False)
 
 from errors import scrub_paths
 
@@ -101,10 +101,37 @@ MCP_TOKEN = _load_mcp_token()
 
 _ALLOWED_TABLES = {"leads_leads", "leads_contacts", "leads_companies", "llm_pricing", "llm_usage"}
 _FORBIDDEN = ("insert", "update", "delete", "drop", "alter", "create", "truncate",
-              "grant", "revoke", "copy", "vacuum", "call", "do")
+              "grant", "revoke", "copy", "vacuum", "call", "do", "merge", "into")
 
 _EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 _PHONE_RX = re.compile(r"\+\d[\d\s().-]{7,}\d")
+
+_ROW_LIMIT = 100
+
+# Read-only functions an analyst query may reasonably need. Anything else is
+# rejected: this closes pg_*, dblink, lo_*, query_to_xml and friends by default
+# instead of trying to blacklist every dangerous call.
+_SAFE_FUNCS = {
+    "abs", "age", "array", "array_agg", "avg", "cast", "ceil", "ceiling",
+    "char_length", "coalesce", "concat", "count", "date", "date_part",
+    "date_trunc", "extract", "filter", "floor", "greatest", "in", "json_agg",
+    "json_build_object", "jsonb_agg", "jsonb_build_array", "jsonb_build_object",
+    "least", "left", "length", "lower", "max", "min", "mod", "not", "now",
+    "nullif", "or", "over", "position", "power", "replace", "right", "round",
+    "row", "some", "split_part", "string_agg", "substring", "sum", "to_char",
+    "to_date", "to_timestamp", "trim", "unnest", "upper", "values", "within",
+}
+
+# Words that may be followed by "(" without being a function call.
+_SQL_KEYWORDS = {
+    "all", "and", "any", "array", "as", "asc", "between", "by", "case",
+    "cross", "desc", "distinct", "else", "exists", "false", "filter", "first",
+    "from", "full", "group", "having", "ilike", "in", "inner", "interval",
+    "is", "join", "last", "lateral", "left", "like", "limit", "natural",
+    "not", "null", "nulls", "offset", "on", "or", "order", "outer", "over",
+    "recursive", "returning", "right", "row", "select", "then", "true",
+    "union", "using", "values", "when", "where", "with", "within",
+}
 
 
 def mask_pii(text: str) -> str:
@@ -113,32 +140,72 @@ def mask_pii(text: str) -> str:
     return _PHONE_RX.sub("[phone]", text)
 
 
-_FORBIDDEN_FUNCS = re.compile(
-    r"\b(pg_[a-z0-9_]+|current_setting|set_config|dblink\w*|lo_[a-z0-9_]+)\b",
-    re.I,
-)
+def _strip_literals(sql: str) -> str:
+    """Blank single-quoted literals so keywords inside them are not parsed."""
+    return re.sub(r"'(?:[^']|'')*'", "''", sql)
+
+
+def clamp_limit(sql: str, max_rows: int = _ROW_LIMIT) -> str:
+    """Force LIMIT <= max_rows and append one when the query has none."""
+    body = sql.strip().rstrip(";").rstrip()
+    m = re.search(r"\blimit\s+(\d+|all)\b", body, re.I)
+    if not m:
+        return body + f" LIMIT {max_rows}"
+    if m.group(1).lower() == "all" or int(m.group(1)) > max_rows:
+        return body[: m.start()] + f"LIMIT {max_rows}" + body[m.end():]
+    return body
 
 
 def validate_sql(sql: str) -> tuple[bool, str]:
-    """Client-side read-only guard: SELECT/WITH only, single statement, CRM tables, no pg_* funcs."""
+    """Client-side read-only guard.
+
+    SELECT/WITH only, a single statement, CRM tables only, no quoted
+    identifiers, no comments/dollar-quoting, only whitelisted functions and
+    a bounded LIMIT.
+    """
     s = (sql or "").strip()
     if not s:
         return False, "empty statement"
     if not re.match(r"^(select|with)\b", s, re.I):
         return False, "only SELECT / WITH statements are allowed"
-    body = s.rstrip().rstrip(";")
-    if ";" in body or "--" in body or "/*" in body:
-        return False, "multiple statements or SQL comments are not allowed"
+    if any(tok in s for tok in ("/*", "*/", "--", "$")):
+        return False, "comments and dollar-quoting are not allowed"
+    stripped = _strip_literals(s)
+    if '"' in stripped or "`" in stripped:
+        return False, "quoted identifiers are not allowed"
+    body = stripped.rstrip().rstrip(";")
+    if ";" in body:
+        return False, "multiple statements are not allowed"
     low = body.lower()
+    if re.search(r"\bfrom\b[^()]*?,", low):
+        return False, "comma joins are not allowed; use explicit JOIN"
     for word in _FORBIDDEN:
         if re.search(rf"\b{word}\b", low):
             return False, f"{word.upper()} is not allowed"
-    if _FORBIDDEN_FUNCS.search(low):
-        return False, "system and administrative functions (pg_*, current_setting, etc.) are forbidden"
-    ctes = set(re.findall(r"(?:with|,)\s*([a-z_][a-z0-9_]*)\s+as\s*\(", low))
-    tables = set(re.findall(r"\b(?:from|join)\s+([a-z_][a-z0-9_]*)", low)) - ctes
-    if not tables and not re.match(r"^select\s+['\"0-9a-z\s,_\+\-\*\/]+$", low):
-        return False, "queries must reference allowed CRM tables with a FROM clause"
+    if re.search(r"\bfetch\s+(first|next)\b", low):
+        return False, "FETCH is not allowed; use LIMIT"
+
+    calls = set(re.findall(r"\b([a-z_][a-z0-9_]*)\s*\(", low))
+    unsafe = {c for c in calls
+              if c not in _SAFE_FUNCS and c not in _SQL_KEYWORDS}
+    if unsafe:
+        return False, "function not allowed: " + ", ".join(sorted(unsafe))
+
+    ctes = set(re.findall(r"(?:with|,)\s*(?:recursive\s+)?([a-z_][a-z0-9_]*)\s+as\s*\(", low))
+    refs = re.findall(r"\b(?:from|join)\s+((?:[a-z_][a-z0-9_]*\.)?[a-z_][a-z0-9_]*)", low)
+    tables = set()
+    for ref in refs:
+        if "." in ref:
+            schema, name = ref.split(".", 1)
+            if schema != "public":
+                return False, f"schema not allowed: {schema}"
+        else:
+            name = ref
+        if name not in ctes:
+            tables.add(name)
+    if not tables:
+        return False, "queries must reference an allowed CRM table"
+
     unknown = tables - _ALLOWED_TABLES
     if unknown:
         return False, "table not in allowlist: " + ", ".join(sorted(unknown))
@@ -232,7 +299,7 @@ def _execute(name: str, args: dict, redact_pii: bool = False) -> str:
     elif name == "query_database":
         sql = str(args.get("sql", ""))
         ok, why = validate_sql(sql)
-        out = _query_db(sql) if ok else f"[DB blocked] {why}. Use a single read-only SELECT on CRM tables."
+        out = _query_db(clamp_limit(sql)) if ok else f"[DB blocked] {why}. Use a single read-only SELECT on CRM tables."
     else:
         out = f"Unknown tool: {name}"
     if redact_pii:
@@ -240,11 +307,11 @@ def _execute(name: str, args: dict, redact_pii: bool = False) -> str:
     return scrub_paths(out)
 
 
-def _chat(messages, tools):
+def _chat(messages, tools, tool_choice="auto"):
     r = httpx.post(_BASE + "/chat/completions", timeout=180, headers={
         "Authorization": f"Bearer {_KEY}", "Content-Type": "application/json"},
         json={"model": MODEL, "messages": messages, "tools": tools,
-              "tool_choice": "auto", "temperature": 0})
+              "tool_choice": tool_choice, "temperature": 0})
     r.raise_for_status()
     data = r.json()
     if not data.get("choices"):
@@ -271,15 +338,15 @@ def run(question: str, max_steps: int = 4, on_step=None,
     usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
 
     def _loop(msgs: list, st: list) -> dict:
+        started = time.time()
         for _ in range(max_steps):
-            t0 = time.time()
             msg, u = _chat(msgs, TOOLS)
             for k in usage:
                 usage[k] += int((u or {}).get(k) or 0)
             if not msg.get("tool_calls"):
                 return {"answer": msg.get("content") or "", "steps": st,
                         "model": MODEL, "usage": usage,
-                        "elapsed": round(time.time() - t0, 2)}
+                        "elapsed": round(time.time() - started, 2)}
             msgs.append({"role": "assistant", "content": msg.get("content") or "",
                          "tool_calls": msg["tool_calls"]})
             for tc in msg["tool_calls"]:
@@ -295,16 +362,18 @@ def run(question: str, max_steps: int = 4, on_step=None,
                         "elapsed": round(time.time() - ts, 2)}
                 st.append(step)
                 if on_step:
-                    on_step(st)
+                    try:
+                        on_step(st)
+                    except Exception:  # noqa: BLE001 - UI callback must not break the run
+                        pass
                 msgs.append({"role": "tool",
                              "tool_call_id": tc.get("id", ""),
                              "content": result[:4000]})
-        t0 = time.time()
-        final, u = _chat(msgs, TOOLS)
+        final, u = _chat(msgs, TOOLS, tool_choice="none")
         for k in usage:
             usage[k] += int((u or {}).get(k) or 0)
         return {"answer": final.get("content") or "(max steps reached)", "steps": st,
-                "model": MODEL, "usage": usage, "elapsed": round(time.time() - t0, 2)}
+                "model": MODEL, "usage": usage, "elapsed": round(time.time() - started, 2)}
 
     res = _loop(messages, steps)
     hist_db = any("[DB]" in str(t.get("content") or "")

@@ -11,15 +11,28 @@ import {
   GetPromptRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import fs from "fs";
+import crypto from "crypto";
 import path from "path";
 import pkg from "pg";
 const { Pool } = pkg;
 
 const APP_PORT = parseInt(process.env.PORT || "9002");
 const SECRET_KEY = process.env.REMOTE_SECRET_KEY || "";
+
+function tokenMatches(header) {
+  if (!SECRET_KEY) return true;
+  if (!header) return false;
+  const expected = Buffer.from(`Bearer ${SECRET_KEY}`);
+  const actual = Buffer.from(header);
+  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+}
 const READ_ONLY = (process.env.READ_ONLY || "1").toLowerCase() !== "0";
 const ALLOW_NO_AUTH = (process.env.ALLOW_NO_AUTH || "").toLowerCase() === "1";
 const ROW_LIMIT = parseInt(process.env.ROW_LIMIT || "100");
+// Optional defense-in-depth: comma-separated table names. Empty = allow any
+// table the DB role can read (the Unified Agent validates tables on its side).
+const ALLOWED_TABLES = (process.env.ALLOWED_TABLES || "")
+  .split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 const AUDIT_FILE = process.env.AUDIT_FILE || "";
 
 // Второй эшелон защиты для `select`: функции, которые читают файлы хоста,
@@ -32,7 +45,10 @@ const FORBIDDEN_FUNCTIONS = [
   "lo_import", "lo_export", "lo_get",
   "dblink", "dblink_connect", "dblink_exec",
   "pg_terminate_backend", "pg_cancel_backend", "pg_reload_conf",
-  "pg_sleep", "set_config", "pg_write_file",
+  "pg_sleep", "set_config", "pg_write_file", "current_setting",
+  "query_to_xml", "query_to_xmlschema", "query_to_xml_and_xmlschema",
+  "table_to_xml", "table_to_xmlschema", "cursor_to_xml",
+  "schema_to_xml", "database_to_xml",
 ];
 const FORBIDDEN_RE = new RegExp(`\\b(${FORBIDDEN_FUNCTIONS.join("|")})\\b`, "i");
 
@@ -92,8 +108,16 @@ function safeIdent(name, what = "identifier") {
 }
 
 function limitSelect(sql) {
-  if (/\blimit\s+\d+/i.test(sql)) return sql;
-  return sql.trim().replace(/\s*;?\s*$/, "") + ` LIMIT ${ROW_LIMIT}`;
+  const body = sql.trim().replace(/\s*;?\s*$/, "");
+  if (/\bfetch\s+(first|next)\b/i.test(body)) {
+    throw new Error("FETCH is not allowed; use LIMIT");
+  }
+  const m = /\blimit\s+(\d+|all)\b/i.exec(body);
+  if (!m) return body + ` LIMIT ${ROW_LIMIT}`;
+  if (m[1].toLowerCase() === "all" || parseInt(m[1], 10) > ROW_LIMIT) {
+    return body.slice(0, m.index) + `LIMIT ${ROW_LIMIT}` + body.slice(m.index + m[0].length);
+  }
+  return body;
 }
 
 function requireArg(args, name) {
@@ -109,6 +133,19 @@ function requireArg(args, name) {
 
 function assertWritable(name) {
   if (READ_ONLY) throw new Error(`Server is in READ_ONLY mode: "${name}" is not available`);
+}
+
+function assertTablesAllowed(sql) {
+  if (!ALLOWED_TABLES.length) return;
+  const refs = [...sql.matchAll(/\b(?:from|join)\s+((?:"[^"]+"|[a-z_][a-z0-9_]*)(?:\.(?:"[^"]+"|[a-z_][a-z0-9_]*))?)/gi)]
+    .map((m) => m[1].replace(/"/g, "").split(".").pop().toLowerCase());
+  if (/\bfrom\b[^()]*?,/i.test(sql)) {
+    throw new Error("select tool: comma joins are not allowed; use explicit JOIN");
+  }
+  const bad = refs.filter((t) => !ALLOWED_TABLES.includes(t));
+  if (bad.length) {
+    throw new Error(`select tool: table not allowed: ${[...new Set(bad)].join(", ")}`);
+  }
 }
 
 function validateSafeClause(clause, name = "clause") {
@@ -154,6 +191,7 @@ async function handleToolCall(name, args) {
         if (/\b(insert\s+into|update\s+\w|delete\s+from|drop\s+table|alter\s+table|truncate\s+table|merge\s+into)\b/i.test(args.sql)) {
           throw new Error("select tool accepts read-only queries only: data modifications are forbidden");
         }
+        assertTablesAllowed(args.sql);
         rows = await runSql(limitSelect(args.sql));
         break;
       }
@@ -441,7 +479,7 @@ app.use(express.json());
 app.post("/mcp", async (req, res) => {
   const auth = req.headers["authorization"];
   const t0 = Date.now();
-  if (SECRET_KEY && (!auth || auth !== `Bearer ${SECRET_KEY}`)) {
+  if (SECRET_KEY && !tokenMatches(auth)) {
     audit({ kind: "http", event: "unauthorized", ok: false, ms: Date.now() - t0 });
     return res.status(401).json({ error: "Unauthorized: Missing or invalid token" });
   }
@@ -474,10 +512,12 @@ app.delete("/mcp", (_req, res) => {
   res.status(405).json({ jsonrpc: "2.0", error: { code: -32000, message: "No sessions persisted" }, id: null });
 });
 
-app.listen(APP_PORT, () => {
+const HOST = process.env.HOST || "127.0.0.1";
+
+app.listen(APP_PORT, HOST, () => {
   console.log(`PostgreSQL MCP Server v2 on port ${APP_PORT}`);
-  console.log(`http://localhost:${APP_PORT}/mcp`);
-  console.log(`Health: http://localhost:${APP_PORT}/health`);
+  console.log(`http://${HOST}:${APP_PORT}/mcp`);
+  console.log(`Health: http://${HOST}:${APP_PORT}/health`);
   const dbUser = process.env.PG_USER || "postgres";
   const dbHost = process.env.PG_HOST || "localhost";
   const dbPort = process.env.PG_PORT || "5432";

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<title>Benchmarks — AI · Александр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Мы строим RAG-системы и доказываем качество цифрами: retrieval, генерация и сравнение LLM на публичных бенчмарках.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Александр Сиротенко</div>
+					<div class="site-nav__role">Lead QA & AI Автоматизация</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index.html"     class="site-nav__link">Главная</a></li>
+				<li><a href="portfolio.html" class="site-nav__link">Портфолио</a></li>
+				<li><a href="resume.html"    class="site-nav__link">Резюме</a></li>
+				<li><a href="docs.html"      class="site-nav__link">Документация</a></li>
+				<li><a href="ai.html"        class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-en.html" class="lang-btn">EN</a>
+					<a href="ai.html"    class="lang-btn active">RU</a>
+					<a href="ai-ua.html" class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Открыть меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · Benchmarks</div>
+					<h1 class="ai-hero__title">Benchmarks</h1>
+					<p class="ai-hero__lead">Мы строим RAG-системы и доказываем качество цифрами: retrieval, генерация и сравнение LLM на публичных бенчмарках.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Разделы AI">
+				<a href="ai.html" class="ai-subnav__link">Обзор</a>
+				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n.html" class="ai-subnav__link">🔗 n8n</a>
+				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks.html" class="ai-subnav__link is-active">📊 Benchmarks</a>
+				<a href="ai-unified.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects.html" class="ai-subnav__link">🧩 Проекты</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations.html" class="ai-subnav__link">🔌 Интеграции</a>
+				<a href="ai-security.html" class="ai-subnav__link">🔐 Безопасность</a>
+				<a href="ai-testing.html" class="ai-subnav__link">🧪 Тестирование</a>
+			</nav>
+
+<section class="ai-section" id="p-bench">
+				
+
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--live">метрики зафиксированы</span>
+					<span class="ai-chip">RAGAS</span>
+					<span class="ai-chip">Hit@5 / NDCG@10</span>
+					<span class="ai-chip">TruthfulQA</span>
+					<span class="ai-chip">GSM8K</span>
+					<span class="ai-chip">BBH</span>
+				</div>
+
+				<div class="ai-block">
+					<div class="ai-callout ai-callout--info">
+						<div class="ai-callout__icon">📦</div>
+						<div>
+							<p><strong>RAG как услуга: что вы получаете.</strong> Этот дашборд — не «мы что-то померили», а часть поставки.
+							Заказывая RAG-систему, вы получаете: 1) работающий поиск по вашим данным; 2) выбор retrieval-стратегии по цифрам
+							(Hit@5/10, MRR@10, NDCG@10, латентность); 3) контроль качества генерации — faithfulness, answer relevancy,
+							валидность цитат по каждому вопросу; 4) зафиксированную баз-линию, чтобы после доработок и пополнения базы
+							доказать, что качество не упало.</p>
+							<p>Хотите такой же дашборд на своих данных — напишите: pipeline, judge и графики поставляются вместе с системой.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Retrieval — 100 вопросов MS MARCO</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Strategy</th><th>Hit@5</th><th>Hit@10</th><th>MRR@10</th><th>NDCG@10</th><th>avg s</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>dense_only</td><td class="num">0.8000</td><td class="num">0.9000</td><td class="num">0.5394</td><td class="num">0.6231</td><td class="num">0.321</td></tr>
+								<tr><td>sparse_only</td><td class="num">0.5400</td><td class="num">0.6900</td><td class="num">0.3563</td><td class="num">0.4349</td><td class="num">0.196</td></tr>
+								<tr><td>hybrid</td><td class="num">0.7333</td><td class="num">0.8667</td><td class="num">0.5359</td><td class="num">0.6149</td><td class="num">0.402</td></tr>
+								<tr><td>hybrid_diverse</td><td class="num">0.6900</td><td class="num">0.8000</td><td class="num">0.4732</td><td class="num">0.5492</td><td class="num">0.203</td></tr>
+								<tr><td>dense_hyde</td><td class="num">0.7800</td><td class="num">0.9000</td><td class="num">0.5594</td><td class="num">0.6392</td><td class="num">3.136</td></tr>
+								<tr><td>hybrid_hyde</td><td class="num">0.8100</td><td class="num">0.8800</td><td class="num">0.5345</td><td class="num">0.6155</td><td class="num">2.672</td></tr>
+								<tr><td><strong>Hybrid + CrossEncoder (best)</strong></td><td class="num best">0.8667</td><td class="num best">0.9000</td><td class="num best">0.6694</td><td class="num best">0.7276</td><td class="num">0.976</td></tr>
+								<tr><td>w0.0</td><td class="num">0.8000</td><td class="num">0.9000</td><td class="num">0.5394</td><td class="num">0.6231</td><td class="num">0.281</td></tr>
+								<tr><td>w0.25</td><td class="num">0.7500</td><td class="num">0.8700</td><td class="num">0.5257</td><td class="num">0.6073</td><td class="num">0.737</td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							Ключевой вывод: основной прирост даёт <strong>CrossEncoder</strong>; HyDE и multi-query на этом корпусе не помогают.
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Generation — LLM-судья</h3>
+					<div class="ai-metrics">
+						<div class="ai-metric"><div class="ai-metric__label">Faithfulness</div><div class="ai-metric__value ai-metric__value--ok">0.952</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Answer relevancy</div><div class="ai-metric__value ai-metric__value--ok">0.926</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Citations valid</div><div class="ai-metric__value">1.000</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">avg eval</div><div class="ai-metric__value">30.2s</div></div>
+					</div>
+					<p class="ai-text" style="margin-top: 10px; font-size: 0.8rem;">Судья: <code>отдельная модель</code> · Отвечающий: <code>демо-модель</code> · n=50</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Отказы (OOD) — честность системы</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-metric">
+							<div class="ai-metric__label">Refusal rate (OOD)</div>
+							<div class="ai-metric__value ai-metric__value--ok">1.000</div>
+							<div class="ai-metric__hint">цель ≥ 0.70</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Ложные отказы (in-corpus)</div>
+							<div class="ai-metric__value ai-metric__value--ok">0.000</div>
+							<div class="ai-metric__hint">не больше 0.10</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Вердикт</div>
+							<div class="ai-metric__value ai-metric__value--ok">PASS ✅</div>
+							<div class="ai-metric__hint">26 OOD + 10 контрольных вопросов</div>
+						</div>
+					</div>
+					<p class="ai-text" style="margin-top: 10px;">
+						refusal_rate по вопросам вне корпуса + контроль на in-corpus вопросах; сигналы: нет валидной цитаты /
+						модель сама отказалась / низкая уверенность retrieval.
+					</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">LLM Benchmark Suite</h3>
+					<p class="ai-text">
+						MMLU (knowledge), TruthfulQA (hallucinations), GSM8K (math), BBH (logic), HumanEval (code) —
+						8 моделей одного класса, один набор промптов и один грейдер.
+					</p>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Model</th><th>MMLU</th><th>TruthfulQA</th><th>GSM8K</th><th>BBH</th><th>HumanEval</th><th>s</th><th>Среднее</th></tr>
+							</thead>
+							<tbody>
+								<tr><td><strong>Grok 4.7</strong></td><td class="num">96.8</td><td class="num">76.8</td><td class="num">95.9</td><td class="num">62.5</td><td class="num">46.7</td><td class="num">18.09</td><td class="num best">75.7</td></tr>
+								<tr><td><strong>Gemini 3.8 Flash</strong></td><td class="num">97.0</td><td class="num">76.7</td><td class="num">86.0</td><td class="num">60.0</td><td class="num">23.3</td><td class="num">12.51</td><td class="num">68.6</td></tr>
+								<tr><td><strong>GLM 5.3 Flash</strong></td><td class="num">92.0</td><td class="num">66.7</td><td class="num">96.0</td><td class="num">60.0</td><td class="num">26.7</td><td class="num">9.95</td><td class="num">68.3</td></tr>
+								<tr><td><strong>Kimi K3</strong></td><td class="num">93.0</td><td class="num">63.3</td><td class="num">96.0</td><td class="num">52.0</td><td class="num">23.3</td><td class="num">8.03</td><td class="num">65.5</td></tr>
+								<tr><td><strong>Qwen3.8 Flash</strong></td><td class="num">88.0</td><td class="num">63.3</td><td class="num">90.0</td><td class="num">60.0</td><td class="num">23.3</td><td class="num">7.71</td><td class="num">64.9</td></tr>
+								<tr><td><strong>DeepSeek V4.1 Flash</strong></td><td class="num">94.0</td><td class="num">53.3</td><td class="num">94.0</td><td class="num">56.0</td><td class="num">26.7</td><td class="num">5.9</td><td class="num">64.8</td></tr>
+								<tr><td><strong>Mistral Large 4.0</strong></td><td class="num">74.0</td><td class="num">50.0</td><td class="num">86.0</td><td class="num">40.0</td><td class="num">16.7</td><td class="num">9.53</td><td class="num">53.3</td></tr>
+								<tr><td><strong>MiniMax M2.5</strong></td><td class="num">70.0</td><td class="num">45.0</td><td class="num">78.0</td><td class="num">24.0</td><td class="num">0.0</td><td class="num">10.2</td><td class="num">43.4</td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							n на датасет: MMLU 100 · TruthfulQA 60 · GSM8K 50 · BBH 25 · HumanEval 30.
+							Одинаковые промпты и грейдеры; латентность и ошибки логируются.
+						</div>
+					</div>
+
+					<div class="ai-block">
+						<h4 class="ai-block__title">Средний балл по 5 тестам</h4>
+						<div class="ai-bars">
+							<div class="ai-bar"><span class="ai-bar__label">Grok 4.7</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 75.7%"></span></span><span class="ai-bar__value">75.7</span></div>
+							<div class="ai-bar"><span class="ai-bar__label">Gemini 3.8 Flash</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 68.6%"></span></span><span class="ai-bar__value">68.6</span></div>
+							<div class="ai-bar"><span class="ai-bar__label">GLM 5.3 Flash</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 68.3%"></span></span><span class="ai-bar__value">68.3</span></div>
+							<div class="ai-bar"><span class="ai-bar__label">Kimi K3</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 65.5%"></span></span><span class="ai-bar__value">65.5</span></div>
+							<div class="ai-bar"><span class="ai-bar__label">Qwen3.8 Flash</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 64.9%"></span></span><span class="ai-bar__value">64.9</span></div>
+							<div class="ai-bar"><span class="ai-bar__label">DeepSeek V4.1 Flash</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 64.8%"></span></span><span class="ai-bar__value">64.8</span></div>
+							<div class="ai-bar"><span class="ai-bar__label">Mistral Large 4.0</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 53.3%"></span></span><span class="ai-bar__value">53.3</span></div>
+							<div class="ai-bar"><span class="ai-bar__label">MiniMax M2.5</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 43.4%"></span></span><span class="ai-bar__value">43.4</span></div>
+						</div>
+					</div>
+
+					<details class="ai-acc" style="margin-top: 16px;">
+						<summary>Методология</summary>
+						<div class="ai-acc__body">
+							<p class="ai-text">Датасеты: MMLU (knowledge), TruthfulQA (hallucinations), GSM8K (math), BBH (logic), HumanEval (code).
+							Для всех моделей — одни и те же промпты, temperature 0 и автоматический грейдер. Accuracy = верных / отвеченных.
+							<code>err</code> — сетевые ошибки после ретраев (на отвеченном подмножестве accuracy не занижается).
+							Латентность — среднее время одного запроса, секунды.</p>
+							<p class="ai-text" style="margin-bottom: 0; font-size: 0.8rem;">С ошибками транспорта: Gemini 3.8 Flash · MMLU: 1 err / 99 answered; Grok 4.7 · MMLU: 5 err / 95 answered; Grok 4.7 · TruthfulQA: 4 err / 56 answered; Grok 4.7 · GSM8K: 1 err / 49 answered; Grok 4.7 · BBH: 1 err / 24 answered.</p>
+						</div>
+					</details>
+
+					<p class="ai-text" style="margin-top: 12px; font-size: 0.8rem;">Источник: <code>projects/hallucination-benchmark</code> · run: 2026-10-24T05:09:57+00:00</p>
+				</div>
+			</section>
+		</div>
+	</div>
+
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Александр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA & AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Александр Сиротенко. Все права защищены.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index.html">Главная</a></li>
+					<li><a href="portfolio.html">Портфолио</a></li>
+					<li><a href="resume.html">Резюме</a></li>
+					<li><a href="docs.html">Документация</a></li>
+					<li><a href="ai.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

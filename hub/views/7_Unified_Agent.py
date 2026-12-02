@@ -77,7 +77,7 @@ T = {
                      "с полным трейсом и SQL. «Запуск» —  вызов модели: видно время, "
                      "токены и стоимость, ответ по актуальным данным.",
         "rec_badge": "записанный прогон — не тратит токены",
-        "rec_miss": "Для этого вопроса записи нет — запускаю сейчас.",
+        "rec_miss": "Для этого вопроса записи нет. Выберите другой пресет или переключитесь в live-режим.",
         "q": "Вопрос",
         "q_ph": "Спросите что угодно: база знаний или CRM",
         "run": "Запустить агента",
@@ -189,7 +189,7 @@ T = {
                      "no token spend. \"Interactive run\" calls the model live — you see "
                      "latency, tokens and cost, and the answer reflects current data.",
         "rec_badge": "recorded run — spends no tokens",
-        "rec_miss": "No recording for this question — running it now.",
+        "rec_miss": "No recording for this question. Pick another preset or switch to live mode.",
         "q": "Question",
         "q_ph": "Ask anything: knowledge base or CRM",
         "run": "Run agent",
@@ -358,7 +358,7 @@ with c_reset:
         st.session_state.ua_gen += 1
         st.rerun()
 
-redact = st.checkbox(T["pii"], value=False, key="ua_pii")
+redact = st.checkbox(T["pii"], value=True, key="ua_pii")
 
 pending = st.session_state.pop("ua_pending", None)
 to_run = pending or (question.strip() if run_clicked else "")
@@ -408,21 +408,29 @@ if to_run:
                for m in st.session_state.ua_msgs if m["role"] in ("user", "assistant")][-6:]
     st.session_state.ua_msgs.append({"role": "user", "content": q})
     recorded = RECORDED.get(q) if mode == "rec" else None
-    if mode == "rec" and not recorded:
-        st.info(T["rec_miss"])
     try:
         if recorded:
             answer = recorded.get("answer", "")
             steps = recorded.get("steps", [])
+            if redact:
+                import unified_agent as ua
+                answer = ua.mask_pii(answer or "")
+                for _s in steps:
+                    _s["result"] = ua.mask_pii(str(_s.get("result", "")))
             meta = {"model": recorded.get("model", "recorded"),
                     "elapsed": recorded.get("elapsed", 0.0),
                     "n_tools": len(steps),
                     "tokens_in": (recorded.get("usage") or {}).get("prompt_tokens", 0),
                     "tokens_out": (recorded.get("usage") or {}).get("completion_tokens", 0),
                     "cost": recorded.get("cost", 0)}
+        elif mode == "rec":
+            answer, steps, meta = T["rec_miss"], [], {}
         else:
             with st.spinner(T["thinking"]):
                 import unified_agent as ua
+                if redact:
+                    for _h in history:
+                        _h["content"] = ua.mask_pii(_h["content"])
                 t0 = time.time()
                 res = ua.run(q, history=history, redact_pii=redact)
             usage = res.get("usage") or {}
