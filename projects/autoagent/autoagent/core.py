@@ -31,7 +31,7 @@ from tenacity import (
 from openai import AsyncOpenAI
 import litellm
 import inspect
-from constant import MC_MODE, FN_CALL, API_BASE_URL, NOT_SUPPORT_SENDER, ADD_USER, NON_FN_CALL
+from constant import MC_MODE, FN_CALL, API_BASE_URL, NOT_SUPPORT_SENDER, ADD_USER, NON_FN_CALL, to_litellm_model
 from autoagent.fn_call_converter import convert_tools_to_description, convert_non_fncall_messages_to_fncall_messages, SYSTEM_PROMPT_SUFFIX_TEMPLATE, convert_fn_messages_to_non_fn_messages, interleave_user_into_messages
 from litellm.types.utils import Message as litellmMessage
 # litellm.set_verbose=True
@@ -144,13 +144,13 @@ class MetaChain:
             params["properties"].pop(__CTX_VARS_NAME__, None)
             if __CTX_VARS_NAME__ in params["required"]:
                 params["required"].remove(__CTX_VARS_NAME__)
-        create_model = model_override or agent.model
+        create_model = to_litellm_model(model_override or agent.model)
 
         if "gemini" in create_model.lower():
             tools = adapt_tools_for_gemini(tools)
         if FN_CALL:
-            # create_model = model_override or agent.model
-            assert litellm.supports_function_calling(model = create_model) == True, f"Model {create_model} does not support function calling, please set `FN_CALL=False` to use non-function calling mode"
+            # create_model = to_litellm_model(model_override or agent.model)
+            assert API_BASE_URL or litellm.supports_function_calling(model = create_model) == True, f"Model {create_model} does not support function calling, please set `FN_CALL=False` to use non-function calling mode"
             create_params = {
                 "model": create_model,
                 "messages": messages,
@@ -158,6 +158,8 @@ class MetaChain:
                 "tool_choice": agent.tool_choice,
                 "stream": stream,
             }
+            if API_BASE_URL:
+                create_params["base_url"] = API_BASE_URL
             NO_SENDER_MODE = False
             for not_sender_model in NOT_SUPPORT_SENDER:
                 if not_sender_model in create_model:
@@ -171,7 +173,7 @@ class MetaChain:
                         del message['sender']
                 create_params["messages"] = messages
 
-            if tools and create_params['model'].startswith("gpt"):
+            if tools and "gpt" in create_params['model']:
                 create_params["parallel_tool_calls"] = agent.parallel_tool_calls
             now = time.time()
             elapsed = now - MetaChain._last_api_call
@@ -182,7 +184,7 @@ class MetaChain:
             finally:
                 MetaChain._last_api_call = time.time()
         else: 
-            # create_model = model_override or agent.model
+            # create_model = to_litellm_model(model_override or agent.model)
             assert agent.tool_choice == "required", f"Non-function calling mode MUST use tool_choice = 'required' rather than {agent.tool_choice}"
             last_content = messages[-1]["content"]
             tools_description = convert_tools_to_description(tools)
@@ -545,8 +547,8 @@ class MetaChain:
                 params["required"].remove(__CTX_VARS_NAME__)
 
         if FN_CALL:
-            create_model = model_override or agent.model
-            assert litellm.supports_function_calling(model = create_model) == True, f"Model {create_model} does not support function calling, please set `FN_CALL=False` to use non-function calling mode"
+            create_model = to_litellm_model(model_override or agent.model)
+            assert API_BASE_URL or litellm.supports_function_calling(model = create_model) == True, f"Model {create_model} does not support function calling, please set `FN_CALL=False` to use non-function calling mode"
             
             create_params = {
                 "model": create_model,
@@ -555,6 +557,8 @@ class MetaChain:
                 "tool_choice": agent.tool_choice,
                 "stream": stream,
             }
+            if API_BASE_URL:
+                create_params["base_url"] = API_BASE_URL
             NO_SENDER_MODE = False
             for not_sender_model in NOT_SUPPORT_SENDER:
                 if not_sender_model in create_model:
@@ -568,11 +572,11 @@ class MetaChain:
                         del message['sender']
                 create_params["messages"] = messages
 
-            if tools and create_params['model'].startswith("gpt"):
+            if tools and "gpt" in create_params['model']:
                 create_params["parallel_tool_calls"] = agent.parallel_tool_calls
             completion_response = await acompletion(**create_params)
         else: 
-            create_model = model_override or agent.model
+            create_model = to_litellm_model(model_override or agent.model)
             assert agent.tool_choice == "required", f"Non-function calling mode MUST use tool_choice = 'required' rather than {agent.tool_choice}"
             last_content = messages[-1]["content"]
             tools_description = convert_tools_to_description(tools)

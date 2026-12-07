@@ -7,7 +7,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Мультиагентный фреймворк AutoAgent: диспетчер раздаёт работу специализированным агентам (файлы, веб, код). Витрина кейсов с готовыми артефактами — интерактивный чат по вашим данным">
+	<meta name="description" content="Форк AutoAgent (HKUDS, MIT): многоагентное ядро, диспетчер раздаёт работу специализированным агентам (файлы, веб, код). Три флоу как примеры реализации с готовыми артефактами">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -89,14 +89,14 @@
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · Agents</div>
 					<h1 class="ai-hero__title">Agents</h1>
-					<p class="ai-hero__lead">Мультиагентный фреймворк AutoAgent: диспетчер раздаёт работу специализированным агентам (файлы, веб, код). Витрина кейсов с готовыми артефактами — интерактивный чат по вашим данным смотрите в Unified Agent.</p>
+					<p class="ai-hero__lead">Форк <strong>AutoAgent (HKUDS, MIT)</strong>: многоагентное ядро, где диспетчер раздаёт работу специализированным агентам (файлы, веб, код). Три флоу ниже — примеры реализации на этом подходе, с готовыми артефактами прогонов. Интерактивный чат по вашим данным — в Unified Agent.</p>
 				</div>
 			</header>
 
 			<nav class="ai-subnav" aria-label="Разделы AI">
 				<a href="ai.html" class="ai-subnav__link">Обзор</a>
 				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
-				<a href="ai-n8n.html" class="ai-subnav__link">🔗 n8n</a>
+				<a href="ai-n8n.html" class="ai-subnav__link">🔗 N8N</a>
 				<a href="ai-agents.html" class="ai-subnav__link is-active">🤖 Agents</a>
 				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
 				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
@@ -112,7 +112,7 @@
 				
 
 				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--draft">макет · офлайн-кейсы</span>
+					<span class="ai-status ai-status--live">AutoAgent · 3 примера</span>
 					<span class="ai-chip">AutoAgent (HKUDS)</span>
 					<span class="ai-chip">multi-model</span>
 					<span class="ai-chip">pytest</span>
@@ -195,6 +195,12 @@ flowchart LR
 						(локальные файлы и документы), <strong>Web Surfer</strong> (поиск в интернете) и
 						<strong>Coding Agent</strong> (код, рефакторинг, тесты). Результаты собираются в один ответ.
 					</p>
+					<p class="ai-text" style="margin-top: 12px;">
+						<strong>Это ядро проекта.</strong> Три флоу ниже — <strong>примеры реализации</strong> той же схемы
+						«диспетчер → специализированные агенты»: они повторяют архитектуру фреймворка и запускаются на нашей
+						оркестрации поверх chat-completions — так прогон воспроизводим, а результат остаётся проверяемым
+						(pytest, pandas-валидация, артефакты в папке прогона).
+					</p>
 
 					<div class="ai-metrics" style="margin-bottom: 16px;">
 						<div class="ai-metric">
@@ -224,30 +230,12 @@ flowchart LR
 					</div>
 				</div>
 
-				<div class="ai-block">
-					<h3 class="ai-block__title">Модели по ролям (multi-model)</h3>
-					<div class="ai-tablewrap">
-						<table class="ai-table">
-							<thead>
-								<tr><th>Роль</th><th>Модель</th><th>Фаза</th></tr>
-							</thead>
-							<tbody>
-								<tr><td><strong>triage</strong></td><td><code>qwen3-32b</code></td><td>маршрутизация задачи</td></tr>
-								<tr><td><strong>planner</strong></td><td><code>qwen3-235b-a22b-2507</code></td><td>планирование, анализ багов</td></tr>
-								<tr><td><strong>coder</strong></td><td><code>glm-5.2</code></td><td>реализация, фиксы, тесты</td></tr>
-								<tr><td><strong>reporter</strong></td><td><code>glm-4.7-flash</code></td><td>отчёты, документация</td></tr>
-							</tbody>
-						</table>
-						<div class="ai-table__caption">Модели настраиваются под конкретный флоу: цена, скорость, качество.</div>
-					</div>
-				</div>
-
 				<!-- Flows -->
 				<div class="ai-block">
-					<h3 class="ai-block__title">3 флоу</h3>
+					<h3 class="ai-block__title">3 флоу — примеры реализации</h3>
 
-					<details class="ai-acc" open>
-						<summary>📄 1 · Research-ассистент</summary>
+					<details class="ai-acc ai-flow" data-flow="1" open>
+						<summary><span class="ai-flow__num">01</span><span class="ai-flow__title">Research-ассистент</span><span class="ai-flow__tag">web + файлы</span></summary>
 						<div class="ai-acc__body">
 							<p class="ai-text"><strong>Задача:</strong> по теме собрать факты из интернета и локальных документов, выдать отчёт со ссылками на источники.</p>
 							<ul class="ai-list">
@@ -278,24 +266,23 @@ flowchart LR
 							<details class="ai-acc">
 								<summary>Отчёт: «Оценка качества RAG-систем в продакшене» (фрагмент)</summary>
 								<div class="ai-acc__body">
-									<p class="ai-text"><strong>Краткий ответ.</strong> Для оценки качества RAG-систем в продакшене необходимо разделять метрики на уровни: retrieval (точность поиска) и generation (качество ответа). На уровне поиска используют Hit Rate@K, MRR@K, NDCG@K и F1-Score [1][3]. На уровне генерации применяют метрики RAGAS (faithfulness, answer relevancy) и проверку grounding (наличие цитат) [1][4]. В продакшене критически важен мониторинг латентности, экономики (затраты на токены) и использование кеширования [1][6]. Для автоматизации оценки рекомендуется использовать LLM-as-a-Judge (кросс-модельная оценка) и инструменты трассировки (LangSmith, Ragas) [1][8].</p>
-									<p class="ai-text"><strong>Методы оценки точности ответов RAG-системы.</strong> Точность ответов оценивается через метрики генерации, которые проверяют соответствие ответа контексту и запросу: RAGAS metrics (faithfulness, answer relevancy) [1][4]; grounding/цитирование [1]; LLM-as-a-Judge отдельной моделью [1][5]; сравнение с эталонами или проверка фактической согласованности [4][5].</p>
+									<p class="ai-text"><strong>Краткий ответ.</strong> Метрики делятся на два уровня: retrieval (Hit Rate@K, MRR@K, NDCG@K) и generation (RAGAS faithfulness, answer relevancy, grounding) [1][3]; гибридный поиск обычно даёт лучший баланс, чем dense-only или sparse-only [1]. В продакшене нужно мониторить не только latency и error rate, но и семантические сигналы: свежесть индекса, распределение relevance scores и долю пустых выдач [6][8]. Контент в RAG-запросе занимает около 85% токенов — главный кандидат на экономию [1].</p>
+									<p class="ai-text"><strong>Что видно в цифрах.</strong> В одном из экспериментов grounding оказался заметно ниже остальных метрик — 0.26 против 0.82 у faithfulness [1]. Для автоматизации используют golden dataset из синтетических вопрос-ответ пар, трассировку запросов (LangSmith) и LLM-as-a-Judge, причём кросс-модельная оценка (Judge-модель отличается от генеративной) снижает смещение [1][4][5].</p>
 									<p class="ai-text" style="margin-bottom: 0;"><em>Фрагмент реального отчёта (вход на русском), полный текст — в артефактах прогона.</em></p>
 								</div>
 							</details>
 
-							<div class="ai-chips" style="margin-top: 14px;">
-								<span class="ai-chip ai-chip--dark">report.md</span>
-								<span class="ai-chip ai-chip--dark">report.docx</span>
-								<span class="ai-chip ai-chip--dark">sources.json</span>
-								<span class="ai-chip ai-chip--dark">sources.zip</span>
+							<p class="ai-text" style="margin: 14px 0 8px; font-size: 0.82rem;"><strong>Артефакты прогона:</strong></p>
+							<div class="ai-chips">
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case1/report.md" data-artifact="case1/report.md" target="_blank" rel="noopener">report.md <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case1/sources.json" data-artifact="case1/sources.json" target="_blank" rel="noopener">sources.json <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
 							</div>
-							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Реализация: <code>case1_research.py</code></p>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Исходник: <a class="ai-link" href="https://github.com/Aliyrd-01/AI/blob/main/projects/autoagent/cases/case1_research.py" target="_blank" rel="noopener">case1_research.py</a></p>
 						</div>
 					</details>
 
-					<details class="ai-acc">
-						<summary>🛠 2 · Агент по репозиторию</summary>
+					<details class="ai-acc ai-flow" data-flow="2">
+						<summary><span class="ai-flow__num">02</span><span class="ai-flow__title">Агент по репозиторию</span><span class="ai-flow__tag">код + тесты</span></summary>
 						<div class="ai-acc__body">
 							<p class="ai-text"><strong>Задача:</strong> найти баги в репозитории, исправить их и подтвердить тестами, собрать отчёт с diff.</p>
 							<ul class="ai-list">
@@ -309,7 +296,7 @@ flowchart LR
 							<div class="ai-pipeline" style="margin: 14px 0;">
 								<div class="ai-step"><div class="ai-step__title">Задача</div></div>
 								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Baseline pytest</div><div class="ai-step__text">3 failed / 4 passed</div></div>
+								<div class="ai-step"><div class="ai-step__title">Baseline pytest</div><div class="ai-step__text">3 failed / 5 passed</div></div>
 								<div class="ai-step__arrow">→</div>
 								<div class="ai-step ai-step--accent"><div class="ai-step__title">Planner</div><div class="ai-step__text">анализ причин</div></div>
 								<div class="ai-step__arrow">→</div>
@@ -321,37 +308,47 @@ flowchart LR
 							</div>
 
 							<div class="ai-metrics" style="margin-bottom: 14px;">
-								<div class="ai-metric"><div class="ai-metric__label">Baseline</div><div class="ai-metric__value" style="font-size: 1.15rem;">3 failed / 4 passed</div></div>
-								<div class="ai-metric"><div class="ai-metric__label">После правок</div><div class="ai-metric__value ai-metric__value--ok">7 passed</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">Baseline</div><div class="ai-metric__value" style="font-size: 1.15rem;">3 failed / 5 passed</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">После правок</div><div class="ai-metric__value ai-metric__value--ok">8 passed</div></div>
 								<div class="ai-metric"><div class="ai-metric__label">Файлов изменено</div><div class="ai-metric__value">2</div></div>
 							</div>
 
 							<details class="ai-acc">
-								<summary>Финальный pytest</summary>
+								<summary>pytest: 3 падения → 8 passed — что именно падало</summary>
 								<div class="ai-acc__body">
-									<pre class="ai-pre">.......                                              [100%]
-7 passed in 0.11s</pre>
+									<p class="ai-text" style="margin-bottom: 8px;"><strong>Baseline:</strong> три теста падали, каждый по своей причине.</p>
+									<pre class="ai-pre">F.F...F.                                             [100%]
+
+FAILED test_add_item_accumulates_existing       assert 3 == 5
+FAILED test_remove_item_rejects_negative_stock  DID NOT RAISE ValueError
+FAILED test_total_value_missing_price           KeyError: 'b'
+
+3 failed, 5 passed in 0.21s</pre>
+									<p class="ai-text" style="margin: 12px 0 8px;"><strong>После правок:</strong> тестовый файл не менялся — правился только код (<code>inventory.py</code>, <code>pricing.py</code>).</p>
+									<pre class="ai-pre">........                                             [100%]
+8 passed in 0.07s</pre>
 								</div>
 							</details>
 
-							<div class="ai-chips" style="margin-top: 14px;">
-								<span class="ai-chip ai-chip--dark">report.md</span>
-								<span class="ai-chip ai-chip--dark">run_info.json</span>
-								<span class="ai-chip ai-chip--dark">diff.patch</span>
-								<span class="ai-chip ai-chip--dark">repo_fixed.zip</span>
+							<p class="ai-text" style="margin: 14px 0 8px; font-size: 0.82rem;"><strong>Артефакты прогона:</strong></p>
+							<div class="ai-chips">
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case2/report.md" data-artifact="case2/report.md" target="_blank" rel="noopener">report.md <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case2/run_info.json" data-artifact="case2/run_info.json" target="_blank" rel="noopener">run_info.json <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case2/diff.patch" data-artifact="case2/diff.patch" target="_blank" rel="noopener">diff.patch <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case2/repo_fixed.zip" download>repo_fixed.zip &#8595;</a>
 							</div>
-							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Реализация: <code>case2_repo.py</code></p>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Исходник: <a class="ai-link" href="https://github.com/Aliyrd-01/AI/blob/main/projects/autoagent/cases/case2_repo.py" target="_blank" rel="noopener">case2_repo.py</a></p>
 						</div>
 					</details>
 
-					<details class="ai-acc">
-						<summary>🗂 3 · Документы → данные</summary>
+					<details class="ai-acc ai-flow" data-flow="3">
+						<summary><span class="ai-flow__num">03</span><span class="ai-flow__title">Документы → данные</span><span class="ai-flow__tag">документы + данные</span></summary>
 						<div class="ai-acc__body">
 							<p class="ai-text"><strong>Задача:</strong> пачка входящих файлов → извлечь поля → таблица CSV и запись в БД.</p>
 							<ul class="ai-list">
 								<li><strong>File Surfer</strong> — txt / md / docx / pdf</li>
 								<li><strong>Extraction</strong> — строгий JSON по схеме, повтор при невалидном ответе</li>
-								<li><strong>Validation</strong> — pandas: пропуски, арифметика, сумма позиций, дубликаты</li>
+								<li><strong>Validation</strong> — pandas: пропуски, арифметика, сумма позиций, дубликаты + сверка значений с текстом документа</li>
 								<li><strong>Output</strong> — CSV, JSON, сводка и SQL; в SQL только строки OK</li>
 							</ul>
 							<p class="ai-text" style="margin-top: 12px;"><strong>Ценность:</strong> входящие документы → таблица и готовый SQL; CHECK-строки уходят на ручную проверку.</p>
@@ -392,31 +389,16 @@ flowchart LR
 								</table>
 							</div>
 
-							<div class="ai-split ai-split--even">
-								<div>
-									<h4 class="ai-block__title">Правила валидации</h4>
-									<ul class="ai-list ai-list--check">
-										<li>обязательные поля не пустые</li>
-										<li>total &gt; 0</li>
-										<li>subtotal + tax = total</li>
-										<li>сумма позиций = subtotal</li>
-										<li>invoice_no уникален</li>
-									</ul>
-									<p class="ai-text" style="margin-top: 10px; font-size: 0.8rem;">Строки CHECK в SQL не попадают.</p>
-								</div>
-								<div>
-									<h4 class="ai-block__title">Артефакты</h4>
-									<div class="ai-chips">
-										<span class="ai-chip ai-chip--dark">summary.md</span>
-										<span class="ai-chip ai-chip--dark">invoices.csv</span>
-										<span class="ai-chip ai-chip--dark">items.csv</span>
-										<span class="ai-chip ai-chip--dark">extracted.json</span>
-										<span class="ai-chip ai-chip--dark">insert.sql</span>
-										<span class="ai-chip ai-chip--dark">documents.zip</span>
-									</div>
-									<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Реализация: <code>case3_docs_to_data.py</code></p>
-								</div>
-							</div>
+							<h4 class="ai-block__title">Правила валидации</h4>
+							<ul class="ai-list ai-list--check">
+								<li>обязательные поля не пустые</li>
+								<li>total &gt; 0</li>
+								<li>subtotal + tax = total</li>
+								<li>сумма позиций = subtotal</li>
+								<li>invoice_no уникален</li>
+								<li>vendor, дата и сумма реально есть в тексте документа</li>
+							</ul>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.8rem;">Строки CHECK в SQL не попадают.</p>
 
 							<h4 class="ai-block__title" style="margin-top: 18px;">Позиции</h4>
 							<div class="ai-tablewrap">
@@ -435,6 +417,17 @@ flowchart LR
 								</table>
 								<div class="ai-table__caption">SQL для PostgreSQL (через MCP): только строки OK, <code>ON CONFLICT (invoice_no) DO NOTHING</code>.</div>
 							</div>
+
+							<h4 class="ai-block__title" style="margin-top: 20px;">Артефакты</h4>
+							<div class="ai-chips">
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/summary.md" data-artifact="case3/summary.md" target="_blank" rel="noopener">summary.md <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/invoices.csv" data-artifact="case3/invoices.csv" target="_blank" rel="noopener">invoices.csv <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/items.csv" data-artifact="case3/items.csv" target="_blank" rel="noopener">items.csv <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/extracted.json" data-artifact="case3/extracted.json" target="_blank" rel="noopener">extracted.json <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/insert.sql" data-artifact="case3/insert.sql" target="_blank" rel="noopener">insert.sql <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/documents.zip" download>documents.zip &#8595;</a>
+							</div>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Исходник: <a class="ai-link" href="https://github.com/Aliyrd-01/AI/blob/main/projects/autoagent/cases/case3_docs_to_data.py" target="_blank" rel="noopener">case3_docs_to_data.py</a></p>
 						</div>
 					</details>
 				</div>
@@ -497,6 +490,9 @@ python cases/case3_docs_to_data.py</pre>
 			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
 		})();
 	</script>
+	<script src="assets/js/vendor/marked.min.js" defer></script>
+	<script src="assets/js/artifacts-data.js" defer></script>
+	<script src="assets/js/artifact-viewer.js" defer></script>
 	<script src="assets/js/ai-demo.js" defer></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
 
 Запуск:
   python case3_docs_to_data.py
+  python case3_docs_to_data.py --public   # без имён моделей в run_info.json
 """
 
 import os, sys, re, json, shutil
@@ -22,6 +23,9 @@ from auto_zen import llm, safe, ROLE_MODELS  # noqa: E402
 DOCS_DIR = os.path.join(BASE, "sample_docs")
 OUT_DIR = os.path.join(BASE, "out")
 os.makedirs(OUT_DIR, exist_ok=True)
+
+# --public: не писать имена моделей в артефакты прогона (для публикации)
+PUBLIC = False
 
 
 def make_run_dir(prefix: str) -> str:
@@ -131,9 +135,85 @@ def norm_date(v):
     return dt.strftime("%Y-%m-%d")
 
 
+def normalize_items(rec: dict) -> list[dict]:
+    """Привести позиции из ответа LLM к числам (qty, unit_price, amount)."""
+    items_norm = []
+    for it in (rec.get("items") or []):
+        qty = to_num(it.get("qty"))
+        price = to_num(it.get("unit_price"))
+        items_norm.append({
+            "description": str(it.get("description") or ""),
+            "qty": qty, "unit_price": price,
+            "amount": round(qty * price, 2) if qty is not None and price is not None else None,
+        })
+    return items_norm
+
+
+def items_problems(items_norm: list[dict], subtotal) -> list[str]:
+    """Что не сошлось в извлечённых позициях — повод переспросить модель."""
+    probs = []
+    for it in items_norm:
+        label = it["description"] or "без названия"
+        if it["qty"] is None:
+            probs.append(f"нет qty у «{label}»")
+        if it["unit_price"] is None:
+            probs.append(f"нет unit_price у «{label}»")
+    if subtotal is not None and items_norm:
+        known = [it["amount"] for it in items_norm if it["amount"] is not None]
+        if len(known) == len(items_norm):
+            s = sum(known)
+            if abs(s - subtotal) > 0.05:
+                probs.append(f"сумма позиций {s:.2f} != subtotal {subtotal:.2f}")
+    return probs
+
+
+def _norm_text(text: str) -> str:
+    return re.sub(r"\s+", " ", text).lower()
+
+
+def _number_variants(value: float) -> list[str]:
+    return [f"{value:.2f}", f"{value:,.2f}", f"{value:.1f}", f"{value:g}"]
+
+
+def record_text_problems(rec: dict, text: str) -> list[str]:
+    """Проверить, что ключевые значения реально встречаются в документе."""
+    low = _norm_text(text)
+    probs = []
+
+    inv = str(rec.get("invoice_no") or "").strip().lower()
+    if inv and inv not in low:
+        probs.append(f"invoice_no «{inv}» не найден в тексте")
+
+    vendor = str(rec.get("vendor") or "").strip().lower()
+    if vendor:
+        words = [w for w in re.split(r"[^\w]+", vendor) if len(w) > 2]
+        if vendor not in low and words and not all(w in low for w in words):
+            probs.append(f"vendor «{vendor}» не найден в тексте")
+
+    total = to_num(rec.get("total"))
+    if total is not None and not any(v.lower() in low for v in _number_variants(total)):
+        probs.append(f"total {total:.2f} не найден в тексте")
+
+    dt = norm_date(rec.get("date"))
+    if dt:
+        y, m, d = dt.split("-")
+        variants = [dt, f"{d}.{m}.{y}", f"{d}/{m}/{y}"]
+        try:
+            stamp = pd.to_datetime(dt)
+            variants.append(stamp.strftime("%B %d, %Y").lower().replace(" 0", " "))
+            variants.append(stamp.strftime("%d %B %Y").lower())
+        except Exception:
+            pass
+        if not any(v.lower() in low for v in variants):
+            probs.append(f"дата {dt} не найдена в тексте")
+    return probs
+
+
 # ─── Main ───────────────────────────────────────────────────
 
 def main():
+    global PUBLIC
+    PUBLIC = "--public" in sys.argv[1:]
     run_dir = make_run_dir("docs_run")
     shutil.copytree(DOCS_DIR, os.path.join(run_dir, "documents"))
     print(safe(f"\n{'='*60}\n  Кейс 3. Документы -> данные\n{'='*60}"))
@@ -144,6 +224,7 @@ def main():
     print(safe(f"\n[1/4] File Surfer: найдено документов — {len(names)}"))
 
     rows, items_rows, raw_records = [], [], {}
+    text_flags: dict[str, list[str]] = {}
     for name in names:
         print(safe(f"\n  [2/4] Извлечение полей: {name}"))
         text = read_document(os.path.join(DOCS_DIR, name))
@@ -153,17 +234,26 @@ def main():
                          "total": None, "status": "CHECK", "issues": "не удалось прочитать документ"})
             continue
         rec = extract_record(text, name) or {}
+        items_norm = normalize_items(rec)
+        subtotal = to_num(rec.get("subtotal"))
+        for attempt in range(2):
+            probs = items_problems(items_norm, subtotal)
+            if not probs:
+                break
+            print(safe(f"      [retry {attempt + 1}/2] {name}: {'; '.join(probs)}"))
+            extra = ("Предыдущий ответ не сошёлся с документом: " + "; ".join(probs) +
+                     ". Перечитай документ и заполни КАЖДУЮ позицию: qty и unit_price — числа, "
+                     "amount = qty * unit_price. Сумма amount должна равняться subtotal.")
+            retry = extract_record(text, name, extra=extra)
+            if not retry:
+                break
+            rec, items_norm = retry, normalize_items(retry)
+            subtotal = to_num(rec.get("subtotal"))
+        text_probs = record_text_problems(rec, text)
+        if text_probs:
+            print(safe(f"      [text] {name}: {'; '.join(text_probs)}"))
+        text_flags[name] = text_probs
         raw_records[name] = rec
-        items = rec.get("items") or []
-        items_norm = []
-        for it in items:
-            qty = to_num(it.get("qty"))
-            price = to_num(it.get("unit_price"))
-            items_norm.append({
-                "description": str(it.get("description") or ""),
-                "qty": qty, "unit_price": price,
-                "amount": round(qty * price, 2) if qty is not None and price is not None else None,
-            })
         row = {
             "file": name,
             "invoice_no": (str(rec.get("invoice_no")).strip() if rec.get("invoice_no") else None),
@@ -190,17 +280,24 @@ def main():
                                          ("date", "дата"), ("total", "total")) if not r.get(key)]
         if miss:
             df.at[idx, "issues"].append("нет поля: " + ", ".join(miss))
+        for p in text_flags.get(r["file"], []):
+            df.at[idx, "issues"].append(p)
         if r["total"] is not None and r["total"] <= 0:
             df.at[idx, "issues"].append("total <= 0")
         if r["subtotal"] is not None and r["tax"] is not None and r["total"] is not None:
             if abs(r["subtotal"] + r["tax"] - r["total"]) > 0.01:
                 df.at[idx, "issues"].append(
                     f"арифметика: {r['subtotal']:.2f} + {r['tax']:.2f} != {r['total']:.2f}")
-        item_sum = sum(it["amount"] for it in items_rows
-                       if it["file"] == r["file"] and it["amount"] is not None)
-        if r["subtotal"] is not None and item_sum and abs(item_sum - r["subtotal"]) > 0.05:
-            df.at[idx, "issues"].append(
-                f"сумма позиций {item_sum:.2f} != subtotal {r['subtotal']:.2f}")
+        file_items = [it for it in items_rows if it["file"] == r["file"]]
+        unpriced = [it["description"] or "без названия"
+                    for it in file_items if it["qty"] is None or it["unit_price"] is None]
+        if unpriced:
+            df.at[idx, "issues"].append("нет цены/количества у позиций: " + ", ".join(unpriced))
+        if r["subtotal"] is not None and file_items and not unpriced:
+            item_sum = sum(it["amount"] for it in file_items)
+            if abs(item_sum - r["subtotal"]) > 0.05:
+                df.at[idx, "issues"].append(
+                    f"сумма позиций {item_sum:.2f} != subtotal {r['subtotal']:.2f}")
 
     keys = df["invoice_no"].fillna("").astype(str).str.strip().str.upper()
     dup_mask = keys.ne("") & keys.duplicated(keep=False)
@@ -263,29 +360,11 @@ def main():
                  "INSERT INTO invoices (invoice_no, vendor, invoice_date, currency, subtotal, tax, total)",
                  "VALUES"]
     vals = []
-    def sql_quote_str(v):
-        if v is None or (hasattr(pd, "isna") and pd.isna(v)):
-            return "NULL"
-        s = str(v).replace("\\", "\\\\").replace("'", "''")
-        return f"'{s}'"
-
-    def sql_quote_num(v):
-        if v is None or (hasattr(pd, "isna") and pd.isna(v)):
-            return "NULL"
-        try:
-            return str(float(v))
-        except (ValueError, TypeError):
-            return "NULL"
-
     for _, r in df[df["status"] == "OK"].iterrows():
-        inv_no = sql_quote_str(r.get("invoice_no"))
-        vendor = sql_quote_str(r.get("vendor"))
-        inv_date = sql_quote_str(r.get("date"))
-        currency = sql_quote_str(r.get("currency"))
-        subtotal = sql_quote_num(r.get("subtotal"))
-        tax = sql_quote_num(r.get("tax"))
-        total = sql_quote_num(r.get("total"))
-        vals.append(f"  ({inv_no}, {vendor}, {inv_date}, {currency}, {subtotal}, {tax}, {total})")
+        def q(v):
+            return "'" + str(v).replace("'", "''") + "'"
+        vals.append(f"  ({q(r['invoice_no'])}, {q(r['vendor'])}, {q(r['date'])}, "
+                    f"{q(r['currency'])}, {r['subtotal']}, {r['tax']}, {r['total']})")
     if vals:
         sql_lines.append(",\n".join(vals))
         sql_lines.append("ON CONFLICT (invoice_no) DO NOTHING;")
@@ -294,15 +373,17 @@ def main():
     sql_path = os.path.join(run_dir, "insert.sql")
     with open(sql_path, "w", encoding="utf-8") as f:
         f.write("\n".join(sql_lines))
+    run_info = {
+        "created": datetime.now().isoformat(timespec="seconds"),
+        "documents": len(df),
+        "ok": ok_n,
+        "check": bad_n,
+        "valid_totals": {k: round(v, 2) for k, v in valid_totals.items()},
+    }
+    if not PUBLIC:
+        run_info["models"] = ROLE_MODELS
     with open(os.path.join(run_dir, "run_info.json"), "w", encoding="utf-8") as f:
-        json.dump({
-            "created": datetime.now().isoformat(timespec="seconds"),
-            "models": ROLE_MODELS,
-            "documents": len(df),
-            "ok": ok_n,
-            "check": bad_n,
-            "valid_totals": {k: round(v, 2) for k, v in valid_totals.items()},
-        }, f, ensure_ascii=False, indent=2)
+        json.dump(run_info, f, ensure_ascii=False, indent=2)
 
     print(safe(f"\n  [Done] ВСЁ в одной папке — открой её:\n  {run_dir}"))
     print(safe("    summary.md · invoices.csv · items.csv · extracted.json · insert.sql · documents/"))

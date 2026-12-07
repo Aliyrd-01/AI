@@ -9,9 +9,10 @@
 
 Запуск:
   python case2_repo.py
+  python case2_repo.py --public        # без имён моделей в run_info.json
 """
 
-import os, sys, json, shutil, subprocess, difflib, ast
+import os, sys, json, shutil, subprocess, difflib
 from datetime import datetime
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -32,51 +33,7 @@ def make_run_dir(prefix: str) -> str:
     return path
 
 
-# ─── Helpers & Security Sandbox ─────────────────────────────
-
-FORBIDDEN_REPO_MODULES = {
-    "subprocess", "socket", "http", "urllib", "requests",
-    "ctypes", "posix", "nt", "pty", "fcntl", "winreg",
-    "webbrowser", "multiprocessing", "threading", "importlib",
-}
-
-FORBIDDEN_REPO_CALLS = {
-    "eval", "exec", "compile", "__import__", "breakpoint",
-}
-
-FORBIDDEN_REPO_ATTRS = {
-    "__subclasses__", "__globals__", "__code__", "__bases__", "__mro__",
-    "__builtins__", "func_globals", "gi_frame"
-}
-
-
-def validate_safe_repo_code(code_str: str) -> tuple[bool, str]:
-    """Validate that LLM-generated code does not contain malicious system or network operations."""
-    try:
-        tree = ast.parse(code_str)
-    except SyntaxError as e:
-        return False, f"Syntax error: {e}"
-
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for alias in node.names:
-                root_pkg = alias.name.split(".")[0]
-                if root_pkg in FORBIDDEN_REPO_MODULES:
-                    return False, f"Dangerous import rejected: {alias.name}"
-        elif isinstance(node, ast.ImportFrom):
-            if node.module:
-                root_pkg = node.module.split(".")[0]
-                if root_pkg in FORBIDDEN_REPO_MODULES:
-                    return False, f"Dangerous from-import rejected: {node.module}"
-        elif isinstance(node, ast.Call):
-            if isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_REPO_CALLS:
-                return False, f"Dangerous call rejected: {node.func.id}"
-        elif isinstance(node, ast.Attribute):
-            if node.attr in FORBIDDEN_REPO_ATTRS:
-                return False, f"Introspection attribute rejected: {node.attr}"
-
-    return True, "OK"
-
+# ─── Helpers ─────────────────────────────────────────────────
 
 def copy_repo(src: str, dst: str):
     if os.path.isdir(dst):
@@ -85,55 +42,16 @@ def copy_repo(src: str, dst: str):
 
 
 def run_tests(cwd: str) -> tuple[bool, str]:
-    """Run pytest in an isolated sandbox without exposing credentials or network."""
-    use_docker = os.environ.get("DOCKER_SANDBOX", "0").lower() in ("1", "true", "yes")
-
-    if use_docker:
-        abs_cwd = os.path.abspath(cwd).replace("\\", "/")
-        cmd = [
-            "docker", "run", "--rm",
-            "--network", "none",
-            "-m", "256m",
-            "-v", f"{abs_cwd}:/workspace",
-            "-w", "/workspace",
-            "python:3.11-slim",
-            "pytest", "-q"
-        ]
-        try:
-            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
-            out = (r.stdout or "") + (r.stderr or "")
-            return r.returncode == 0, out.strip()
-        except subprocess.TimeoutExpired:
-            return False, "Docker pytest timeout expired (60s)"
-        except Exception:
-            pass  # Fallback to isolated process
-
-    # Clean execution environment: strip host secrets and cloud API credentials
-    clean_env = {
-        k: v for k, v in os.environ.items()
-        if not any(s in k.upper() for s in ("KEY", "SECRET", "TOKEN", "PASS", "DATABASE", "AUTH", "CREDENTIAL", "ADMIN"))
-    }
-    clean_env["PYTHONPATH"] = os.path.abspath(cwd)
-    clean_env["PYTHONHASHSEED"] = "0"
-    clean_env["PYTHONDONTWRITEBYTECODE"] = "1"
-
-    try:
-        r = subprocess.run(
-            [sys.executable, "-m", "pytest", "-q", "-o", "addopts="],
-            cwd=cwd,
-            env=clean_env,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=60,
-        )
-        out = (r.stdout or "") + (r.stderr or "")
-        return r.returncode == 0, out.strip()
-    except subprocess.TimeoutExpired:
-        return False, "Pytest execution timeout (exceeded 60s)"
-    except Exception as e:
-        return False, f"Test execution error: {e}"
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
+    r = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q"],
+        cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        timeout=180, env=env,
+    )
+    out = (r.stdout or "") + (r.stderr or "")
+    return r.returncode == 0, out.strip()
 
 
 def repo_sources(root: str) -> dict[str, str]:
@@ -182,12 +100,58 @@ def ask_coder(rel: str, code: str, bugs: str, test_output: str, note: str = "") 
         fixed = strip_code_fences(llm(system, user + f"\n\nПредыдущий ответ не компилируется:\n{err}", temp=0.1, role="coder"))
         if validate_python(fixed):
             return ""
-
-    is_safe, sec_err = validate_safe_repo_code(fixed)
-    if not is_safe:
-        print(safe(f"      [coder] [security] отклонено из соображений безопасности: {sec_err}"))
-        return ""
     return fixed
+
+
+# ─── Structure guard ─────────────────────────────────────────
+
+BASE_LAYOUT: dict[str, tuple[set, set]] = {}
+
+
+def module_layout(code: str) -> tuple[set, set]:
+    """Top-level def/class и импортируемые имена модуля."""
+    import ast
+    tree = ast.parse(code)
+    names, imports = set(), set()
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names.add(node.name)
+        elif isinstance(node, ast.Import):
+            imports.update(a.name.split(".")[0] for a in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            imports.update(a.asname or a.name for a in node.names)
+    return names, imports
+
+
+def layout_problems(rel: str, orig: str, new: str) -> list[str]:
+    """Что агент сломал в структуре файла помимо самого фикса."""
+    if orig == new:
+        return []
+    try:
+        base_names, base_imports = module_layout(orig)
+        new_names, new_imports = module_layout(new)
+    except SyntaxError as e:
+        return [f"не компилируется: {e}"]
+
+    probs = []
+    lost = sorted(base_names - new_names)
+    if lost:
+        probs.append("исчезли функции/классы: " + ", ".join(lost))
+    lost_imports = sorted(base_imports - new_imports)
+    if lost_imports:
+        probs.append("потеряны импорты: " + ", ".join(lost_imports))
+
+    foreign = sorted(new_names - base_names)
+    if foreign:
+        owners = [other for other, (names, _) in BASE_LAYOUT.items()
+                  if other != rel and names & set(foreign)]
+        if owners:
+            probs.append("продублирован код из " + ", ".join(owners) + ": " + ", ".join(foreign))
+    return probs
+
+
+STRUCTURE_NOTE = ("Не меняй структуру файла: сохрани все существующие импорты и функции, "
+                  "не копируй код и docstring других модулей. Исправляй только баги.")
 
 
 # ─── Main ────────────────────────────────────────────────────
@@ -202,6 +166,12 @@ def main():
     print(safe("\n[1/5] Triage/Planner: чтение репозитория и запуск тестов..."))
     copy_repo(SAMPLE, baseline_dir)
     sources = repo_sources(SAMPLE)
+    BASE_LAYOUT.clear()
+    for rel, code in sources.items():
+        try:
+            BASE_LAYOUT[rel] = module_layout(code)
+        except SyntaxError:
+            BASE_LAYOUT[rel] = (set(), set())
     ok, base_out = run_tests(baseline_dir)
     print(safe(f"  Файлов: {len(sources)} | baseline тесты: {'PASSED' if ok else 'FAILED'}"))
     print(safe("\n" + base_out[-1200:] + "\n"))
@@ -232,6 +202,15 @@ def main():
             if not fixed:
                 print(safe("      [skip] правка не удалась, файл остаётся как есть"))
                 continue
+            probs = layout_problems(rel, orig, fixed)
+            if probs:
+                print(safe(f"      [structure] {rel}: {'; '.join(probs)}"))
+                retry = ask_coder(rel, orig, bugs, feedback, note=STRUCTURE_NOTE)
+                if retry and not layout_problems(rel, orig, retry):
+                    print(safe("      [structure] повтор прошёл проверку"))
+                    fixed = retry
+                else:
+                    print(safe("      [structure] повтор не помог — оставляю как есть"))
             path = os.path.join(fixed_dir, rel)
             os.makedirs(os.path.dirname(path), exist_ok=True) if os.path.dirname(path) else None
             with open(path, "w", encoding="utf-8") as f:
@@ -273,13 +252,15 @@ def main():
                 f"- Baseline: {'PASSED' if ok else 'FAILED'}\n"
                 f"- После правок: {'PASSED' if passed else 'FAILED'}\n\n{report}")
     with open(os.path.join(run_dir, "run_info.json"), "w", encoding="utf-8") as f:
-        json.dump({
+        info = {
             "created": datetime.now().isoformat(timespec="seconds"),
-            "models": ROLE_MODELS,
             "baseline_passed": ok,
             "final_passed": passed,
             "files_changed": [line.splitlines()[0][4:] for line in diffs],
-        }, f, ensure_ascii=False, indent=2)
+        }
+        if "--public" not in sys.argv[1:]:
+            info["models"] = ROLE_MODELS
+        json.dump(info, f, ensure_ascii=False, indent=2)
     print(safe(f"\n  [Done] ВСЁ в одной папке — открой её:\n  {run_dir}"))
     print(safe("    report.md · baseline_pytest.txt · final_pytest.txt · "
                "repo_baseline/ · repo_fixed/ · run_info.json"))

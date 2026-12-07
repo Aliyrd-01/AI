@@ -11,9 +11,11 @@
   python case1_research.py                         # вопрос по умолчанию
   python case1_research.py "ваш вопрос"
   python case1_research.py "вопрос" --pages 8
+  python case1_research.py "вопрос" --public       # без имён моделей в sources.json
 """
 
-import os, re, sys, json, time, shutil, ipaddress, socket
+import os, re, sys, json, time, shutil
+import hashlib
 from datetime import datetime
 from urllib.parse import urlparse, parse_qs, unquote
 
@@ -26,7 +28,33 @@ from auto_zen import llm, safe, ROLE_MODELS  # noqa: E402
 
 OUT_DIR = os.path.join(BASE, "out")
 SRC_DIR = os.path.join(BASE, "sources")
+CACHE_DIR = os.path.join(BASE, "cache")
 os.makedirs(OUT_DIR, exist_ok=True)
+
+
+def _cache_file(kind: str, key: str, ext: str) -> str:
+    slot = os.path.join(CACHE_DIR, kind)
+    os.makedirs(slot, exist_ok=True)
+    return os.path.join(slot, hashlib.sha1(key.encode("utf-8")).hexdigest()[:16] + ext)
+
+
+def cache_get(kind: str, key: str, ext: str):
+    path = _cache_file(kind, key, ext)
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read()
+    except Exception:
+        return None
+
+
+def cache_put(kind: str, key: str, ext: str, value: str) -> None:
+    try:
+        with open(_cache_file(kind, key, ext), "w", encoding="utf-8") as f:
+            f.write(value)
+    except Exception:
+        pass
 
 
 def make_run_dir(prefix: str) -> str:
@@ -70,19 +98,40 @@ def plan_question(question: str) -> list[dict]:
 
 # ─── Web Surfer ──────────────────────────────────────────────
 
-def ddg_search(query: str, limit: int = 5) -> list[dict]:
+def _unwrap_redirect(href: str) -> str:
+    """Развернуть редирект DDG lite (duckduckgo.com/l/?uddg=...) в прямой URL."""
+    if href.startswith("//"):
+        href = "https:" + href
     try:
-        r = httpx.get(
-            "https://html.duckduckgo.com/html/",
-            params={"q": query},
-            headers=UA,
-            timeout=30,
-            follow_redirects=True,
-        )
-        r.raise_for_status()
-    except Exception as e:
-        print(safe(f"    [web] поиск не удался: {e}"))
-        return []
+        qs = parse_qs(urlparse(href).query)
+    except Exception:
+        return href
+    for key in ("uddg", "url"):
+        val = qs.get(key, [""])[0]
+        if val.startswith("http"):
+            return val
+    return href
+
+
+class SearchBlocked(RuntimeError):
+    """Поисковик ответил капчей — провайдер бесполезен до конца прогона."""
+
+
+def _check_captcha(r) -> None:
+    if r.status_code == 202 or "bots use DuckDuckGo" in r.text:
+        raise SearchBlocked("капча")
+
+
+def _results_ddg_html(query: str, limit: int) -> list[dict]:
+    r = httpx.get(
+        "https://html.duckduckgo.com/html/",
+        params={"q": query},
+        headers=UA,
+        timeout=30,
+        follow_redirects=True,
+    )
+    _check_captcha(r)
+    r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
     results = []
     for block in soup.select(".result"):
@@ -108,45 +157,181 @@ def ddg_search(query: str, limit: int = 5) -> list[dict]:
     return results
 
 
-def is_safe_url(url: str) -> bool:
-    """SSRF guard: reject non-HTTP schemes, loopback, private, and cloud metadata IPs."""
-    try:
-        parsed = urlparse(url)
-        if parsed.scheme not in ("http", "https"):
-            return False
-        hostname = parsed.hostname
-        if not hostname:
-            return False
-        if hostname.lower() in ("localhost", "127.0.0.1", "0.0.0.0", "::1"):
-            return False
-        ip_str = socket.gethostbyname(hostname)
-        ip = ipaddress.ip_address(ip_str)
-        if ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_link_local:
-            return False
-        return True
-    except Exception:
-        return False
+def _results_ddg_lite(query: str, limit: int) -> list[dict]:
+    r = httpx.get(
+        "https://lite.duckduckgo.com/lite/",
+        params={"q": query},
+        headers=UA,
+        timeout=30,
+        follow_redirects=True,
+    )
+    _check_captcha(r)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text, "html.parser")
+    results = []
+    for a in soup.select("a.result-link"):
+        href = _unwrap_redirect(a.get("href", ""))
+        if not href.startswith("http"):
+            continue
+        results.append({"title": a.get_text(" ", strip=True), "url": href, "snippet": ""})
+        if len(results) >= limit:
+            break
+    return results
+
+
+def _results_brave(query: str, limit: int) -> list[dict]:
+    """Brave Search API — если задан BRAVE_API_KEY."""
+    key = os.getenv("BRAVE_API_KEY", "").strip()
+    if not key:
+        return []
+    r = httpx.get(
+        "https://api.search.brave.com/res/v1/web/search",
+        params={"q": query, "count": limit},
+        headers={**UA, "Accept": "application/json", "X-Subscription-Token": key},
+        timeout=30,
+    )
+    r.raise_for_status()
+    results = []
+    for item in ((r.json().get("web") or {}).get("results") or [])[:limit]:
+        if not str(item.get("url", "")).startswith("http"):
+            continue
+        results.append({
+            "title": item.get("title", ""),
+            "url": item["url"],
+            "snippet": item.get("description", "") or "",
+        })
+    return results
+
+
+def _results_serper(query: str, limit: int) -> list[dict]:
+    """Serper.dev (Google) — если задан SERPER_API_KEY."""
+    key = os.getenv("SERPER_API_KEY", "").strip()
+    if not key:
+        return []
+    r = httpx.post(
+        "https://google.serper.dev/search",
+        headers={"X-API-KEY": key, "Content-Type": "application/json"},
+        json={"q": query, "num": limit},
+        timeout=30,
+    )
+    r.raise_for_status()
+    results = []
+    for item in (r.json().get("organic") or [])[:limit]:
+        if not str(item.get("link", "")).startswith("http"):
+            continue
+        results.append({
+            "title": item.get("title", ""),
+            "url": item["link"],
+            "snippet": item.get("snippet", "") or "",
+        })
+    return results
+
+
+def _results_tavily(query: str, limit: int) -> list[dict]:
+    """Поиск через Tavily API — если задан TAVILY_API_KEY (необязательный фолбэк)."""
+    key = os.getenv("TAVILY_API_KEY", "").strip()
+    if not key:
+        return []
+    r = httpx.post(
+        "https://api.tavily.com/search",
+        json={"api_key": key, "query": query, "max_results": limit},
+        timeout=30,
+    )
+    r.raise_for_status()
+    results = []
+    for item in (r.json().get("results") or [])[:limit]:
+        if not str(item.get("url", "")).startswith("http"):
+            continue
+        results.append({
+            "title": item.get("title", ""),
+            "url": item["url"],
+            "snippet": item.get("content", "") or "",
+        })
+    return results
+
+
+SEARCH_PROVIDERS = [
+    ("duckduckgo", _results_ddg_html),
+    ("duckduckgo-lite", _results_ddg_lite),
+    ("brave", _results_brave),
+    ("serper", _results_serper),
+    ("tavily", _results_tavily),
+]
+
+BLOCKED_PROVIDERS: set[str] = set()
+
+
+def ddg_search(query: str, limit: int = 5) -> list[dict]:
+    """Поиск с фолбэком: DDG html → DDG lite → Brave → Serper → Tavily.
+
+    Успешная выдача кладётся в кэш; если все провайдеры упёрлись в капчу,
+    берём прошлую выдачу по этому же запросу, чтобы прогон не остался пустым.
+    """
+    for name, fn in SEARCH_PROVIDERS:
+        if name in BLOCKED_PROVIDERS:
+            continue
+        try:
+            results = fn(query, limit)
+        except SearchBlocked:
+            BLOCKED_PROVIDERS.add(name)
+            print(safe(f"    [web] {name}: капча — выключаю до конца прогона"))
+            continue
+        except Exception as e:
+            print(safe(f"    [web] {name}: ошибка ({e})"))
+            continue
+        if results:
+            cache_put("search", query, ".json",
+                      json.dumps(results, ensure_ascii=False))
+            if name != "duckduckgo":
+                print(safe(f"    [web] поиск через {name} ({len(results)} результатов)"))
+            return results
+
+    cached = cache_get("search", query, ".json")
+    if cached:
+        try:
+            results = json.loads(cached)
+            if results:
+                print(safe(f"    [cache] выдача поиска из кэша ({len(results)} результатов)"))
+                return results
+        except Exception:
+            pass
+
+    if BLOCKED_PROVIDERS:
+        print(safe("    [web] поисковики упёрлись в капчу — можно задать "
+                   "BRAVE_API_KEY / SERPER_API_KEY / TAVILY_API_KEY в .env"))
+    print(safe("    [web] веб-часть пропущена: результатов нет"))
+    return []
+
+
+def trim_to_sentence(text: str, max_chars: int) -> str:
+    """Обрезать текст по границе предложения, а не посреди слова."""
+    if len(text) <= max_chars:
+        return text
+    cut = text[:max_chars]
+    idx = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return cut[:idx + 1] if idx > max_chars * 0.6 else cut
 
 
 def fetch_page(url: str, max_chars: int = 20000) -> str:
-    if not is_safe_url(url):
-        return ""
+    text = ""
     try:
-        r = httpx.get(url, headers=UA, timeout=25, follow_redirects=False)
-        if 300 <= r.status_code < 400 and "location" in r.headers:
-            redir_url = r.headers["location"]
-            if not is_safe_url(redir_url):
-                return ""
-            r = httpx.get(redir_url, headers=UA, timeout=25, follow_redirects=False)
-        if r.status_code >= 400 or "text/html" not in r.headers.get("content-type", ""):
-            return ""
+        r = httpx.get(url, headers=UA, timeout=25, follow_redirects=True)
+        if r.status_code < 400 and "text/html" in r.headers.get("content-type", ""):
+            soup = BeautifulSoup(r.text, "html.parser")
+            for tag in soup(["script", "style", "nav", "footer", "header", "aside", "form", "noscript"]):
+                tag.decompose()
+            text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
     except Exception:
-        return ""
-    soup = BeautifulSoup(r.text, "html.parser")
-    for tag in soup(["script", "style", "nav", "footer", "header", "aside", "form", "noscript"]):
-        tag.decompose()
-    text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
-    return text[:max_chars]
+        text = ""
+
+    if text.strip():
+        cache_put("pages", url, ".txt", text)
+    else:
+        cached = cache_get("pages", url, ".txt")
+        if cached:
+            print(safe(f"    [cache] страница из кэша: {urlparse(url).netloc}"))
+            text = cached
+    return trim_to_sentence(text, max_chars) if text.strip() else ""
 
 
 def web_surfer(tasks: list[dict], max_pages: int) -> list[dict]:
@@ -175,6 +360,8 @@ def web_surfer(tasks: list[dict], max_pages: int) -> list[dict]:
             })
             print(safe(f"      + {domain} ({len(text)} симв.)"))
             time.sleep(0.4)
+    if not sources:
+        print(safe("    [web] ВНИМАНИЕ: ни одного источника из веба получить не удалось"))
     return sources
 
 
@@ -301,6 +488,9 @@ def main():
     demo = "--demo" in argv
     if demo:
         argv.remove("--demo")
+    public = "--public" in argv
+    if public:
+        argv.remove("--public")
     max_pages = 6
     if "--pages" in argv:
         i = argv.index("--pages")
@@ -335,6 +525,9 @@ def main():
     print(safe(f"\n  Источников собрано: {len(sources)} (локальных: {len(local)}, web: {len(web)})"))
     print(safe("\n[4/4] Compiler: отчёт со ссылками..."))
     report = compile_report(question, tasks, sources)
+    if not web:
+        report += ("\n\n> Внимание: веб-поиск не вернул результатов — "
+                   "отчёт построен только по локальным материалам.\n")
 
     header = "" if report.lstrip().startswith("# ") else f"# Research-отчёт: {question}\n\n"
     md_path = os.path.join(run_dir, "report.md")
@@ -347,12 +540,13 @@ def main():
     info = {
         "question": question,
         "created": datetime.now().isoformat(timespec="seconds"),
-        "models": ROLE_MODELS,
         "tasks": tasks,
         "sources": [{"id": i, "kind": "local" if s.get("local_path") else "web",
                      "title": s["title"], "url": s["url"], "file": s["file"]}
                     for i, s in enumerate(sources, 1)],
     }
+    if not public:
+        info["models"] = ROLE_MODELS
     with open(os.path.join(run_dir, "sources.json"), "w", encoding="utf-8") as f:
         json.dump(info, f, ensure_ascii=False, indent=2)
 

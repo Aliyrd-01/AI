@@ -63,10 +63,12 @@ FLOWS = [
         "title": "Automated AI Content Publisher",
         "short": {"ru": "Автономная новостная редакция", "en": "Autonomous news desk"},
         "desc": {
-            "ru": "7 RSS-лент (Forklog, Habr, Habr AI, TechCrunch AI, MIT Tech Review, "
+            "ru": "6 RSS-лент (Forklog, Habr, Habr AI, MIT Tech Review, "
                   "Decoder, DailyAI)\n\n"
+                  "→ один Schedule Trigger раз в 3 минуты опрашивает все ленты и отдаёт "
+                  "ровно один пост за тик: никаких пачек и 429 от Telegram\n\n"
                   "→ единый дедуп: ссылки в пачке + история публикаций "
-                  "(similarity по заголовкам, реестр в staticData)\n\n"
+                  "(similarity по заголовкам, реестр в staticData) + фильтр свежести (3 часа)\n\n"
                   "→ очистка текста и извлечение "
                   "обложки (enclosure / media:content / og:image, при промахе — SERP fallback)\n\n"
                   "→ детектор темы (crypto / AI) и предфильтр по интересам\n\n"
@@ -78,10 +80,12 @@ FLOWS = [
                   "→ публикация в Telegram "
                   "(фото или текст); стоимость LLM-шага (usage → $) пишется в llm_usage. "
                   "Человека в цикле нет.",
-            "en": "7 RSS feeds (Forklog, Habr, Habr AI, TechCrunch AI, MIT Tech Review, "
+            "en": "6 RSS feeds (Forklog, Habr, Habr AI, MIT Tech Review, "
                   "Decoder, DailyAI)\n\n"
+                  "→ one Schedule Trigger every 3 minutes polls every feed and emits "
+                  "exactly one post per tick: no bursts, no Telegram 429s\n\n"
                   "→ unified dedup: in-batch links + publication history "
-                  "(title similarity, registry in staticData)\n\n"
+                  "(title similarity, registry in staticData) + a 3-hour freshness gate\n\n"
                   "→ text cleaning and cover extraction "
                   "(enclosure / media:content / og:image, SERP fallback on miss)\n\n"
                   "→ topic detector "
@@ -95,7 +99,7 @@ FLOWS = [
                   "→ publish to Telegram (photo or text post); the "
                   "LLM step's cost (usage → $) is logged to llm_usage. No human in the loop.",
         },
-        "tech_base": "n8n · 7 × RSS · Code (JS) · LLM JSON · og:image + SerpAPI fallback · cost tracking · Telegram",
+        "tech_base": "n8n · 6 × RSS · Schedule (3 min) · Code (JS) · LLM JSON · og:image + SerpAPI fallback · cost tracking · Telegram",
         "video": {"ru": "news_demo.mp4", "en": "news_demo_en.mp4"},
         "images": [],
         "diagram_h": 170,
@@ -213,19 +217,45 @@ def _short(name: str, limit: int = 20) -> str:
     return s if len(s) <= limit else s[: limit - 1].rstrip(" -→") + "…"
 
 
+def is_rss(node: dict) -> bool:
+    """Любая RSS-нода: триггер старой схемы или Read-нода новой."""
+    t = node.get("type", "")
+    return "rssFeedReadTrigger" in t or "rssFeedRead" in t
+
+
+FEED_NAMES = [
+    ("habr.com/ru/rss/hub/artificial_intelligence", "Habr AI"),
+    ("habr.com", "Habr"),
+    ("forklog.com", "Forklog"),
+    ("technologyreview.com", "MIT Tech Review"),
+    ("the-decoder.com", "The Decoder"),
+    ("dailyai.com", "DailyAI"),
+]
+
+
+def feed_name(url: str) -> str:
+    """Человекочитаемое имя ленты по URL; если не знаем — домен."""
+    u = str(url or "").split("?")[0].replace("https://", "").replace("http://", "").replace("www.", "")
+    for needle, label in FEED_NAMES:
+        if u.startswith(needle):
+            return label
+    return u.split("/")[0] or "RSS"
+
+
 def to_mermaid(wf: dict) -> str:
     """Реальный граф воркфлоу: ветки сохраняются, линейные цепочки схлопываются в один узел
-    (label — «шаг → шаг → шаг»), RSS-триггеры — один узел. LR + короткие подписи, чтобы влезало целиком."""
+    (label — «шаг → шаг → шаг»), RSS-ноды (триггеры или Read) — один узел. LR + короткие подписи,
+    чтобы влезало целиком."""
     from collections import Counter, defaultdict
 
     nodes = wf.get("nodes", [])
     conns = wf.get("connections", {}) or {}
     types = {n.get("name"): n.get("type", "") for n in nodes}
     alias, name_of = {}, {}
-    rss = [n for n in nodes if "rssFeedReadTrigger" in n.get("type", "")]
+    rss = [n for n in nodes if is_rss(n)]
     for i, n in enumerate(nodes):
         name = n.get("name", f"node{i}")
-        if rss and "rssFeedReadTrigger" in n.get("type", ""):
+        if rss and is_rss(n):
             alias[name] = "rss"
             name_of["rss"] = f"RSS × {len(rss)}"
             continue
@@ -340,9 +370,10 @@ else:
     c2.metric(T["conns"], n_conns)
     st.caption(f"{T['workflow']}: **{wf.get('name', '—')}**")
 
-    feeds = [n.get("name") for n in wf.get("nodes", []) if "rssFeedReadTrigger" in n.get("type", "")]
+    feeds = [feed_name((n.get("parameters") or {}).get("url"))
+             for n in wf.get("nodes", []) if is_rss(n)]
     if feeds:
-        st.caption(f"{T['feeds']}: " + ", ".join(str(x) for x in feeds))
+        st.caption(f"{T['feeds']}: " + ", ".join(feeds))
 
     vfiles = meta.get("video") or {}
     for cand in (vfiles.get(lang), vfiles.get("ru")):

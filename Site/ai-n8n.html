@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-	<title>n8n Automation Workflows — AI · Александр Сиротенко</title>
+	<title>N8N — Production Workflows — AI · Александр Сиротенко</title>
 
 	<!-- Meta -->
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Три production-пайплайна: контент, продажи, поддержка. Редактор наружу не публикуется — диаграмма воркфлоу + JSON + демо-запись.">
+	<meta name="description" content="Три production-воркфлоу на n8n: автономная новостная редакция, квалификация B2B-лидов и поддержка в Telegram с передачей оператору. Реальные схемы, устройство пайплайнов и стек.">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -24,9 +24,6 @@
 
 	<!-- AI section CSS -->
 	<link rel="stylesheet" href="assets/css/ai-page.css">
-
-	<!-- Mermaid (diagrams) -->
-	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 
 	<style>
 		body { background: #eef1f6; }
@@ -71,9 +68,9 @@
 
 			<div class="site-nav__controls">
 				<div class="lang-switch">
-					<a href="ai-en.html" class="lang-btn">EN</a>
-					<a href="ai.html"    class="lang-btn active">RU</a>
-					<a href="ai-ua.html" class="lang-btn">UA</a>
+					<a href="ai-n8n-en.html" class="lang-btn">EN</a>
+					<a href="ai-n8n.html"    class="lang-btn active">RU</a>
+					<a href="ai-n8n-ua.html" class="lang-btn">UA</a>
 				</div>
 				<button class="site-nav__burger" aria-label="Открыть меню">
 					<i class="fas fa-bars"></i>
@@ -87,16 +84,16 @@
 		<div class="ai-shell">
 			<header class="ai-hero ai-hero--compact">
 				<div class="ai-hero__inner">
-					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · n8n</div>
-					<h1 class="ai-hero__title">n8n Automation Workflows</h1>
-					<p class="ai-hero__lead">Три production-пайплайна: контент, продажи, поддержка. Редактор наружу не публикуется — диаграмма воркфлоу + JSON + демо-запись.</p>
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · N8N</div>
+					<h1 class="ai-hero__title">N8N — Production Workflows</h1>
+					<p class="ai-hero__lead">Три production-воркфлоу, которые работают каждый день: автономная новостная редакция, квалификация B2B-лидов и поддержка в Telegram с передачей оператору. Ниже — реальные схемы из n8n: узлы, ветки, A/B-тесты и контроль стоимости LLM.</p>
 				</div>
 			</header>
 
 			<nav class="ai-subnav" aria-label="Разделы AI">
 				<a href="ai.html" class="ai-subnav__link">Обзор</a>
 				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
-				<a href="ai-n8n.html" class="ai-subnav__link is-active">🔗 n8n</a>
+				<a href="ai-n8n.html" class="ai-subnav__link is-active">🔗 N8N</a>
 				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
 				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
 				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
@@ -109,32 +106,22 @@
 			</nav>
 
 <section class="ai-section" id="p-n8n">
-				
-
-				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--draft">макет · воркфлоу не подключены</span>
-					<span class="ai-chip">n8n</span>
-					<span class="ai-chip">PostgreSQL</span>
-					<span class="ai-chip">Telegram API</span>
-					<span class="ai-chip">A/B промптов</span>
-					<span class="ai-chip">cost tracking</span>
-				</div>
 
 				<div class="ai-grid ai-grid--3" style="margin-bottom: 20px;">
 					<div class="ai-card ai-card--soft">
-						<div class="ai-card__title">📰 Content Publisher</div>
+						<div class="ai-card__title">📰 Automated AI Content Publisher</div>
 						<p class="ai-card__text">Автономная новостная редакция: 7 RSS → дедуп → LLM → Telegram.</p>
 						<div class="ai-card__meta">26 узлов · 27 связей</div>
 					</div>
 					<div class="ai-card ai-card--soft">
-						<div class="ai-card__title">🎯 Lead Qualification</div>
+						<div class="ai-card__title">🎯 Lead Qualification &amp; Scoring</div>
 						<p class="ai-card__text">B2B-квалификация лидов с A/B-тестом промптов и записью в CRM.</p>
 						<div class="ai-card__meta">22 узла · 23 связи</div>
 					</div>
 					<div class="ai-card ai-card--soft">
-						<div class="ai-card__title">💬 AI Support</div>
+						<div class="ai-card__title">💬 AI Support &amp; Escalation</div>
 						<p class="ai-card__text">Интеллектуальная техподдержка с передачей оператору.</p>
-						<div class="ai-card__meta">20 узлов · 20 связей</div>
+						<div class="ai-card__meta">20 узлов · 21 связь</div>
 					</div>
 				</div>
 
@@ -142,59 +129,270 @@
 					<summary>📰 Automated AI Content Publisher — «Автономная новостная редакция»</summary>
 					<div class="ai-acc__body">
 						<p class="ai-text">
-							7 RSS-лент (Forklog, Habr, Habr AI, TechCrunch AI, MIT Tech Review, Decoder, DailyAI)
-							→ единый дедуп: ссылки в пачке + история публикаций (similarity по заголовкам, реестр в staticData)
-							→ очистка текста и извлечение обложки (enclosure / media:content / og:image, при промахе — SERP fallback)
-							→ детектор темы (crypto / AI) и предфильтр по интересам
-							→ LLM переводит и сжимает материал в строгий JSON (важность, релевантность, заголовок, 3–4 предложения,
-							вывод, теги; temperature 0.2 для стабильного JSON) → форматирование поста (HTML)
-							→ порог релевантности (relevance_score от LLM) → публикация в Telegram (фото или текст);
-							стоимость LLM-шага (usage → $) пишется в llm_usage. Человека в цикле нет.
+							<strong>Задача.</strong> Автономная новостная редакция: бот сам собирает новости из семи RSS-лент
+							и публикует их в Telegram — без человека в цикле.
+						</p>
+						<p class="ai-text">
+							<strong>Как работает.</strong> Из Forklog, Habr (общий поток и AI-раздел), TechCrunch AI,
+							MIT Technology Review, Decoder и DailyAI забираются свежие материалы. Дубликаты отсекаются
+							в два прохода: по ссылкам внутри пачки и по истории публикаций — заголовки сравниваются
+							на похожесть, а реестр вышедших постов хранится в staticData воркфлоу. У каждой статьи
+							извлекаются текст и обложка (enclosure, media:content или og:image; если картинки нет —
+							она подбирается через поиск изображений). Затем определяется тема — crypto или AI —
+							и отсекается всё, что не попадает в интересы канала.
+						</p>
+						<p class="ai-text">
+							<strong>Результат.</strong> Материал уходит в LLM: модель переводит его и сжимает в строгий
+							JSON — важность, релевантность, заголовок, 3–4 предложения, вывод и теги. Температура 0.2,
+							чтобы формат ответа не плавал. Из JSON собирается HTML-пост, проверяется порог релевантности
+							(relevance_score), и пост публикуется в Telegram — с фото или без. Стоимость каждого вызова
+							модели (usage → $) пишется в llm_usage.
 						</p>
 
 						<div class="ai-block">
-							<h4 class="ai-block__title">Цепочка узлов</h4>
-							<div class="ai-pipeline">
-								<div class="ai-step"><div class="ai-step__title">7 × RSS</div><div class="ai-step__text">Forklog · Habr · Habr AI · TechCrunch AI · MIT · Decoder · DailyAI</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Deduplication</div><div class="ai-step__text">ссылки + similarity заголовков</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Preprocessing</div><div class="ai-step__text">текст + обложка</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Topic Detector</div><div class="ai-step__text">crypto / AI</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Interest Pre-Filter</div><div class="ai-step__text">отсев нерелевантного</div></div>
-							</div>
-							<div class="ai-pipeline" style="margin-top: 8px;">
-								<div class="ai-step ai-step--accent"><div class="ai-step__title">AI Translate</div><div class="ai-step__text">LLM → строгий JSON</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Final Formatting</div><div class="ai-step__text">HTML-пост</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Relevance Gate</div><div class="ai-step__text">порог relevance_score</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">SERP Image Fallback</div><div class="ai-step__text">если обложки нет</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step ai-step--ok"><div class="ai-step__title">Telegram</div><div class="ai-step__text">фото или текст</div></div>
-							</div>
+							<h4 class="ai-block__title">Схема воркфлоу</h4>
+																						<div class="wf-canvas">
+	<div class="wf-canvas__bar">
+		<span class="wf-canvas__brand">n8n</span>
+		<span class="wf-canvas__title">Automated AI Content Publisher</span>
+		<span class="wf-canvas__meta">26 узлов · 27 связей</span>
+		<div class="wf-canvas__zoom" aria-label="Zoom">
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="out" title="Уменьшить">−</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="reset" data-wf-zoom-val title="Сбросить масштаб">100%</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="in" title="Увеличить">+</button>
+		</div>
+	</div>
+	<div class="wf-canvas__scroll">
+		<svg class="wf-canvas__svg" viewBox="0 8 1405 482" role="img" aria-label="Схема воркфлоу Automated AI Content Publisher в редакторе n8n">
+		<desc>Схема воркфлоу Automated AI Content Publisher в редакторе n8n</desc>
+		<defs>
+		<pattern id="wf1-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.75"/></pattern>
+		<filter id="wf1-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+		</defs>
+		<rect x="0" y="0" width="1405" height="500" fill="#f8fafc"/>
+		<rect x="0" y="0" width="1405" height="500" fill="url(#wf1-dots)"/>
+		<g fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+		<path d="M 80.0 58.0 C 151.8 58.0, 146.2 226.0, 218.0 226.0"/>
+		<path d="M 170.0 114.0 C 195.0 114.0, 193.0 226.0, 218.0 226.0"/>
+		<path d="M 80.0 170.0 C 151.8 170.0, 146.2 226.0, 218.0 226.0"/>
+		<path d="M 170.0 226.0 C 195.0 226.0, 193.0 226.0, 218.0 226.0"/>
+		<path d="M 80.0 282.0 C 151.8 282.0, 146.2 226.0, 218.0 226.0"/>
+		<path d="M 170.0 338.0 C 195.0 338.0, 193.0 226.0, 218.0 226.0"/>
+		<path d="M 80.0 394.0 C 151.8 394.0, 146.2 226.0, 218.0 226.0"/>
+		<path d="M 270.0 226.0 C 294.0 226.0, 270.0 134.0, 294.0 134.0"/>
+		<path d="M 346.0 134.0 C 370.0 134.0, 346.0 232.0, 370.0 232.0"/>
+		<path d="M 422.0 232.0 C 446.0 232.0, 422.0 134.0, 446.0 134.0"/>
+		<path d="M 498.0 134.0 C 522.0 134.0, 498.0 232.0, 522.0 232.0"/>
+		<path d="M 574.0 232.0 C 598.0 232.0, 576.0 166.0, 600.0 166.0"/>
+		<path d="M 652.0 166.0 C 676.0 166.0, 666.0 134.0, 690.0 134.0"/>
+		<path d="M 652.0 166.0 C 676.0 166.0, 666.0 282.0, 690.0 282.0"/>
+		<path d="M 742.0 276.0 C 766.0 276.0, 750.0 66.0, 774.0 66.0" stroke="#34d399"/>
+		<path d="M 742.0 288.0 C 766.0 288.0, 750.0 340.0, 774.0 340.0"/>
+		<path d="M 826.0 66.0 C 850.0 66.0, 824.0 108.0, 848.0 108.0"/>
+		<path d="M 900.0 102.0 C 924.0 102.0, 890.0 198.0, 914.0 198.0" stroke="#34d399"/>
+		<path d="M 966.0 198.0 C 990.0 198.0, 956.0 286.0, 980.0 286.0"/>
+		<path d="M 826.0 340.0 C 906.1 340.0, 899.9 286.0, 980.0 286.0"/>
+		<path d="M 1032.0 280.0 C 1056.0 280.0, 1018.0 408.0, 1042.0 408.0" stroke="#34d399"/>
+		<path d="M 1032.0 292.0 C 1104.8 292.0, 1099.2 224.0, 1172.0 224.0"/>
+		<path d="M 1094.0 408.0 C 1118.0 408.0, 1084.0 322.0, 1108.0 322.0"/>
+		<path d="M 1160.0 322.0 C 1184.0 322.0, 1148.0 224.0, 1172.0 224.0"/>
+		<path d="M 1224.0 218.0 C 1248.0 218.0, 1226.0 102.0, 1250.0 102.0" stroke="#34d399"/>
+		<path d="M 1224.0 230.0 C 1248.0 230.0, 1226.0 338.0, 1250.0 338.0"/>
+		<path d="M 1302.0 108.0 C 1326.0 108.0, 1302.0 186.0, 1326.0 186.0" stroke="#f87171" stroke-dasharray="4 3"/>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="8.2" font-weight="700" text-anchor="start" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">
+		<text x="748.0" y="270.0" fill="#059669">true</text>
+		<text x="748.0" y="300.0" fill="#64748b">false</text>
+		<text x="906.0" y="96.0" fill="#059669">true</text>
+		<text x="1038.0" y="274.0" fill="#059669">true</text>
+		<text x="1038.0" y="304.0" fill="#64748b">false</text>
+		<text x="1230.0" y="212.0" fill="#059669">true</text>
+		<text x="1230.0" y="242.0" fill="#64748b">false</text>
+		<text x="1308.0" y="120.0" fill="#dc2626">error</text>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif">
+		<g class="wf-svg-node" transform="translate(54.0 58.0)">
+		<title>RSS Feed Decoder — триггер: новая статья Decoder</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Feed Decoder</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(144.0 114.0)">
+		<title>RSS Forklog — триггер: новая статья Forklog</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Forklog</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(54.0 170.0)">
+		<title>RSS Habr — триггер: общий поток Habr</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Habr</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(144.0 226.0)">
+		<title>RSS TechCrunch AI — триггер: новая статья TechCrunch AI</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS TechCrunch AI</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(54.0 282.0)">
+		<title>RSS Feed technologyreview — триггер: MIT Technology Review</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Feed</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">technologyreview</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(144.0 338.0)">
+		<title>RSS Feed habr/artificial_intelligence — триггер: AI-раздел Habr</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="8.0" font-weight="600" fill="#1e293b">RSS Feed</text>
+		<text x="0" y="48.2" text-anchor="middle" font-size="8.0" font-weight="600" fill="#1e293b">habr/artificial_intelligence</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(54.0 394.0)">
+		<title>RSS Feed DailyAI — триггер: новая статья DailyAI</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Feed DailyAI</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(244.0 226.0)">
+		<title>Deduplication — отсев дублей: ссылки и заголовки</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Deduplication</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(320.0 134.0)">
+		<title>Preprocessing — текст и обложка статьи</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Preprocessing</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(396.0 232.0)">
+		<title>Topic Detector — тема: crypto или AI</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Topic Detector</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(472.0 134.0)">
+		<title>Interest Pre-Filter — отсев нерелевантного</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Interest</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Pre-Filter</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(548.0 232.0)">
+		<title>AI Translate — перевод на язык канала</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">AI Translate</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(626.0 166.0)">
+		<title>Qubax Translate — LLM: пост в строгом JSON</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g stroke="#2563eb" fill="none" stroke-width="1.9" transform="scale(0.84)"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Qubax Translate</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">POST: api.qubax.ai/v1</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(716.0 134.0)">
+		<title>Log LLM Cost (Postgres) — стоимость вызова → llm_usage</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g stroke="#0d9488" fill="none" stroke-width="1.9" transform="scale(0.84)"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Log LLM Cost</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(716.0 282.0)">
+		<title>AI Success? — JSON валиден?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">AI Success?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(800.0 66.0)">
+		<title>Final Formatting — сборка HTML-поста</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Final Formatting</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(800.0 340.0)">
+		<title>Fallback Formatting — пост без AI-полей</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Fallback</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Formatting</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(874.0 108.0)">
+		<title>Relevance Gate — порог relevance_score</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Relevance Gate</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(940.0 198.0)">
+		<title>SERP Image Fallback — обложка из og:image / SERP</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">SERP Image</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Fallback</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1006.0 286.0)">
+		<title>Needs SERP Image? — обложки нет?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Needs SERP Image?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1198.0 224.0)">
+		<title>Has Image? — картинка найдена?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Has Image?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1068.0 408.0)">
+		<title>SerpAPI Image Search — поиск картинки через SerpAPI</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g stroke="#2563eb" fill="none" stroke-width="1.9" transform="scale(0.84)"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">SerpAPI Image</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Search</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">GET: serpapi.com</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1134.0 322.0)">
+		<title>SERP Image Merge — вставка обложки в пост</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">SERP Image Merge</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1276.0 102.0)">
+		<title>Telegram (Photo) — пост с обложкой</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.86)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram (Photo)</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendPhoto: message</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1352.0 186.0)">
+		<title>Telegram (Text fallback) — текст, если фото не ушло</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.86)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram (Text</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">fallback)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage: message</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1276.0 338.0)">
+		<title>Telegram (Text) — пост без картинки</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.86)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram (Text)</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage: message</text>
+		</g>
+		</g>
+		</svg>
+	</div>
+	<div class="wf-canvas__hint"><span class="wf-canvas__hint-desk">Наведите на узел — короткое пояснение</span><span class="wf-canvas__hint-mob">Прокрутите схему вбок →</span></div>
+</div>
 						</div>
 
-						<div class="ai-split ai-split--even ai-block">
-							<div>
-								<div class="ai-card">
+<div class="ai-block" style="margin-top: 0;">
+<div class="ai-card">
 									<div class="ai-card__title">Технологии</div>
 									<p class="ai-card__text">n8n · 7 × RSS · Code (JS) · LLM JSON · og:image + SerpAPI fallback · cost tracking · Telegram · LLM: OpenAI / Compatible LLM</p>
-									<div class="ai-card__meta">Воркфлоу: AI &amp; Crypto News Analytics (Advanced) v2</div>
-								</div>
-							</div>
-							<div>
-								<div class="ai-video">
-									<div>
-										<div class="ai-video__play"><i class="fas fa-play"></i></div>
-										<div class="ai-video__label">Демо-запись</div>
-										<div class="ai-video__hint">news_demo.mp4 · подключим после VPS</div>
-									</div>
-								</div>
-							</div>
+</div>
 						</div>
 					</div>
 				</details>
@@ -203,53 +401,265 @@
 					<summary>🎯 Lead Qualification &amp; Scoring — «B2B-квалификация лидов с A/B-тестом промптов»</summary>
 					<div class="ai-acc__body">
 						<p class="ai-text">
-							Лид приходит с веб-формы (webhook, Basic Auth) → валидация email/телефона → обогащение из Postgres-CRM
-							нативной нодой (контакт/компания, параметризованный SQL $1..$9) → A/B два промпта скорринга
-							(conservative vs aggressive) → JSON-score (0–100, tier, next action) → ветка «hot &gt; 70»
-							→ Telegram-алерт + upsert лида в CRM (нативная Postgres-нода, INSERT … ON CONFLICT, параметры $1..$16)
-							→ стоимость скоринга (usage → $ через прайс-таблицу) в llm_usage
-							→ в ответ вебхука идёт сводка A/B (n и средний скор каждой руки, текущий победитель) и cost_usd.
+							<strong>Задача.</strong> Квалификация B2B-лидов: заявка с сайта проверяется и оценивается,
+							менеджер получает только горячих, а воркфлоу показывает, какой из двух промптов скоринга
+							работает лучше.
+						</p>
+						<p class="ai-text">
+							<strong>Как работает.</strong> Лид приходит с веб-формы через webhook с Basic Auth. Воркфлоу
+							проверяет email и телефон, подтягивает из Postgres-CRM контакт и компанию и запускает A/B-тест:
+							два промпта — консервативный и агрессивный — независимо оценивают лида по шкале 0–100,
+							определяют tier и следующее действие. Результаты сравниваются, а в ответ вебхука возвращается
+							сводка A/B: сколько лидов прошло через каждую руку, средний скор и текущий победитель.
+						</p>
+						<p class="ai-text">
+							<strong>Результат.</strong> Если скор выше 70, менеджер сразу получает алерт в Telegram.
+							Лид в любом случае сохраняется в CRM нативной Postgres-нодой (INSERT … ON CONFLICT —
+							повторная заявка обновит запись, а не создаст дубль). Стоимость скоринга (usage → $) пишется
+							в llm_usage, статистика A/B — в отдельную таблицу. Промпты сравниваются на реальных лидах,
+							а не на глаз.
 						</p>
 
 						<div class="ai-block">
-							<h4 class="ai-block__title">Цепочка узлов</h4>
-							<div class="ai-pipeline">
-								<div class="ai-step"><div class="ai-step__title">Webhook</div><div class="ai-step__text">Basic Auth · веб-форма</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Validate Lead</div><div class="ai-step__text">email / телефон</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Enrich Contact</div><div class="ai-step__text">Postgres: контакт + компания</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step ai-step--accent"><div class="ai-step__title">A/B IF</div><div class="ai-step__text">conservative vs aggressive</div></div>
-							</div>
-							<div class="ai-pipeline" style="margin-top: 8px;">
-								<div class="ai-step ai-step--accent"><div class="ai-step__title">LLM Scorer</div><div class="ai-step__text">JSON: score 0–100 · tier · next action</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Score &gt; 70?</div><div class="ai-step__text">hot-лид</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Telegram Hot Alert</div><div class="ai-step__text">менеджер получает лида</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step ai-step--ok"><div class="ai-step__title">Save Lead (Postgres)</div><div class="ai-step__text">INSERT … ON CONFLICT</div></div>
-							</div>
+							<h4 class="ai-block__title">Схема воркфлоу</h4>
+																						<div class="wf-canvas" data-wf="2">
+	<div class="wf-canvas__bar">
+		<span class="wf-canvas__brand">n8n</span>
+		<span class="wf-canvas__title">Lead Qualification &amp; Scoring</span>
+		<span class="wf-canvas__meta">22 узла · 23 связи</span>
+		<div class="wf-canvas__zoom" aria-label="Zoom">
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="out" title="Уменьшить">−</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="reset" data-wf-zoom-val title="Сбросить масштаб">100%</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="in" title="Увеличить">+</button>
+		</div>
+	</div>
+	<div class="wf-canvas__scroll">
+		<svg class="wf-canvas__svg" viewBox="0 8 1368 436" role="img" aria-label="Схема воркфлоу Lead Qualification &amp; Scoring в редакторе n8n">
+		<desc>Схема воркфлоу Lead Qualification &amp; Scoring в редакторе n8n</desc>
+		<defs>
+		<pattern id="wf2-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.75"/></pattern>
+		<filter id="wf2-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+		</defs>
+		<rect x="0" y="0" width="1368" height="444" fill="#f8fafc"/>
+		<rect x="0" y="0" width="1368" height="444" fill="url(#wf2-dots)"/>
+		<g fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+		<path d="M 80.0 60.0 C 104.0 60.0, 82.0 60.0, 106.0 60.0"/>
+		<path d="M 158.0 60.0 C 182.0 60.0, 160.0 156.0, 184.0 156.0"/>
+		<path d="M 80.0 348.0 C 134.1 348.0, 129.9 156.0, 184.0 156.0"/>
+		<path d="M 236.0 156.0 C 260.0 156.0, 238.0 156.0, 262.0 156.0"/>
+		<path d="M 314.0 150.0 C 338.0 150.0, 316.0 60.0, 340.0 60.0" stroke="#34d399"/>
+		<path d="M 314.0 162.0 C 338.0 162.0, 316.0 348.0, 340.0 348.0"/>
+		<path d="M 392.0 60.0 C 416.0 60.0, 394.0 60.0, 418.0 60.0"/>
+		<path d="M 470.0 54.0 C 494.0 54.0, 472.0 60.0, 496.0 60.0"/>
+		<path d="M 470.0 66.0 C 494.0 66.0, 472.0 252.0, 496.0 252.0"/>
+		<path d="M 548.0 60.0 C 572.0 60.0, 550.0 60.0, 574.0 60.0"/>
+		<path d="M 626.0 60.0 C 650.0 60.0, 628.0 60.0, 652.0 60.0"/>
+		<path d="M 704.0 60.0 C 728.0 60.0, 706.0 156.0, 730.0 156.0"/>
+		<path d="M 548.0 252.0 C 572.0 252.0, 550.0 252.0, 574.0 252.0"/>
+		<path d="M 626.0 252.0 C 650.0 252.0, 628.0 252.0, 652.0 252.0"/>
+		<path d="M 704.0 252.0 C 728.0 252.0, 706.0 156.0, 730.0 156.0"/>
+		<path d="M 782.0 156.0 C 806.0 156.0, 784.0 156.0, 808.0 156.0"/>
+		<path d="M 860.0 150.0 C 884.0 150.0, 862.0 60.0, 886.0 60.0" stroke="#34d399"/>
+		<path d="M 860.0 150.0 C 914.1 150.0, 909.9 252.0, 964.0 252.0" stroke="#34d399"/>
+		<path d="M 860.0 162.0 C 914.1 162.0, 909.9 252.0, 964.0 252.0"/>
+		<path d="M 1016.0 252.0 C 1040.0 252.0, 1018.0 252.0, 1042.0 252.0"/>
+		<path d="M 1094.0 252.0 C 1118.0 252.0, 1096.0 252.0, 1120.0 252.0"/>
+		<path d="M 1172.0 252.0 C 1196.0 252.0, 1174.0 252.0, 1198.0 252.0"/>
+		<path d="M 1250.0 252.0 C 1274.0 252.0, 1252.0 156.0, 1276.0 156.0"/>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="8.2" font-weight="700" text-anchor="start" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">
+		<text x="320.0" y="144.0" fill="#059669">true</text>
+		<text x="320.0" y="174.0" fill="#64748b">false</text>
+		<text x="476.0" y="48.0" fill="#64748b">A</text>
+		<text x="476.0" y="78.0" fill="#64748b">B</text>
+		<text x="866.0" y="144.0" fill="#059669">true</text>
+		<text x="866.0" y="174.0" fill="#64748b">false</text>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif">
+		<g class="wf-svg-node" transform="translate(54.0 60.0)">
+		<title>Manual Trigger — ручной запуск</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/>
+		<g transform="scale(0.84)"><path d="M -6 -10 L 8 3 L 1.5 4 L 4.5 10.5 L 1 12 L -2 5.5 L -7 9.5 Z" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Manual Trigger</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(132.0 60.0)">
+		<title>Test Data (Google CEO) — тестовый лид</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#7c3aed" stroke-width="2.1" stroke-linecap="round"><path d="M -10 -7 H 10 M -10 0 H 10 M -10 7 H 10"/></g><g fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"><circle cx="-4" cy="-7" r="2.4"/><circle cx="4" cy="0" r="2.4"/><circle cx="-5" cy="7" r="2.4"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Test Data</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Google CEO)</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(54.0 348.0)">
+		<title>Webhook — приём заявки с сайта</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/>
+		<g transform="scale(0.84)"><g stroke="#7c3aed" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M -11 1 V 9 A 2 2 0 0 0 -9 11 H 9 A 2 2 0 0 0 11 9 V 1"/><path d="M 0 -12 V 3"/><path d="M -4.5 -1.5 L 0 3 L 4.5 -1.5"/></g><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Webhook</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(210.0 156.0)">
+		<title>Validate Lead — проверка email и телефона</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Validate Lead</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(288.0 156.0)">
+		<title>Is Valid? — заявка корректна?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Is Valid?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(366.0 60.0)">
+		<title>Enrich Contact (Postgres) — контакт и компания из CRM</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Enrich Contact</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(366.0 348.0)">
+		<title>Telegram Invalid — алерт о битой заявке</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram Invalid</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(444.0 60.0)">
+		<title>A/B IF (even/odd) — чёт/нечет → промпт A или B</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">A/B IF</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(even/odd)</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(522.0 60.0)">
+		<title>Prep Scorer A — промпт A: консервативный</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Prep Scorer A</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(600.0 60.0)">
+		<title>Qubax API A — оценка лида моделью</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#2563eb" fill="none" stroke-width="1.9"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Qubax API A</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">POST: api.qubax.ai/v1</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(678.0 60.0)">
+		<title>Parse Scorer A — разбор JSON от A</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Parse Scorer A</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(522.0 252.0)">
+		<title>Prep Scorer B — промпт B: агрессивный</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Prep Scorer B</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(600.0 252.0)">
+		<title>Qubax API B — оценка лида моделью</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#2563eb" fill="none" stroke-width="1.9"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Qubax API B</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">POST: api.qubax.ai/v1</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(678.0 252.0)">
+		<title>Parse Scorer B — разбор JSON от B</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Parse Scorer B</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(756.0 156.0)">
+		<title>A/B Result — сводка: n, средний скор</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">A/B Result</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(834.0 156.0)">
+		<title>Score &gt; 70? — горячий лид?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Score &gt; 70?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(912.0 60.0)">
+		<title>Telegram Hot Alert — алерт менеджеру</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram Hot</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Alert</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(990.0 252.0)">
+		<title>CRM Prep — подготовка записи</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">CRM Prep</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1068.0 252.0)">
+		<title>Save Lead (Postgres) — INSERT … ON CONFLICT</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Save Lead</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1146.0 252.0)">
+		<title>Log LLM Cost (Postgres) — стоимость вызова → llm_usage</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Log LLM Cost</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1224.0 252.0)">
+		<title>A/B Stats (Postgres) — статистика по рукам</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">A/B Stats</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1302.0 156.0)">
+		<title>Done — ответ вебхука</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Done</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">webhook response</text>
+		</g>
+		</g>
+		</svg>
+	</div>
+	<div class="wf-canvas__hint"><span class="wf-canvas__hint-desk">Наведите на узел — короткое пояснение</span><span class="wf-canvas__hint-mob">Прокрутите схему вбок →</span></div>
+</div>
 						</div>
 
-						<div class="ai-split ai-split--even ai-block">
-							<div>
-								<div class="ai-card">
+<div class="ai-block" style="margin-top: 0;">
+<div class="ai-card">
 									<div class="ai-card__title">Технологии</div>
 									<p class="ai-card__text">n8n · Webhook (Basic Auth) · Postgres CRM (native nodes, params) · A/B prompt testing · cost tracking · Telegram · LLM: OpenAI / Compatible LLM</p>
-									<div class="ai-card__meta">Воркфлоу: Lead Qualification Flow · порог hot &gt; 70</div>
-								</div>
-							</div>
-							<div>
-								<div class="ai-video">
-									<div>
-										<div class="ai-video__play"><i class="fas fa-play"></i></div>
-										<div class="ai-video__label">Демо-запись</div>
-										<div class="ai-video__hint">leadqual_demo.mp4 · подключим после VPS</div>
-									</div>
-								</div>
-							</div>
+</div>
 						</div>
 					</div>
 				</details>
@@ -258,60 +668,256 @@
 					<summary>💬 AI Support &amp; Escalation — «Интеллектуальная техподдержка с передачей оператору»</summary>
 					<div class="ai-acc__body">
 						<p class="ai-text">
-							Telegram-триггер → сообщение и состояние пользователя пишутся в Postgres (user_states) → в режиме оператора
-							диалог сразу пересылается оператору → нативный Text Classifier (AI-нода n8n + LLM Chat Model) решает
-							simple / operator, с fallback «other» → простые вопросы закрывает локальный RAG-сервис (FastAPI + Qdrant),
-							сложные (оплаты, жалобы, недовольный клиент) переводят пользователя в режим оператора; оператору уходит алерт
-							с ID пользователя и текстом вопроса, а ответ доставляется обычным Reply на алерт; есть закрытие диалога
-							и сброс в режим бота.
+							<strong>Задача.</strong> Первая линия поддержки в Telegram: типовые вопросы закрывает RAG,
+							сложные уходят живому оператору.
+						</p>
+						<p class="ai-text">
+							<strong>Как работает.</strong> Пользователь пишет боту — сообщение и состояние диалога
+							сохраняются в Postgres (user_states), поэтому контекст не теряется между сообщениями.
+							AI-нода-классификатор относит вопрос к одному из типов: simple, operator или other
+							(запасной вариант). Простые вопросы закрывает локальный RAG-сервис (FastAPI + Qdrant):
+							он отвечает по базе знаний.
+						</p>
+						<p class="ai-text">
+							<strong>Результат.</strong> Оплаты, жалобы и недовольные клиенты переводятся в режим
+							оператора: пользователь видит, что его передали человеку, а оператору в Telegram приходит
+							алерт с ID пользователя и текстом вопроса. Ответ оператора — обычный Reply на алерт —
+							доставляется пользователю. Диалог можно закрыть и вернуть бота в обычный режим.
+							Поддержка не тонет в типовых вопросах, а сложные случаи не теряются.
 						</p>
 
 						<div class="ai-block">
-							<h4 class="ai-block__title">Ветки диалога</h4>
-							<div class="ai-pipeline">
-								<div class="ai-step"><div class="ai-step__title">Telegram Trigger</div><div class="ai-step__text">сообщение пользователя</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Register User</div><div class="ai-step__text">Postgres user_states</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step ai-step--accent"><div class="ai-step__title">Classify</div><div class="ai-step__text">simple / operator / other</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step ai-step--ok"><div class="ai-step__title">RAG Answer</div><div class="ai-step__text">FastAPI + Qdrant</div></div>
-								<div class="ai-step__arrow">→</div>
-								<div class="ai-step"><div class="ai-step__title">Send to User</div><div class="ai-step__text">ответ в Telegram</div></div>
-							</div>
+							<h4 class="ai-block__title">Схема воркфлоу</h4>
+																						<div class="wf-canvas" data-wf="3">
+	<div class="wf-canvas__bar">
+		<span class="wf-canvas__brand">n8n</span>
+		<span class="wf-canvas__title">AI Support &amp; Escalation</span>
+		<span class="wf-canvas__meta">20 узлов · 21 связь</span>
+		<div class="wf-canvas__zoom" aria-label="Zoom">
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="out" title="Уменьшить">−</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="reset" data-wf-zoom-val title="Сбросить масштаб">100%</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="in" title="Увеличить">+</button>
+		</div>
+	</div>
+	<div class="wf-canvas__scroll">
+		<svg class="wf-canvas__svg" viewBox="0 8 1160 548" role="img" aria-label="Схема воркфлоу AI Support &amp; Escalation в редакторе n8n">
+		<desc>Схема воркфлоу AI Support &amp; Escalation в редакторе n8n</desc>
+		<defs>
+		<pattern id="wf3-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.75"/></pattern>
+		<filter id="wf3-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+		</defs>
+		<rect x="0" y="0" width="1160" height="556" fill="#f8fafc"/>
+		<rect x="0" y="0" width="1160" height="556" fill="url(#wf3-dots)"/>
+		<g fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+		<path d="M 80.0 160.0 C 120.6 160.0, 117.4 160.0, 158.0 160.0"/>
+		<path d="M 210.0 154.0 C 250.6 154.0, 247.4 60.0, 288.0 60.0" stroke="#34d399"/>
+		<path d="M 210.0 166.0 C 250.6 166.0, 247.4 260.0, 288.0 260.0"/>
+		<path d="M 340.0 60.0 C 380.6 60.0, 377.4 60.0, 418.0 60.0"/>
+		<path d="M 470.0 54.0 C 510.6 54.0, 507.4 60.0, 548.0 60.0" stroke="#34d399"/>
+		<path d="M 470.0 66.0 C 510.6 66.0, 507.4 160.0, 548.0 160.0"/>
+		<path d="M 600.0 54.0 C 640.6 54.0, 637.4 60.0, 678.0 60.0" stroke="#34d399"/>
+		<path d="M 600.0 66.0 C 640.6 66.0, 637.4 160.0, 678.0 160.0"/>
+		<path d="M 730.0 60.0 C 770.6 60.0, 767.4 60.0, 808.0 60.0"/>
+		<path d="M 340.0 260.0 C 380.6 260.0, 377.4 260.0, 418.0 260.0"/>
+		<path d="M 470.0 254.0 C 781.0 254.0, 757.0 260.0, 1068.0 260.0" stroke="#34d399"/>
+		<path d="M 470.0 266.0 C 578.2 266.0, 569.8 360.0, 678.0 360.0"/>
+		<path d="M 730.0 352.0 C 770.6 352.0, 767.4 360.0, 808.0 360.0"/>
+		<path d="M 730.0 360.0 C 770.6 360.0, 767.4 460.0, 808.0 460.0"/>
+		<path d="M 730.0 368.0 C 770.6 368.0, 767.4 460.0, 808.0 460.0"/>
+		<path d="M 860.0 460.0 C 900.6 460.0, 897.4 460.0, 938.0 460.0"/>
+		<path d="M 990.0 460.0 C 1030.6 460.0, 1027.4 460.0, 1068.0 460.0"/>
+		<path d="M 860.0 360.0 C 900.6 360.0, 897.4 360.0, 938.0 360.0"/>
+		<path d="M 990.0 354.0 C 1030.6 354.0, 1027.4 360.0, 1068.0 360.0" stroke="#34d399"/>
+		<path d="M 990.0 366.0 C 1030.6 366.0, 1027.4 260.0, 1068.0 260.0"/>
+		<path d="M 704.0 440.0 V 386.0" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="8.2" font-weight="700" text-anchor="start" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">
+		<text x="216.0" y="148.0" fill="#059669">true</text>
+		<text x="216.0" y="178.0" fill="#64748b">false</text>
+		<text x="476.0" y="48.0" fill="#059669">true</text>
+		<text x="476.0" y="78.0" fill="#64748b">false</text>
+		<text x="606.0" y="48.0" fill="#059669">true</text>
+		<text x="606.0" y="78.0" fill="#64748b">false</text>
+		<text x="476.0" y="248.0" fill="#059669">true</text>
+		<text x="476.0" y="278.0" fill="#64748b">false</text>
+		<text x="743.0" y="339.0" fill="#64748b" font-size="7.4">simple</text>
+		<text x="743.0" y="361.0" fill="#64748b" font-size="7.4">operator</text>
+		<text x="743.0" y="383.0" fill="#64748b" font-size="7.4">other</text>
+		<text x="996.0" y="348.0" fill="#059669">true</text>
+		<text x="996.0" y="378.0" fill="#64748b">false</text>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif">
+		<g class="wf-svg-node" transform="translate(54.0 160.0)">
+		<title>Telegram Trigger — сообщение в бота</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram Trigger</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">message</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(184.0 160.0)">
+		<title>Is Operator — ответ оператора?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Is Operator</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(314.0 60.0)">
+		<title>Parse Reply — разбор ответа</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Parse Reply</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(314.0 260.0)">
+		<title>Register User — user_states в Postgres</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Register User</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(444.0 60.0)">
+		<title>Has Valid ID — ID пользователя найден?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Has Valid ID</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(444.0 260.0)">
+		<title>In Operator Mode — диалог у человека?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">In Operator Mode</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(574.0 160.0)">
+		<title>Reply Hint to Operator — подсказка оператору</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Reply Hint to</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Operator</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(574.0 60.0)">
+		<title>Is Close — команда закрытия?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Is Close</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(704.0 60.0)">
+		<title>Reset to Bot — вернуть бота</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Reset to Bot</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(704.0 160.0)">
+		<title>Reply to User — ответ пользователю</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Reply to User</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(704.0 360.0)">
+		<title>Classify — simple / operator / other</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><path d="M 0 -12 L 3 -3 L 12 0 L 3 3 L 0 12 L -3 3 L -12 0 L -3 -3 Z" fill="#7c3aed"/><circle cx="8" cy="-8" r="1.8" fill="#7c3aed"/><circle cx="-8" cy="7" r="1.4" fill="#7c3aed"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-8" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="8" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Classify</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(704.0 460.0)">
+		<title>Qubax Chat Model — модель классификатора</title>
+		<rect x="-20" y="-20" width="40" height="40" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.72)"><rect x="-9" y="-9" width="18" height="18" rx="4.5" fill="none" stroke="#7c3aed" stroke-width="1.9"/><circle r="2.8" fill="#7c3aed"/><path d="M 0 -9 V -13 M 0 9 V 13 M -9 0 H -13 M 9 0 H 13" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round"/></g>
+		<text x="0" y="32.0" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">Qubax Chat Model</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(834.0 60.0)">
+		<title>Notify Closed — уведомить о закрытии</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Notify Closed</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(834.0 360.0)">
+		<title>AI Response — RAG: FastAPI + Qdrant</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#2563eb" fill="none" stroke-width="1.9"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">AI Response</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">POST: 127.0.0.1:8000</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(834.0 460.0)">
+		<title>Set Operator State — state = operator</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Set Operator</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">State</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(964.0 360.0)">
+		<title>RAG Answered? — ответ найден?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RAG Answered?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(964.0 460.0)">
+		<title>User Transferred — уведомить пользователя</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">User Transferred</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1094.0 260.0)">
+		<title>Forward to Operator — переслать оператору</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Forward to</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Operator</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1094.0 360.0)">
+		<title>Send to User — ответ в Telegram</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Send to User</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1094.0 460.0)">
+		<title>Alert Operator — алерт: ID + вопрос</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Alert Operator</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		</g>
+		</svg>
+	</div>
+	<div class="wf-canvas__hint"><span class="wf-canvas__hint-desk">Наведите на узел — короткое пояснение</span><span class="wf-canvas__hint-mob">Прокрутите схему вбок →</span></div>
+</div>
 						</div>
 
-						<div class="ai-split ai-split--even ai-block">
-							<div>
-								<div class="ai-card">
+<div class="ai-block" style="margin-top: 0;">
+<div class="ai-card">
 									<div class="ai-card__title">Технологии</div>
 									<p class="ai-card__text">n8n · Telegram API · Postgres (user_states) · AI nodes (Text Classifier) · RAG (FastAPI + Qdrant) · human handoff</p>
-									<div class="ai-card__meta">Воркфлоу: AI Support &amp; Escalation</div>
-								</div>
-							</div>
-							<div>
-								<div class="ai-video">
-									<div>
-										<div class="ai-video__play"><i class="fas fa-play"></i></div>
-										<div class="ai-video__label">Демо-запись</div>
-										<div class="ai-video__hint">support_demo.mp4 · подключим после VPS</div>
-									</div>
-								</div>
-							</div>
+</div>
 						</div>
 					</div>
 				</details>
 
-				<div class="ai-block">
-					<div class="ai-callout">
-						<div class="ai-callout__icon">📄</div>
-						<div>
-							<p>Диаграмма строится из реального графа воркфлоу (JSON, экспортированный из n8n): узлы и связи — как в редакторе.
-							n8n-редактор и креды наружу не публикуются, секреты в JSON заменены плейсхолдерами.
-							Полный JSON каждого воркфлоу доступен для скачивания в демо.</p>
-						</div>
-					</div>
-				</div>
 			</section>
 		</div>
 	</div>

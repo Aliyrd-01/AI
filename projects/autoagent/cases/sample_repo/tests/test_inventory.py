@@ -1,8 +1,4 @@
-import os
-import sys
 import pytest
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from inventory import add_item, remove_item, stock_report
 from pricing import total_value
@@ -44,3 +40,9 @@ def test_total_value():
 def test_total_value_missing_price():
     with pytest.raises(ValueError):
         total_value({"a": 2, "b": 3}, {"a": 10.0})
+
+
+def test_stock_report():
+    stock = {"a": 2, "b": 3}
+    prices = {"a": 10.0, "b": 1.5}
+    assert stock_report(stock, prices) == {"total_qty": 5, "total_value": 24.5}

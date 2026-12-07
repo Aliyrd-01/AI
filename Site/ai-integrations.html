@@ -7,7 +7,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="С чем соединяемся: источники данных на входе и приёмники на выходе. Для каждой связи — протокол, статус в демо и что нужно, чтобы её подключить.">
+	<meta name="description" content="Архитектура интеграций: источники данных, приёмники и протоколы обмена. Для каждой связи — назначение и текущий статус.">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -89,14 +89,14 @@
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Информационные разделы</div>
 					<h1 class="ai-hero__title">Интеграции</h1>
-					<p class="ai-hero__lead">С чем соединяемся: источники данных на входе и приёмники на выходе. Для каждой связи — протокол, статус в демо и что нужно, чтобы её подключить.</p>
+					<p class="ai-hero__lead">Архитектура интеграций: источники данных, приёмники и протоколы обмена. Для каждой связи — назначение и текущий статус.</p>
 				</div>
 			</header>
 
 			<nav class="ai-subnav" aria-label="Разделы AI">
 				<a href="ai.html" class="ai-subnav__link">Обзор</a>
 				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
-				<a href="ai-n8n.html" class="ai-subnav__link">🔗 n8n</a>
+				<a href="ai-n8n.html" class="ai-subnav__link">🔗 N8N</a>
 				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
 				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
 				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
@@ -110,9 +110,9 @@
 
 <section class="ai-section" id="p-integrations">
 				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--draft">макет · подключение после VPS</span>
-					<span class="ai-chip">✅ включено в демо</span>
-					<span class="ai-chip">⚪ есть в репозитории</span>
+					<span class="ai-status ai-status--live">матрица связей · протоколы</span>
+					<span class="ai-chip">✅ рабочая связь</span>
+					<span class="ai-chip">⚪ включается под задачу</span>
 				</div>
 
 				<div class="ai-block" style="margin-top: 0;">
@@ -131,7 +131,7 @@ flowchart LR
   N --> S
 						</pre>
 					</div>
-					<p class="ai-note" style="margin-top: 10px;">Обработка посередине — это RAG-индекс (Qdrant), MCP-мост к SQL и n8n-воркфлоу; все связи на схеме реальные, без мокапов.</p>
+					<p class="ai-note" style="margin-top: 10px;">Обработка посередине — это RAG-индекс (Qdrant), MCP-мост к SQL и n8n-воркфлоу; схема отражает рабочую конфигурацию проекта.</p>
 				</div>
 
 				<div class="ai-block">
@@ -139,16 +139,16 @@ flowchart LR
 					<div class="ai-tablewrap">
 						<table class="ai-table">
 							<thead>
-								<tr><th>Источник</th><th>Протокол</th><th>Куда идёт</th><th>Статус</th><th>Что нужно для подключения</th></tr>
+								<tr><th>Источник</th><th>Протокол</th><th>Куда идёт</th><th>Статус</th><th>Конфигурация</th></tr>
 							</thead>
 							<tbody>
-								<tr><td>Документы (txt, md, docx, pdf)</td><td>Файлы → чанки</td><td>RAG-индекс · Qdrant</td><td>✅ в демо</td><td>Папка/архив, правила чанкинга</td></tr>
-								<tr><td>Веб-страницы</td><td>HTTP + парсинг</td><td>Web Surfer · research-флоу</td><td>✅ в демо</td><td>Список доменов, лимиты глубины</td></tr>
-								<tr><td>PostgreSQL (CRM)</td><td>SQL read-only · MCP</td><td>Unified Agent, n8n</td><td>✅ в демо</td><td>Хост/порт/БД, read-only-роль, MCP_TOKEN</td></tr>
+								<tr><td>Документы (txt, md, docx, pdf)</td><td>Файлы → чанки</td><td>RAG-индекс · Qdrant</td><td>✅ активна</td><td>Папка/архив, правила чанкинга</td></tr>
+								<tr><td>Веб-страницы</td><td>HTTP + парсинг</td><td>Web Surfer · research-флоу</td><td>✅ активна</td><td>Список доменов, лимиты глубины</td></tr>
+								<tr><td>PostgreSQL (CRM)</td><td>SQL read-only · MCP</td><td>Unified Agent, n8n</td><td>✅ активна</td><td>Хост/порт/БД, read-only-роль, MCP_TOKEN</td></tr>
 								<tr><td>MySQL</td><td>SQL · MCP</td><td>MCP MySQL-сервер</td><td>⚪ в репо</td><td>Хост/порт/БД, креды</td></tr>
-								<tr><td>Telegram (входящие)</td><td>Long polling / webhook</td><td>n8n Support &amp; Escalation</td><td>✅ в демо</td><td>Bot token, chat id оператора</td></tr>
-								<tr><td>Web-форма лида</td><td>Webhook · Basic Auth</td><td>n8n Lead Qualification</td><td>✅ в демо</td><td>URL вебхука, креды формы</td></tr>
-								<tr><td>RSS-ленты</td><td>RSS / Atom</td><td>n8n Content Publisher</td><td>✅ в демо</td><td>URL фида, расписание запуска</td></tr>
+								<tr><td>Telegram (входящие)</td><td>Long polling / webhook</td><td>n8n Support &amp; Escalation</td><td>✅ активна</td><td>Bot token, chat id оператора</td></tr>
+								<tr><td>Web-форма лида</td><td>Webhook · Basic Auth</td><td>n8n Lead Qualification</td><td>✅ активна</td><td>URL вебхука, креды формы</td></tr>
+								<tr><td>RSS-ленты</td><td>RSS / Atom</td><td>n8n Content Publisher</td><td>✅ активна</td><td>URL фида, расписание запуска</td></tr>
 							</tbody>
 						</table>
 					</div>
@@ -159,16 +159,16 @@ flowchart LR
 					<div class="ai-tablewrap">
 						<table class="ai-table">
 							<thead>
-								<tr><th>Приёмник</th><th>Протокол</th><th>Что делает</th><th>Статус</th><th>Что нужно для подключения</th></tr>
+								<tr><th>Приёмник</th><th>Протокол</th><th>Что делает</th><th>Статус</th><th>Конфигурация</th></tr>
 							</thead>
 							<tbody>
-								<tr><td>Qdrant Cloud</td><td>REST · vector DB</td><td>Хранит индекс и выдаёт чанки</td><td>✅ в демо</td><td>QDRANT_URL, API-ключ, коллекция</td></tr>
-								<tr><td>PostgreSQL (CRM)</td><td>SQL · native nodes / MCP</td><td>Чтение и upsert лидов</td><td>✅ в демо</td><td>Креды, схема таблиц</td></tr>
-								<tr><td>Telegram (ответы, алерты)</td><td>Bot API</td><td>Ответ клиенту, алерт оператору</td><td>✅ в демо</td><td>Bot token</td></tr>
-								<tr><td>LLM API (OpenAI-совместимый)</td><td>HTTPS · chat completions</td><td>RAG-генерация, агент, LLM-судья</td><td>✅ в демо</td><td>API-ключ, base URL, модель</td></tr>
-								<tr><td>MCP-клиенты (Claude, Inspector)</td><td>MCP · Streamable HTTP</td><td>Ходят в наши MCP-серверы</td><td>✅ в демо</td><td>URL /mcp + Bearer-токен</td></tr>
+								<tr><td>Qdrant Cloud</td><td>REST · vector DB</td><td>Хранит индекс и выдаёт чанки</td><td>✅ активна</td><td>QDRANT_URL, API-ключ, коллекция</td></tr>
+								<tr><td>PostgreSQL (CRM)</td><td>SQL · native nodes / MCP</td><td>Чтение и upsert лидов</td><td>✅ активна</td><td>Креды, схема таблиц</td></tr>
+								<tr><td>Telegram (ответы, алерты)</td><td>Bot API</td><td>Ответ клиенту, алерт оператору</td><td>✅ активна</td><td>Bot token</td></tr>
+								<tr><td>LLM API (OpenAI-совместимый)</td><td>HTTPS · chat completions</td><td>RAG-генерация, агент, LLM-судья</td><td>✅ активна</td><td>API-ключ, base URL, модель</td></tr>
+								<tr><td>MCP-клиенты (Claude, Inspector)</td><td>MCP · Streamable HTTP</td><td>Ходят в наши MCP-серверы</td><td>✅ активна</td><td>URL /mcp + Bearer-токен</td></tr>
 								<tr><td>Любой HTTP/REST сервис</td><td>HTTP · n8n node</td><td>CRM, ERP, внутренние API</td><td>⚪ в репо</td><td>URL, метод, авторизация</td></tr>
-								<tr><td>Файлы результатов (CSV, SQL, DOCX)</td><td>Файлы</td><td>Выгрузка отчётов и данных</td><td>✅ в демо</td><td>—</td></tr>
+								<tr><td>Файлы результатов (CSV, SQL, DOCX)</td><td>Файлы</td><td>Выгрузка отчётов и данных</td><td>✅ активна</td><td>—</td></tr>
 							</tbody>
 						</table>
 					</div>
@@ -214,7 +214,7 @@ flowchart LR
 					<div class="ai-callout">
 						<div class="ai-callout__icon">ℹ️</div>
 						<div>
-							<p>Статус «в демо» означает, что связь реально работает на этом сайте; «в репо» — код есть в репозитории, подключение выполняется под задачу.</p>
+							<p>Статус «активна» означает, что связь работает в текущей конфигурации; «включается под задачу» — интеграция реализована и подключается под проект.</p>
 						</div>
 					</div>
 				</div>

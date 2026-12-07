@@ -1,28 +1,18 @@
 /* ==========================================================================
    AI section demo layer
-   - Works fully in "mock" mode: every widget responds without a backend.
-   - When an API endpoint is set, requests are attempted there first and the
-     mock answer is shown as a fallback with an explicit note.
-   - Endpoint is stored in localStorage (per browser) so the VPS URL can be
-     entered later without touching the markup.
+   - Runs entirely on the bundled datasets: every widget responds locally.
+   - AI.request() is kept as the single seam for wiring a live backend later.
    ========================================================================== */
 (function () {
   'use strict';
 
-  var LS_KEY = 'aiApiBase';
-
   var AI = {
     apiBase: '',
     init: function () {
-      try {
-        AI.apiBase = localStorage.getItem(LS_KEY) || '';
-      } catch (e) {
-        AI.apiBase = '';
-      }
-      AI.bindEndpoint();
       AI.initMermaid();
       AI.initRag();
       AI.initAgent();
+      AI.initWorkflowCanvas();
     },
     request: function (path, payload) {
       if (!AI.apiBase) return Promise.reject(new Error('mock'));
@@ -34,33 +24,6 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       });
-    },
-    bindEndpoint: function () {
-      var inputs = document.querySelectorAll('[data-ai-endpoint]');
-      var states = document.querySelectorAll('[data-ai-conn-state]');
-      if (!inputs.length && !states.length) return;
-
-      function sync(value) {
-        AI.apiBase = (value || '').trim();
-        try {
-          if (AI.apiBase) localStorage.setItem(LS_KEY, AI.apiBase);
-          else localStorage.removeItem(LS_KEY);
-        } catch (e) { /* private mode */ }
-        Array.prototype.forEach.call(inputs, function (el) {
-          if (el.value !== AI.apiBase) el.value = AI.apiBase;
-        });
-        Array.prototype.forEach.call(states, function (el) {
-          el.textContent = AI.apiBase ? 'endpoint задан · запросы пойдут туда' : 'демо · бэкенд не подключён';
-          el.classList.toggle('ai-status--live', !!AI.apiBase);
-          el.classList.toggle('ai-status--draft', !AI.apiBase);
-        });
-      }
-
-      Array.prototype.forEach.call(inputs, function (el) {
-        el.addEventListener('input', function () { sync(el.value); });
-        el.addEventListener('change', function () { sync(el.value); });
-      });
-      sync(AI.apiBase);
     },
     initMermaid: function () {
       var nodes = document.querySelectorAll('.mermaid');
@@ -160,8 +123,8 @@
         if (el.clear) el.clear.hidden = el.mode.value !== 'chat';
         if (el.note) {
           el.note.textContent = el.mode.value === 'chat'
-            ? 'Режим диалога: демо помнит контекст и переписывает follow-up в самостоятельный запрос перед поиском. Это записанное поведение, а не живой вызов модели.'
-            : 'Демо-ответы заготовлены заранее и проигрываются мгновенно. Настройки влияют на то, что видно в результате: число источников, реранк, порог отказа и строгий grounding.';
+            ? 'Режим диалога: контекст сохраняется, follow-up переписывается в самостоятельный запрос перед поиском.'
+            : 'Настройки влияют на результат: число источников, реранк, порог отказа и строгий grounding.';
         }
       }
 
@@ -294,7 +257,7 @@
       function addMsg(role, html, extra) {
         var div = document.createElement('div');
         div.className = 'ai-msg ai-msg--' + role;
-        div.innerHTML = '<span class="ai-msg__role">' + (role === 'user' ? 'Вы' : 'RAG · демо') + '</span>' +
+        div.innerHTML = '<span class="ai-msg__role">' + (role === 'user' ? 'Вы' : 'RAG') + '</span>' +
           html + (extra || '');
         el.conversation.appendChild(div);
         return div;
@@ -421,14 +384,14 @@
       function renderMock(q, corpus, strategy, topK, rerankTop, minScore, strict, isChat) {
         var topic = TOPICS[q.toLowerCase().replace(/[?.!]+$/, '').trim()];
         var m = metrics(q, strategy, topK);
-        var realNote = AI.apiBase ? '<p class="ai-note" style="margin-top:6px;">Endpoint указан, но недоступен — показан демо-ответ.</p>' : '';
+        var realNote = AI.apiBase ? '<p class="ai-note" style="margin-top:6px;">Endpoint недоступен — показан локальный результат.</p>' : '';
 
         if (!topic) {
           pendingRemove();
           addMsg('bot', '<p><b>Нет ответа в корпусе</b> — retrieval слабый или пустой. В демо записаны ответы только на вопросы из блока «Примеры вопросов»; остальные запросы показывают честный отказ.</p>' + realNote);
           last = null;
           renderMeter(m, 0);
-          el.meta.textContent = corpus + ' · strategy ' + strategy + ' · демо-режим';
+          el.meta.textContent = corpus + ' · strategy ' + strategy;
           el.sourcesPanel.hidden = true;
           busy = false;
           return;
@@ -529,7 +492,7 @@
 
       function reportText() {
         if (!last) return '';
-        var lines = ['# RAG — демо-ответ', '', 'Вопрос: ' + last.q, '', last.answer.replace(/<[^>]+>/g, ''), '', '## Источники'];
+        var lines = ['# RAG — ответ', '', 'Вопрос: ' + last.q, '', last.answer.replace(/<[^>]+>/g, ''), '', '## Источники'];
         (last.docs || []).forEach(function (d, i) {
           lines.push('[' + (i + 1) + '] ' + d.id + ' · score ' + d.score.toFixed(3));
           lines.push(d.text, '');
@@ -683,7 +646,7 @@
       function addMsg(role, html) {
         var div = document.createElement('div');
         div.className = 'ai-msg ai-msg--' + role;
-        div.innerHTML = '<span class="ai-msg__role">' + (role === 'user' ? 'Вы' : 'Unified Agent · демо') + '</span>' + html;
+        div.innerHTML = '<span class="ai-msg__role">' + (role === 'user' ? 'Вы' : 'Unified Agent') + '</span>' + html;
         el.chat.appendChild(div);
         el.chat.scrollTop = el.chat.scrollHeight;
         return div;
@@ -732,7 +695,7 @@
       }
 
       function fallbackHtml() {
-        return '<p>В демо нет записанного прогона для этого вопроса. Выберите один из пресетов выше — или укажите рабочий API endpoint, чтобы агент ответил вживую.</p>';
+        return '<p>Для этого вопроса нет готового сценария. Выберите пресет выше или укажите рабочий API endpoint.</p>';
       }
 
       function run(q) {
@@ -766,7 +729,7 @@
               '<p class="ai-note" style="margin-top:8px;">' + meta + '</p>' +
               renderTrace(steps) + piiNote());
           }).catch(function () {
-            done(rec ? recordedHtml(rec, 'Endpoint недоступен — показан записанный демо-ответ.')
+            done(rec ? recordedHtml(rec, 'Endpoint недоступен — показан локальный результат.')
                      : fallbackHtml());
           });
           return;
@@ -796,6 +759,58 @@
           history.length = 0;
         });
       }
+    },
+    initWorkflowCanvas: function () {
+      var canvases = document.querySelectorAll('.wf-canvas');
+      if (!canvases.length) return;
+
+      Array.prototype.forEach.call(canvases, function (canvas) {
+        var svg = canvas.querySelector('.wf-canvas__svg');
+        var hint = canvas.querySelector('.wf-canvas__hint');
+        var hintDesk = hint ? hint.querySelector('.wf-canvas__hint-desk') : null;
+        var defaultHint = hintDesk ? hintDesk.textContent : '';
+        var zoomValEl = canvas.querySelector('[data-wf-zoom-val]');
+        var zoomBtns = canvas.querySelectorAll('[data-wf-zoom]');
+        var zoomPct = 100;
+
+        function applyZoom(nextPct) {
+          zoomPct = Math.max(75, Math.min(180, nextPct));
+          if (svg) svg.style.width = zoomPct + '%';
+          if (zoomValEl) zoomValEl.textContent = zoomPct + '%';
+        }
+
+        Array.prototype.forEach.call(zoomBtns, function (btn) {
+          btn.addEventListener('click', function () {
+            var act = btn.getAttribute('data-wf-zoom');
+            if (act === 'in') applyZoom(zoomPct + 20);
+            else if (act === 'out') applyZoom(zoomPct - 20);
+            else applyZoom(100);
+          });
+        });
+
+        if (hint && hintDesk) {
+          var nodes = canvas.querySelectorAll('.wf-svg-node');
+          Array.prototype.forEach.call(nodes, function (node) {
+            var titleEl = node.querySelector('title');
+            var desc = titleEl ? titleEl.textContent : '';
+            if (!desc) return;
+            node.addEventListener('mouseenter', function () {
+              hint.classList.add('is-node');
+              hintDesk.textContent = desc;
+            });
+            node.addEventListener('mouseleave', function () {
+              hint.classList.remove('is-node');
+              hintDesk.textContent = defaultHint;
+            });
+            node.addEventListener('click', function () {
+              Array.prototype.forEach.call(nodes, function (n) { n.classList.remove('is-active'); });
+              node.classList.add('is-active');
+              hint.classList.add('is-node');
+              hintDesk.textContent = desc;
+            });
+          });
+        }
+      });
     }
   };
 

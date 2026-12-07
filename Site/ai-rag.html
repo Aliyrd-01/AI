@@ -7,7 +7,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Dense + sparse (RRF) → реранкинг → LLM с цитатами. Настройки retrieval, поле вопроса, примеры, источники, trace и зафиксированные метрики.">
+	<meta name="description" content="Гибридный поиск dense + sparse с RRF, CrossEncoder-реранкинг и генерация с цитатами. Параметры retrieval, разбор источников и trace доступны в интерфейсе; качество подтверждено мет">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -89,14 +89,14 @@
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · RAG</div>
 					<h1 class="ai-hero__title">RAG — Production Demo</h1>
-					<p class="ai-hero__lead">Dense + sparse (RRF) → реранкинг → LLM с цитатами. Настройки retrieval, поле вопроса, примеры, источники, trace и зафиксированные метрики.</p>
+					<p class="ai-hero__lead">Гибридный поиск dense + sparse с RRF, CrossEncoder-реранкинг и генерация с цитатами. Параметры retrieval, разбор источников и trace доступны в интерфейсе; качество подтверждено метриками на eval-наборе.</p>
 				</div>
 			</header>
 
 			<nav class="ai-subnav" aria-label="Разделы AI">
 				<a href="ai.html" class="ai-subnav__link">Обзор</a>
 				<a href="ai-rag.html" class="ai-subnav__link is-active">🔎 RAG</a>
-				<a href="ai-n8n.html" class="ai-subnav__link">🔗 n8n</a>
+				<a href="ai-n8n.html" class="ai-subnav__link">🔗 N8N</a>
 				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
 				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
 				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
@@ -113,7 +113,7 @@
 					<aside class="ai-panel ai-panel--sticky">
 						<div class="ai-panel__title">
 							<span>Настройки retrieval</span>
-							<span class="ai-status ai-status--draft">демо</span>
+							<span class="ai-status ai-status--live">production demo</span>
 						</div>
 
 						<label class="ai-field" for="ragMode">
@@ -184,32 +184,9 @@
 						<button class="ai-btn ai-btn--outline ai-btn--sm ai-btn--block" id="ragChatClear" type="button" hidden style="margin-top: 12px;">
 							<i class="fas fa-rotate-left"></i> Очистить диалог
 						</button>
-
-						<hr class="ai-panel__divider">
-
-						<div class="ai-panel__title" style="margin-bottom: 10px;">Подключение</div>
-						<label class="ai-field" for="aiEndpointRag">
-							<span class="ai-field__label">API endpoint</span>
-							<input class="ai-input" id="aiEndpointRag" data-ai-endpoint placeholder="https://api.example.com" autocomplete="off">
-							<span class="ai-field__hint">Пусто = демо-режим. После VPS укажите URL — страница начнёт слать запросы туда.</span>
-						</label>
-						<div class="ai-chips">
-							<span class="ai-status ai-status--draft" data-ai-conn-state>демо · бэкенд не подключён</span>
-						</div>
 					</aside>
 
 					<div class="ai-out">
-						<div class="ai-callout ai-callout--info">
-							<div class="ai-callout__icon">🧪</div>
-							<div>
-								<p><strong>Качество проверяется, а не обещается — RAGAS.</strong>
-									Faithfulness и answer relevancy считаются RAGAS на наборе вопросов MS MARCO;
-									судья — LLM, независимый от отвечающей модели. Каждая цитата [n] сверяется
-									с реально извлечённым чанком. Метрики и баз-линия зафиксированы, поэтому
-									деградацию после доработок видно сразу.</p>
-							</div>
-						</div>
-
 						<div class="ai-block" style="margin-top: 0;">
 							<h3 class="ai-block__title">Вопрос</h3>
 							<form class="ai-form-row" id="ragForm">
@@ -225,7 +202,7 @@
 							<div class="ai-panel">
 								<div class="ai-panel__title">
 									<span>Ответ</span>
-									<span class="ai-status ai-status--draft">демо-прогон</span>
+									<span class="ai-status ai-status--live">готово</span>
 								</div>
 								<div id="ragConversation"></div>
 								<div class="ai-meter" id="ragMeter" style="margin-top: 14px;"></div>
@@ -333,22 +310,6 @@
 						</div>
 					</div>
 				</div>
-
-				<div class="ai-block">
-					<div class="ai-callout ai-callout--info">
-						<div class="ai-callout__icon">🧪</div>
-						<div>
-							<p><strong>Качество проверяется, а не обещается — RAGAS.</strong>
-								На этой странице работает система, которая прошла автоматическую оценку качества:
-								<strong>faithfulness</strong> (ответ опирается на найденные документы, а не на фантазии модели)
-								и <strong>answer relevancy</strong> (ответ отвечает именно на заданный вопрос) считаются RAGAS
-								на наборе вопросов MS MARCO; судья — LLM, независимый от отвечающей модели.
-								Дополнительно проверяется, что каждая цитата [n] ссылается на реально извлечённый чанк.
-								Метрики и баз-линия зафиксированы, поэтому деградацию после доработок видно сразу.</p>
-						</div>
-					</div>
-				</div>
-
 				<div class="ai-block">
 					<h3 class="ai-block__title">Метрики генерации</h3>
 					<div class="ai-metrics">
@@ -516,7 +477,7 @@
 						</div>
 						<div class="ai-card">
 							<div class="ai-card__title"><i class="fas fa-ban text-danger"></i> Честный отказ</div>
-							<p class="ai-card__text"><strong>«Отказано:»</strong> — ответ не опирается на найденные документы, ни одной валидной цитаты. Черновик без подтверждения скрывается строгим grounding.</p>
+							<p class="ai-card__text"><strong>«Отказано:»</strong> — ответ не опирается на найденные документы, ни одной валидной цитаты. Неподтверждённый ответ скрывается строгим grounding.</p>
 						</div>
 						<div class="ai-card">
 							<div class="ai-card__title"><i class="fas fa-triangle-exclamation text-warning"></i> Слабый retrieval</div>
@@ -535,24 +496,6 @@
 							<p class="ai-card__text">LangSmith — distributed tracing (<code>LANGCHAIN_TRACING_V2</code>). Фидбек 👍/👎 по каждому ответу и экспорт ответа в <code>.md</code>.</p>
 						</div>
 					</div>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Примеры вопросов</h3>
-					<div class="ai-chips">
-						<span class="ai-chip">what causes inflation</span>
-						<span class="ai-chip">how do solar panels work</span>
-						<span class="ai-chip">what do elevated liver enzymes mean</span>
-						<span class="ai-chip">how does a bill become law in the united states</span>
-						<span class="ai-chip">is autoimmune hepatitis a bile acid synthesis disorder</span>
-						<span class="ai-chip">what causes hiccups</span>
-						<span class="ai-chip">how much water should you drink a day</span>
-						<span class="ai-chip">how long does it take to boil an egg</span>
-						<span class="ai-chip">what is the tallest mountain in the world</span>
-					</div>
-					<p class="ai-text" style="margin-top: 12px; font-size: 0.8rem;">
-						Вопросы к базе знаний — на английском: корпус MS MARCO англоязычный.
-					</p>
 				</div>
 			</section>
 		</div>

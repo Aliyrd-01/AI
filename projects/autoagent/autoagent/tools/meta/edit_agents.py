@@ -185,7 +185,7 @@ def create_agent(agent_name: str, agent_description: str, agent_tools: list[str]
         format_keys_values = []
         for fk in format_keys:
             format_keys_values.append(f"{fk}=context_variables.get('{fk}', '')")
-        format_keys_values_str = "REDACTED_KEY".join(format_keys_values)
+        format_keys_values_str = ", ".join(format_keys_values)
         instructions_str = f"""\
 def instructions(context_variables):
         return {repr(agent_instructions)}.format({format_keys_values_str})
@@ -268,7 +268,7 @@ def create_orchestrator_agent(agent_name: str, agent_description: str, sub_agent
         format_keys_values = []
         for fk in format_keys:
             format_keys_values.append(f"{fk}=context_variables.get('{fk}', '')")
-        format_keys_values_str = "REDACTED_KEY".join(format_keys_values)
+        format_keys_values_str = ", ".join(format_keys_values)
         instructions_str = f"""\
 def instructions(context_variables):
         return {repr(agent_instructions)}.format({format_keys_values_str})

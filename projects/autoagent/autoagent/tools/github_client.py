@@ -3,7 +3,6 @@ import requests
 import json
 from typing import Optional, Dict, List
 import time
-import concurrent.futures
 class GitHubClient:
     """GitHub operation client"""
     

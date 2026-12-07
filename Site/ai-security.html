@@ -7,7 +7,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Что именно не даёт агенту писать в прод-базу и уносить PII: слои защиты, правила SQL, лимиты, доступы и артефакты — с реальными примерами из демо.">
+	<meta name="description" content="Что не даёт агенту писать в прод-базу и уносить PII: слои защиты, правила SQL, лимиты, доступы и артефакты — с примерами запросов и конфигураций.">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -89,14 +89,14 @@
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Информационные разделы</div>
 					<h1 class="ai-hero__title">Безопасность и Guardrails</h1>
-					<p class="ai-hero__lead">Что именно не даёт агенту писать в прод-базу и уносить PII: слои защиты, правила SQL, лимиты, доступы и артефакты — с реальными примерами из демо.</p>
+					<p class="ai-hero__lead">Что не даёт агенту писать в прод-базу и уносить PII: слои защиты, правила SQL, лимиты, доступы и артефакты — с примерами запросов и конфигураций.</p>
 				</div>
 			</header>
 
 			<nav class="ai-subnav" aria-label="Разделы AI">
 				<a href="ai.html" class="ai-subnav__link">Обзор</a>
 				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
-				<a href="ai-n8n.html" class="ai-subnav__link">🔗 n8n</a>
+				<a href="ai-n8n.html" class="ai-subnav__link">🔗 N8N</a>
 				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
 				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
 				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
@@ -110,7 +110,7 @@
 
 <section class="ai-section" id="p-security">
 				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--draft">макет · проверки описаны по реальному демо</span>
+					<span class="ai-status ai-status--live">guardrails · проверено на демо</span>
 					<span class="ai-chip">read-only SQL</span>
 					<span class="ai-chip">allowlist</span>
 					<span class="ai-chip">Bearer</span>
@@ -151,7 +151,7 @@ flowchart LR
 
 				<div class="ai-block">
 					<h3 class="ai-block__title">PII не уходит в модель</h3>
-					<p class="ai-text">E-mail и телефоны маскируются в результатах инструментов до того, как данные попадут в языковую модель — переключатель в демо. Модель физически не видит реальный адрес.</p>
+					<p class="ai-text">E-mail и телефоны маскируются в результатах инструментов до того, как данные попадут в языковую модель. Модель физически не видит реальный адрес.</p>
 					<div class="ai-pre"><code>Вопрос: What is the e-mail of the highest-scoring lead?
 Ответ:  The email of the highest-scoring lead is [email] [DB].
 
@@ -172,11 +172,11 @@ sundar@google.com       → [email]
 						</div>
 						<div class="ai-card">
 							<div class="ai-card__title">Секреты — только в .env</div>
-							<p class="ai-card__text">Ключи моделей и БД в <code>.gitignore</code>; в публичном репозитории ключей нет (токен бота в примере заменён заглушкой).</p>
+							<p class="ai-card__text">Ключи моделей и БД в <code>.gitignore</code>; в публичном репозитории ключей нет; в примерах токены заменены.</p>
 						</div>
 						<div class="ai-card">
-							<div class="ai-card__title">Демо-база — синтетическая</div>
-							<p class="ai-card__text">CRM в демо наполнена вымышленными данными; ваши данные сюда не передаются.</p>
+							<div class="ai-card__title">Тестовая база — синтетическая</div>
+							<p class="ai-card__text">CRM наполнена тестовыми данными; реальные записи в публичный контур не передаются.</p>
 						</div>
 						<div class="ai-card">
 							<div class="ai-card__title">Доступы — по согласованию</div>

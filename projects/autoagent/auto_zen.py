@@ -120,14 +120,9 @@ def read_file(path: str) -> str:
         return f.read()
 
 def strip_code_fences(text: str) -> str:
-    """Убирает обёртку ```python ... ``` если LLM вернул код в фенсе."""
-    t = text.strip()
-    if t.startswith("```"):
-        # убираем первую строку (```python)
-        t = t.split("\n", 1)[1] if "\n" in t else t
-    if t.endswith("```"):
-        t = t.rsplit("```", 1)[0]
-    return t.strip()
+    """Убирает markdown-фенсы из ответа LLM — и обёртку, и блоки внутри текста."""
+    lines = [ln for ln in text.strip().splitlines() if not ln.strip().startswith("```")]
+    return "\n".join(lines).strip()
 
 def validate_python(code_str: str):
     """Возвращает текст ошибки или None, если код валиден."""

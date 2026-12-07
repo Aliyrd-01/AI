@@ -192,12 +192,8 @@ def read_file(path: str) -> str:
         return f.read()
 
 def strip_code_fences(text: str) -> str:
-    t = text.strip()
-    if t.startswith("```"):
-        t = t.split("\n", 1)[1] if "\n" in t else t
-    if t.endswith("```"):
-        t = t.rsplit("```", 1)[0]
-    return t.strip()
+    lines = [ln for ln in text.strip().splitlines() if not ln.strip().startswith("```")]
+    return "\n".join(lines).strip()
 
 def validate_python(code_str: str):
     import py_compile, tempfile

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>N8N — Production Workflows — AI · Alexander Sirotenko</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Three production workflows on n8n: an autonomous newsroom, B2B lead qualification and Telegram support with human handoff. Real schemas, pipeline design and the stack.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Alexander Sirotenko</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index.html"     class="site-nav__link">Home</a></li>
+				<li><a href="portfolio.html" class="site-nav__link">Portfolio</a></li>
+				<li><a href="resume.html"    class="site-nav__link">Resume</a></li>
+				<li><a href="docs.html"      class="site-nav__link">Documentation</a></li>
+				<li><a href="ai.html"        class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-n8n-en.html" class="lang-btn active">EN</a>
+					<a href="ai-n8n.html"    class="lang-btn">RU</a>
+					<a href="ai-n8n-ua.html" class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Toggle menu">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · N8N</div>
+					<h1 class="ai-hero__title">N8N — Production Workflows</h1>
+					<p class="ai-hero__lead">Three production workflows that run every day: an autonomous newsroom, B2B lead qualification, and Telegram support with human handoff. Below are the real n8n schemas: nodes, branches, A/B tests and LLM cost control.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="AI sections">
+				<a href="ai.html" class="ai-subnav__link">Overview</a>
+				<a href="ai-rag.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n.html" class="ai-subnav__link is-active">🔗 N8N</a>
+				<a href="ai-agents.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects.html" class="ai-subnav__link">🧩 Projects</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations.html" class="ai-subnav__link">🔌 Integrations</a>
+				<a href="ai-security.html" class="ai-subnav__link">🔐 Security</a>
+				<a href="ai-testing.html" class="ai-subnav__link">🧪 Testing</a>
+			</nav>
+
+<section class="ai-section" id="p-n8n">
+
+				<div class="ai-grid ai-grid--3" style="margin-bottom: 20px;">
+					<div class="ai-card ai-card--soft">
+						<div class="ai-card__title">📰 Automated AI Content Publisher</div>
+						<p class="ai-card__text">Autonomous newsroom: 7 RSS feeds → dedup → LLM → Telegram.</p>
+						<div class="ai-card__meta">26 nodes · 27 connections</div>
+					</div>
+					<div class="ai-card ai-card--soft">
+						<div class="ai-card__title">🎯 Lead Qualification &amp; Scoring</div>
+						<p class="ai-card__text">B2B lead qualification with A/B prompt testing and CRM write-back.</p>
+						<div class="ai-card__meta">22 nodes · 23 connections</div>
+					</div>
+					<div class="ai-card ai-card--soft">
+						<div class="ai-card__title">💬 AI Support &amp; Escalation</div>
+						<p class="ai-card__text">AI support desk with escalation to a human operator.</p>
+						<div class="ai-card__meta">20 nodes · 21 connections</div>
+					</div>
+				</div>
+
+				<details class="ai-acc" open>
+					<summary>📰 Automated AI Content Publisher — “Autonomous newsroom”</summary>
+					<div class="ai-acc__body">
+						<p class="ai-text">
+							<strong>Goal.</strong> An autonomous newsroom: the bot collects news from seven RSS feeds and publishes it to Telegram — with no human in the loop.
+						</p>
+						<p class="ai-text">
+							<strong>How it works.</strong> Fresh items are pulled from Forklog, Habr (general feed and AI section), TechCrunch AI, MIT Technology Review, Decoder and DailyAI. Duplicates are filtered in two passes: by links within the batch and by publication history — titles are compared for similarity, and the registry of published posts lives in the workflow's staticData. Text and cover image are extracted from every article (enclosure, media:content or og:image; if there is no image, one is picked via image search). Then the topic is detected — crypto or AI — and anything outside the channel's interests is dropped.
+						</p>
+						<p class="ai-text">
+							<strong>Result.</strong> The material goes to an LLM: the model translates it and compresses it into strict JSON — importance, relevance, headline, 3–4 sentences, takeaway and tags. Temperature 0.2 keeps the response format stable. The JSON is turned into an HTML post, the relevance threshold (relevance_score) is checked, and the post is published to Telegram — with or without a photo. The cost of every model call (usage → $) is written to llm_usage.
+						</p>
+
+						<div class="ai-block">
+							<h4 class="ai-block__title">Workflow schema</h4>
+																						<div class="wf-canvas">
+	<div class="wf-canvas__bar">
+		<span class="wf-canvas__brand">n8n</span>
+		<span class="wf-canvas__title">Automated AI Content Publisher</span>
+		<span class="wf-canvas__meta">26 nodes · 27 connections</span>
+		<div class="wf-canvas__zoom" aria-label="Zoom">
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="out" title="Zoom out">−</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="reset" data-wf-zoom-val title="Reset zoom">100%</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="in" title="Zoom in">+</button>
+		</div>
+	</div>
+	<div class="wf-canvas__scroll">
+		<svg class="wf-canvas__svg" viewBox="0 8 1405 482" role="img" aria-label="Automated AI Content Publisher workflow graph in the n8n editor">
+		<desc>Automated AI Content Publisher workflow graph in the n8n editor</desc>
+		<defs>
+		<pattern id="wf1-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.75"/></pattern>
+		<filter id="wf1-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+		</defs>
+		<rect x="0" y="0" width="1405" height="500" fill="#f8fafc"/>
+		<rect x="0" y="0" width="1405" height="500" fill="url(#wf1-dots)"/>
+		<g fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+		<path d="M 80.0 58.0 C 151.8 58.0, 146.2 226.0, 218.0 226.0"/>
+		<path d="M 170.0 114.0 C 195.0 114.0, 193.0 226.0, 218.0 226.0"/>
+		<path d="M 80.0 170.0 C 151.8 170.0, 146.2 226.0, 218.0 226.0"/>
+		<path d="M 170.0 226.0 C 195.0 226.0, 193.0 226.0, 218.0 226.0"/>
+		<path d="M 80.0 282.0 C 151.8 282.0, 146.2 226.0, 218.0 226.0"/>
+		<path d="M 170.0 338.0 C 195.0 338.0, 193.0 226.0, 218.0 226.0"/>
+		<path d="M 80.0 394.0 C 151.8 394.0, 146.2 226.0, 218.0 226.0"/>
+		<path d="M 270.0 226.0 C 294.0 226.0, 270.0 134.0, 294.0 134.0"/>
+		<path d="M 346.0 134.0 C 370.0 134.0, 346.0 232.0, 370.0 232.0"/>
+		<path d="M 422.0 232.0 C 446.0 232.0, 422.0 134.0, 446.0 134.0"/>
+		<path d="M 498.0 134.0 C 522.0 134.0, 498.0 232.0, 522.0 232.0"/>
+		<path d="M 574.0 232.0 C 598.0 232.0, 576.0 166.0, 600.0 166.0"/>
+		<path d="M 652.0 166.0 C 676.0 166.0, 666.0 134.0, 690.0 134.0"/>
+		<path d="M 652.0 166.0 C 676.0 166.0, 666.0 282.0, 690.0 282.0"/>
+		<path d="M 742.0 276.0 C 766.0 276.0, 750.0 66.0, 774.0 66.0" stroke="#34d399"/>
+		<path d="M 742.0 288.0 C 766.0 288.0, 750.0 340.0, 774.0 340.0"/>
+		<path d="M 826.0 66.0 C 850.0 66.0, 824.0 108.0, 848.0 108.0"/>
+		<path d="M 900.0 102.0 C 924.0 102.0, 890.0 198.0, 914.0 198.0" stroke="#34d399"/>
+		<path d="M 966.0 198.0 C 990.0 198.0, 956.0 286.0, 980.0 286.0"/>
+		<path d="M 826.0 340.0 C 906.1 340.0, 899.9 286.0, 980.0 286.0"/>
+		<path d="M 1032.0 280.0 C 1056.0 280.0, 1018.0 408.0, 1042.0 408.0" stroke="#34d399"/>
+		<path d="M 1032.0 292.0 C 1104.8 292.0, 1099.2 224.0, 1172.0 224.0"/>
+		<path d="M 1094.0 408.0 C 1118.0 408.0, 1084.0 322.0, 1108.0 322.0"/>
+		<path d="M 1160.0 322.0 C 1184.0 322.0, 1148.0 224.0, 1172.0 224.0"/>
+		<path d="M 1224.0 218.0 C 1248.0 218.0, 1226.0 102.0, 1250.0 102.0" stroke="#34d399"/>
+		<path d="M 1224.0 230.0 C 1248.0 230.0, 1226.0 338.0, 1250.0 338.0"/>
+		<path d="M 1302.0 108.0 C 1326.0 108.0, 1302.0 186.0, 1326.0 186.0" stroke="#f87171" stroke-dasharray="4 3"/>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="8.2" font-weight="700" text-anchor="start" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">
+		<text x="748.0" y="270.0" fill="#059669">true</text>
+		<text x="748.0" y="300.0" fill="#64748b">false</text>
+		<text x="906.0" y="96.0" fill="#059669">true</text>
+		<text x="1038.0" y="274.0" fill="#059669">true</text>
+		<text x="1038.0" y="304.0" fill="#64748b">false</text>
+		<text x="1230.0" y="212.0" fill="#059669">true</text>
+		<text x="1230.0" y="242.0" fill="#64748b">false</text>
+		<text x="1308.0" y="120.0" fill="#dc2626">error</text>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif">
+		<g class="wf-svg-node" transform="translate(54.0 58.0)">
+		<title>RSS Feed Decoder — trigger: new Decoder article</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Feed Decoder</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(144.0 114.0)">
+		<title>RSS Forklog — trigger: new Forklog article</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Forklog</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(54.0 170.0)">
+		<title>RSS Habr — trigger: Habr main feed</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Habr</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(144.0 226.0)">
+		<title>RSS TechCrunch AI — trigger: new TechCrunch AI article</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS TechCrunch AI</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(54.0 282.0)">
+		<title>RSS Feed technologyreview — trigger: MIT Technology Review</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Feed</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">technologyreview</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(144.0 338.0)">
+		<title>RSS Feed habr/artificial_intelligence — trigger: Habr AI section</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="8.0" font-weight="600" fill="#1e293b">RSS Feed</text>
+		<text x="0" y="48.2" text-anchor="middle" font-size="8.0" font-weight="600" fill="#1e293b">habr/artificial_intelligence</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(54.0 394.0)">
+		<title>RSS Feed DailyAI — trigger: new DailyAI article</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/><g transform="scale(0.84)"><g stroke="#ea580c" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M -12 3 A 10 10 0 0 1 -2 13"/><path d="M -12 -6 A 19 19 0 0 1 7 13"/></g><circle cx="-12" cy="13" r="3.2" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RSS Feed DailyAI</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(244.0 226.0)">
+		<title>Deduplication — dedup: links and titles</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Deduplication</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(320.0 134.0)">
+		<title>Preprocessing — article text and cover</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Preprocessing</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(396.0 232.0)">
+		<title>Topic Detector — topic: crypto or AI</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Topic Detector</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(472.0 134.0)">
+		<title>Interest Pre-Filter — drops irrelevant items</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Interest</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Pre-Filter</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(548.0 232.0)">
+		<title>AI Translate — translate into channel language</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">AI Translate</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(626.0 166.0)">
+		<title>Qubax Translate — LLM: post as strict JSON</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g stroke="#2563eb" fill="none" stroke-width="1.9" transform="scale(0.84)"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Qubax Translate</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">POST: api.qubax.ai/v1</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(716.0 134.0)">
+		<title>Log LLM Cost (Postgres) — call cost → llm_usage</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g stroke="#0d9488" fill="none" stroke-width="1.9" transform="scale(0.84)"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Log LLM Cost</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(716.0 282.0)">
+		<title>AI Success? — valid JSON?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">AI Success?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(800.0 66.0)">
+		<title>Final Formatting — build the HTML post</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Final Formatting</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(800.0 340.0)">
+		<title>Fallback Formatting — post without AI fields</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Fallback</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Formatting</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(874.0 108.0)">
+		<title>Relevance Gate — relevance_score threshold</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Relevance Gate</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(940.0 198.0)">
+		<title>SERP Image Fallback — cover from og:image / SERP</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">SERP Image</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Fallback</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1006.0 286.0)">
+		<title>Needs SERP Image? — no cover?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Needs SERP Image?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1198.0 224.0)">
+		<title>Has Image? — image found?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Has Image?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1068.0 408.0)">
+		<title>SerpAPI Image Search — image search via SerpAPI</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g stroke="#2563eb" fill="none" stroke-width="1.9" transform="scale(0.84)"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">SerpAPI Image</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Search</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">GET: serpapi.com</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1134.0 322.0)">
+		<title>SERP Image Merge — merge cover into the post</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">SERP Image Merge</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1276.0 102.0)">
+		<title>Telegram (Photo) — post with a cover</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.86)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram (Photo)</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendPhoto: message</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1352.0 186.0)">
+		<title>Telegram (Text fallback) — text fallback if photo fails</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.86)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram (Text</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">fallback)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage: message</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1276.0 338.0)">
+		<title>Telegram (Text) — post without an image</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf1-sh)"/><g transform="scale(0.86)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram (Text)</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage: message</text>
+		</g>
+		</g>
+		</svg>
+	</div>
+	<div class="wf-canvas__hint"><span class="wf-canvas__hint-desk">Hover a node for a short description</span><span class="wf-canvas__hint-mob">Scroll the diagram sideways →</span></div>
+</div>
+						</div>
+
+						<div class="ai-block" style="margin-top: 0;">
+							<div class="ai-card">
+								<div class="ai-card__title">Stack</div>
+								<p class="ai-card__text">n8n · 7 × RSS · Code (JS) · LLM JSON · og:image + SerpAPI fallback · cost tracking · Telegram · LLM: OpenAI / Compatible LLM</p>
+							</div>
+						</div>
+					</div>
+				</details>
+
+				<details class="ai-acc">
+					<summary>🎯 Lead Qualification &amp; Scoring — “B2B lead qualification with A/B prompt testing”</summary>
+					<div class="ai-acc__body">
+						<p class="ai-text">
+							<strong>Goal.</strong> B2B lead qualification: a website enquiry is validated and scored, the sales rep only gets hot leads, and the workflow shows which of the two scoring prompts performs better.
+						</p>
+						<p class="ai-text">
+							<strong>How it works.</strong> The lead arrives from a web form through a webhook with Basic Auth. The workflow validates email and phone, pulls the contact and company from the Postgres CRM and starts an A/B test: two prompts — conservative and aggressive — independently score the lead on a 0–100 scale, determine the tier and the next action. The results are compared, and the webhook response returns an A/B summary: how many leads went through each arm, the average score and the current winner.
+						</p>
+						<p class="ai-text">
+							<strong>Result.</strong> If the score is above 70, the sales rep gets a Telegram alert right away. The lead is always saved to the CRM with a native Postgres node (INSERT … ON CONFLICT — a repeated enquiry updates the record instead of creating a duplicate). Scoring cost (usage → $) goes to llm_usage, A/B statistics to a separate table. Prompts are compared on real leads, not by eye.
+						</p>
+
+						<div class="ai-block">
+							<h4 class="ai-block__title">Workflow schema</h4>
+																						<div class="wf-canvas" data-wf="2">
+	<div class="wf-canvas__bar">
+		<span class="wf-canvas__brand">n8n</span>
+		<span class="wf-canvas__title">Lead Qualification &amp; Scoring</span>
+		<span class="wf-canvas__meta">22 nodes · 23 connections</span>
+		<div class="wf-canvas__zoom" aria-label="Zoom">
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="out" title="Zoom out">−</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="reset" data-wf-zoom-val title="Reset zoom">100%</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="in" title="Zoom in">+</button>
+		</div>
+	</div>
+	<div class="wf-canvas__scroll">
+		<svg class="wf-canvas__svg" viewBox="0 8 1368 436" role="img" aria-label="Lead Qualification &amp; Scoring workflow graph in the n8n editor">
+		<desc>Lead Qualification &amp; Scoring workflow graph in the n8n editor</desc>
+		<defs>
+		<pattern id="wf2-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.75"/></pattern>
+		<filter id="wf2-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+		</defs>
+		<rect x="0" y="0" width="1368" height="444" fill="#f8fafc"/>
+		<rect x="0" y="0" width="1368" height="444" fill="url(#wf2-dots)"/>
+		<g fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+		<path d="M 80.0 60.0 C 104.0 60.0, 82.0 60.0, 106.0 60.0"/>
+		<path d="M 158.0 60.0 C 182.0 60.0, 160.0 156.0, 184.0 156.0"/>
+		<path d="M 80.0 348.0 C 134.1 348.0, 129.9 156.0, 184.0 156.0"/>
+		<path d="M 236.0 156.0 C 260.0 156.0, 238.0 156.0, 262.0 156.0"/>
+		<path d="M 314.0 150.0 C 338.0 150.0, 316.0 60.0, 340.0 60.0" stroke="#34d399"/>
+		<path d="M 314.0 162.0 C 338.0 162.0, 316.0 348.0, 340.0 348.0"/>
+		<path d="M 392.0 60.0 C 416.0 60.0, 394.0 60.0, 418.0 60.0"/>
+		<path d="M 470.0 54.0 C 494.0 54.0, 472.0 60.0, 496.0 60.0"/>
+		<path d="M 470.0 66.0 C 494.0 66.0, 472.0 252.0, 496.0 252.0"/>
+		<path d="M 548.0 60.0 C 572.0 60.0, 550.0 60.0, 574.0 60.0"/>
+		<path d="M 626.0 60.0 C 650.0 60.0, 628.0 60.0, 652.0 60.0"/>
+		<path d="M 704.0 60.0 C 728.0 60.0, 706.0 156.0, 730.0 156.0"/>
+		<path d="M 548.0 252.0 C 572.0 252.0, 550.0 252.0, 574.0 252.0"/>
+		<path d="M 626.0 252.0 C 650.0 252.0, 628.0 252.0, 652.0 252.0"/>
+		<path d="M 704.0 252.0 C 728.0 252.0, 706.0 156.0, 730.0 156.0"/>
+		<path d="M 782.0 156.0 C 806.0 156.0, 784.0 156.0, 808.0 156.0"/>
+		<path d="M 860.0 150.0 C 884.0 150.0, 862.0 60.0, 886.0 60.0" stroke="#34d399"/>
+		<path d="M 860.0 150.0 C 914.1 150.0, 909.9 252.0, 964.0 252.0" stroke="#34d399"/>
+		<path d="M 860.0 162.0 C 914.1 162.0, 909.9 252.0, 964.0 252.0"/>
+		<path d="M 1016.0 252.0 C 1040.0 252.0, 1018.0 252.0, 1042.0 252.0"/>
+		<path d="M 1094.0 252.0 C 1118.0 252.0, 1096.0 252.0, 1120.0 252.0"/>
+		<path d="M 1172.0 252.0 C 1196.0 252.0, 1174.0 252.0, 1198.0 252.0"/>
+		<path d="M 1250.0 252.0 C 1274.0 252.0, 1252.0 156.0, 1276.0 156.0"/>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="8.2" font-weight="700" text-anchor="start" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">
+		<text x="320.0" y="144.0" fill="#059669">true</text>
+		<text x="320.0" y="174.0" fill="#64748b">false</text>
+		<text x="476.0" y="48.0" fill="#64748b">A</text>
+		<text x="476.0" y="78.0" fill="#64748b">B</text>
+		<text x="866.0" y="144.0" fill="#059669">true</text>
+		<text x="866.0" y="174.0" fill="#64748b">false</text>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif">
+		<g class="wf-svg-node" transform="translate(54.0 60.0)">
+		<title>Manual Trigger — manual run</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/>
+		<g transform="scale(0.84)"><path d="M -6 -10 L 8 3 L 1.5 4 L 4.5 10.5 L 1 12 L -2 5.5 L -7 9.5 Z" fill="#ea580c"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Manual Trigger</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(132.0 60.0)">
+		<title>Test Data (Google CEO) — test lead payload</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#7c3aed" stroke-width="2.1" stroke-linecap="round"><path d="M -10 -7 H 10 M -10 0 H 10 M -10 7 H 10"/></g><g fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"><circle cx="-4" cy="-7" r="2.4"/><circle cx="4" cy="0" r="2.4"/><circle cx="-5" cy="7" r="2.4"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Test Data</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Google CEO)</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(54.0 348.0)">
+		<title>Webhook — lead intake from the website</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/>
+		<g transform="scale(0.84)"><g stroke="#7c3aed" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M -11 1 V 9 A 2 2 0 0 0 -9 11 H 9 A 2 2 0 0 0 11 9 V 1"/><path d="M 0 -12 V 3"/><path d="M -4.5 -1.5 L 0 3 L 4.5 -1.5"/></g><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Webhook</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(210.0 156.0)">
+		<title>Validate Lead — validate email and phone</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Validate Lead</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(288.0 156.0)">
+		<title>Is Valid? — is the lead valid?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Is Valid?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(366.0 60.0)">
+		<title>Enrich Contact (Postgres) — contact and company from CRM</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Enrich Contact</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(366.0 348.0)">
+		<title>Telegram Invalid — alert on an invalid lead</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram Invalid</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(444.0 60.0)">
+		<title>A/B IF (even/odd) — even/odd → prompt A or B</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">A/B IF</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(even/odd)</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(522.0 60.0)">
+		<title>Prep Scorer A — prompt A: conservative</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Prep Scorer A</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(600.0 60.0)">
+		<title>Qubax API A — LLM scores the lead</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#2563eb" fill="none" stroke-width="1.9"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Qubax API A</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">POST: api.qubax.ai/v1</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(678.0 60.0)">
+		<title>Parse Scorer A — parse JSON from A</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Parse Scorer A</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(522.0 252.0)">
+		<title>Prep Scorer B — prompt B: aggressive</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Prep Scorer B</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(600.0 252.0)">
+		<title>Qubax API B — LLM scores the lead</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#2563eb" fill="none" stroke-width="1.9"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Qubax API B</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">POST: api.qubax.ai/v1</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(678.0 252.0)">
+		<title>Parse Scorer B — parse JSON from B</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Parse Scorer B</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(756.0 156.0)">
+		<title>A/B Result — summary: n, average score</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">A/B Result</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(834.0 156.0)">
+		<title>Score &gt; 70? — hot lead?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Score &gt; 70?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(912.0 60.0)">
+		<title>Telegram Hot Alert — alert the sales rep</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram Hot</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Alert</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(990.0 252.0)">
+		<title>CRM Prep — prepare the CRM record</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">CRM Prep</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1068.0 252.0)">
+		<title>Save Lead (Postgres) — INSERT … ON CONFLICT</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Save Lead</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1146.0 252.0)">
+		<title>Log LLM Cost (Postgres) — call cost → llm_usage</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Log LLM Cost</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1224.0 252.0)">
+		<title>A/B Stats (Postgres) — per-arm statistics</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">A/B Stats</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">(Postgres)</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1302.0 156.0)">
+		<title>Done — webhook response</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf2-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Done</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">webhook response</text>
+		</g>
+		</g>
+		</svg>
+	</div>
+	<div class="wf-canvas__hint"><span class="wf-canvas__hint-desk">Hover a node for a short description</span><span class="wf-canvas__hint-mob">Scroll the diagram sideways →</span></div>
+</div>
+						</div>
+
+						<div class="ai-block" style="margin-top: 0;">
+							<div class="ai-card">
+								<div class="ai-card__title">Stack</div>
+								<p class="ai-card__text">n8n · Webhook (Basic Auth) · Postgres CRM (native nodes, params) · A/B prompt testing · cost tracking · Telegram · LLM: OpenAI / Compatible LLM</p>
+							</div>
+						</div>
+					</div>
+				</details>
+
+				<details class="ai-acc">
+					<summary>💬 AI Support &amp; Escalation — “AI support desk with human handoff”</summary>
+					<div class="ai-acc__body">
+						<p class="ai-text">
+							<strong>Goal.</strong> First-line support in Telegram: routine questions are closed by RAG, complex ones go to a human operator.
+						</p>
+						<p class="ai-text">
+							<strong>How it works.</strong> The user messages the bot — the message and dialogue state are stored in Postgres (user_states), so context is not lost between messages. An AI classifier node assigns the question to one of the types: simple, operator or other (fallback). Simple questions are handled by the local RAG service (FastAPI + Qdrant), which answers from the knowledge base.
+						</p>
+						<p class="ai-text">
+							<strong>Result.</strong> Payments, complaints and unhappy customers are switched to operator mode: the user sees that they have been handed to a human, and the operator gets a Telegram alert with the user ID and the question text. The operator's reply — a normal Reply to the alert — is delivered to the user. The dialogue can be closed and the bot returned to normal mode. Support does not drown in routine questions, and complex cases do not get lost.
+						</p>
+
+						<div class="ai-block">
+							<h4 class="ai-block__title">Workflow schema</h4>
+																						<div class="wf-canvas" data-wf="3">
+	<div class="wf-canvas__bar">
+		<span class="wf-canvas__brand">n8n</span>
+		<span class="wf-canvas__title">AI Support &amp; Escalation</span>
+		<span class="wf-canvas__meta">20 nodes · 21 connections</span>
+		<div class="wf-canvas__zoom" aria-label="Zoom">
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="out" title="Zoom out">−</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="reset" data-wf-zoom-val title="Reset zoom">100%</button>
+			<button type="button" class="wf-canvas__zbtn" data-wf-zoom="in" title="Zoom in">+</button>
+		</div>
+	</div>
+	<div class="wf-canvas__scroll">
+		<svg class="wf-canvas__svg" viewBox="0 8 1160 548" role="img" aria-label="AI Support &amp; Escalation workflow graph in the n8n editor">
+		<desc>AI Support &amp; Escalation workflow graph in the n8n editor</desc>
+		<defs>
+		<pattern id="wf3-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.75"/></pattern>
+		<filter id="wf3-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+		</defs>
+		<rect x="0" y="0" width="1160" height="556" fill="#f8fafc"/>
+		<rect x="0" y="0" width="1160" height="556" fill="url(#wf3-dots)"/>
+		<g fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+		<path d="M 80.0 160.0 C 120.6 160.0, 117.4 160.0, 158.0 160.0"/>
+		<path d="M 210.0 154.0 C 250.6 154.0, 247.4 60.0, 288.0 60.0" stroke="#34d399"/>
+		<path d="M 210.0 166.0 C 250.6 166.0, 247.4 260.0, 288.0 260.0"/>
+		<path d="M 340.0 60.0 C 380.6 60.0, 377.4 60.0, 418.0 60.0"/>
+		<path d="M 470.0 54.0 C 510.6 54.0, 507.4 60.0, 548.0 60.0" stroke="#34d399"/>
+		<path d="M 470.0 66.0 C 510.6 66.0, 507.4 160.0, 548.0 160.0"/>
+		<path d="M 600.0 54.0 C 640.6 54.0, 637.4 60.0, 678.0 60.0" stroke="#34d399"/>
+		<path d="M 600.0 66.0 C 640.6 66.0, 637.4 160.0, 678.0 160.0"/>
+		<path d="M 730.0 60.0 C 770.6 60.0, 767.4 60.0, 808.0 60.0"/>
+		<path d="M 340.0 260.0 C 380.6 260.0, 377.4 260.0, 418.0 260.0"/>
+		<path d="M 470.0 254.0 C 781.0 254.0, 757.0 260.0, 1068.0 260.0" stroke="#34d399"/>
+		<path d="M 470.0 266.0 C 578.2 266.0, 569.8 360.0, 678.0 360.0"/>
+		<path d="M 730.0 352.0 C 770.6 352.0, 767.4 360.0, 808.0 360.0"/>
+		<path d="M 730.0 360.0 C 770.6 360.0, 767.4 460.0, 808.0 460.0"/>
+		<path d="M 730.0 368.0 C 770.6 368.0, 767.4 460.0, 808.0 460.0"/>
+		<path d="M 860.0 460.0 C 900.6 460.0, 897.4 460.0, 938.0 460.0"/>
+		<path d="M 990.0 460.0 C 1030.6 460.0, 1027.4 460.0, 1068.0 460.0"/>
+		<path d="M 860.0 360.0 C 900.6 360.0, 897.4 360.0, 938.0 360.0"/>
+		<path d="M 990.0 354.0 C 1030.6 354.0, 1027.4 360.0, 1068.0 360.0" stroke="#34d399"/>
+		<path d="M 990.0 366.0 C 1030.6 366.0, 1027.4 260.0, 1068.0 260.0"/>
+		<path d="M 704.0 440.0 V 386.0" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="8.2" font-weight="700" text-anchor="start" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">
+		<text x="216.0" y="148.0" fill="#059669">true</text>
+		<text x="216.0" y="178.0" fill="#64748b">false</text>
+		<text x="476.0" y="48.0" fill="#059669">true</text>
+		<text x="476.0" y="78.0" fill="#64748b">false</text>
+		<text x="606.0" y="48.0" fill="#059669">true</text>
+		<text x="606.0" y="78.0" fill="#64748b">false</text>
+		<text x="476.0" y="248.0" fill="#059669">true</text>
+		<text x="476.0" y="278.0" fill="#64748b">false</text>
+		<text x="743.0" y="339.0" fill="#64748b" font-size="7.4">simple</text>
+		<text x="743.0" y="361.0" fill="#64748b" font-size="7.4">operator</text>
+		<text x="743.0" y="383.0" fill="#64748b" font-size="7.4">other</text>
+		<text x="996.0" y="348.0" fill="#059669">true</text>
+		<text x="996.0" y="378.0" fill="#64748b">false</text>
+		</g>
+		<g font-family="Inter, Segoe UI, system-ui, sans-serif">
+		<g class="wf-svg-node" transform="translate(54.0 160.0)">
+		<title>Telegram Trigger — incoming bot message</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<rect x="-26" y="-26" width="52" height="4" rx="2" fill="#f97316" opacity="0.85"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/><g transform="translate(-21,-20) scale(.75)"><path d="M 0 -8 L -6 1 L -1 1 L -3 8 L 6 -2 L 1 -2 Z" fill="#f97316"/></g></g>
+		<circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Telegram Trigger</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">message</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(184.0 160.0)">
+		<title>Is Operator — operator reply?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Is Operator</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(314.0 60.0)">
+		<title>Parse Reply — parse the reply</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#d97706" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{ }</text></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Parse Reply</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(314.0 260.0)">
+		<title>Register User — user_states in Postgres</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Register User</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(444.0 60.0)">
+		<title>Has Valid ID — user ID found?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Has Valid ID</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(444.0 260.0)">
+		<title>In Operator Mode — in operator mode?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">In Operator Mode</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(574.0 160.0)">
+		<title>Reply Hint to Operator — hint to the operator</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Reply Hint to</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Operator</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(574.0 60.0)">
+		<title>Is Close — close command?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Is Close</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(704.0 60.0)">
+		<title>Reset to Bot — return to bot mode</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Reset to Bot</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(704.0 160.0)">
+		<title>Reply to User — reply to the user</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Reply to User</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(704.0 360.0)">
+		<title>Classify — simple / operator / other</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><path d="M 0 -12 L 3 -3 L 12 0 L 3 3 L 0 12 L -3 3 L -12 0 L -3 -3 Z" fill="#7c3aed"/><circle cx="8" cy="-8" r="1.8" fill="#7c3aed"/><circle cx="-8" cy="7" r="1.4" fill="#7c3aed"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-8" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="8" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Classify</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(704.0 460.0)">
+		<title>Qubax Chat Model — classifier model</title>
+		<rect x="-20" y="-20" width="40" height="40" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.72)"><rect x="-9" y="-9" width="18" height="18" rx="4.5" fill="none" stroke="#7c3aed" stroke-width="1.9"/><circle r="2.8" fill="#7c3aed"/><path d="M 0 -9 V -13 M 0 9 V 13 M -9 0 H -13 M 9 0 H 13" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round"/></g>
+		<text x="0" y="32.0" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">Qubax Chat Model</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(834.0 60.0)">
+		<title>Notify Closed — notify about closing</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Notify Closed</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(834.0 360.0)">
+		<title>AI Response — RAG: FastAPI + Qdrant</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#2563eb" fill="none" stroke-width="1.9"><circle r="13"/><ellipse rx="6" ry="13" stroke-width="1.6"/><path d="M -13 0 H 13" stroke-width="1.6"/><path d="M -11.5 -6 H 11.5 M -11.5 6 H 11.5" stroke-width="1.3" opacity=".75"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">AI Response</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">POST: 127.0.0.1:8000</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(834.0 460.0)">
+		<title>Set Operator State — state = operator</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#0d9488" fill="none" stroke-width="1.9"><ellipse cx="0" cy="-8" rx="12" ry="5"/><path d="M -12 -8 V 8 A 12 5 0 0 0 12 8 V -8"/><path d="M -12 0 A 12 5 0 0 0 12 0" opacity=".7"/></g></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Set Operator</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">State</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">executeQuery</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(964.0 360.0)">
+		<title>RAG Answered? — answer found?</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><g stroke="#059669" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M -13 0 H -2"/><path d="M -2 0 C 4 0, 4 -9, 11 -9"/><path d="M -2 0 C 4 0, 4 9, 11 9"/></g><path d="M 13 -9 l -6 -1.8 v 5.2 z" fill="#059669"/><path d="M 13 9 l -6 1.8 v -5.2 z" fill="#059669"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="-6" r="2.7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/><circle cx="26" cy="6" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">RAG Answered?</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(964.0 460.0)">
+		<title>User Transferred — notify the user</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/><circle cx="26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">User Transferred</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1094.0 260.0)">
+		<title>Forward to Operator — forward to the operator</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Forward to</text>
+		<text x="0" y="49.2" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Operator</text>
+		<text x="0" y="61.9" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1094.0 360.0)">
+		<title>Send to User — reply in Telegram</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Send to User</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		<g class="wf-svg-node" transform="translate(1094.0 460.0)">
+		<title>Alert Operator — alert: ID + question</title>
+		<rect x="-26" y="-26" width="52" height="52" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" class="wf-svg-card" filter="url(#wf3-sh)"/>
+		<g transform="scale(0.84)"><circle r="13" fill="#0ea5e9"/><path d="M -7.5 1 L 8.5 -6.5 L 3.8 8.5 L 0.5 4.2 Z" fill="#fff"/><path d="M -7.5 1 L 0.5 4.2 L 8.5 -6.5" fill="none" stroke="#e0f2fe" stroke-width="1.1"/></g>
+		<circle cx="-26" cy="0" r="2.7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+		<text x="0" y="38.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e293b">Alert Operator</text>
+		<text x="0" y="50.7" text-anchor="middle" font-size="7.8" fill="#64748b">sendMessage</text>
+		</g>
+		</g>
+		</svg>
+	</div>
+	<div class="wf-canvas__hint"><span class="wf-canvas__hint-desk">Hover a node for a short description</span><span class="wf-canvas__hint-mob">Scroll the diagram sideways →</span></div>
+</div>
+						</div>
+
+						<div class="ai-block" style="margin-top: 0;">
+							<div class="ai-card">
+								<div class="ai-card__title">Stack</div>
+								<p class="ai-card__text">n8n · Telegram API · Postgres (user_states) · AI nodes (Text Classifier) · RAG (FastAPI + Qdrant) · human handoff</p>
+							</div>
+						</div>
+					</div>
+				</details>
+
+			</section>
+		</div>
+	</div>
+
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Alexander Sirotenko</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>© 2026 Alexander Sirotenko. All rights reserved.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index.html">Home</a></li>
+					<li><a href="portfolio.html">Portfolio</a></li>
+					<li><a href="resume.html">Resume</a></li>
+					<li><a href="docs.html">Documentation</a></li>
+					<li><a href="ai.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 import platform
 # utils: 
-load_dotenv()  # 加载.env文件
+load_dotenv(override=True)  # 加载.env文件 (override stale shell env, e.g. OPENAI_API_KEY)
 def str_to_bool(value):
     """convert string to bool"""
     true_values = {'true', 'yes', '1', 'on', 't', 'y'}
@@ -89,3 +89,12 @@ if EVAL_MODE:
     DEFAULT_LOG = False
 
 # print(FN_CALL, NON_FN_CALL, ADD_USER)
+
+
+def to_litellm_model(model: str) -> str:
+    """Add the openai/ provider prefix required by litellm for custom endpoints."""
+    if not model:
+        return model
+    if "/" in model or not API_BASE_URL:
+        return model
+    return f"openai/{model}"
