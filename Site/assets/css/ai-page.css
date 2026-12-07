@@ -1661,7 +1661,7 @@ a.ai-chip:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 
 .ai-flow + .ai-flow { margin-top: 22px; }
 
-.ai-flow[data-flow="2"] { --flow: #7c3aed; --flow-soft: #f5f1ff; }
+.ai-flow[data-flow="2"] { --flow: #d97706; --flow-soft: #fff6e8; }
 .ai-flow[data-flow="3"] { --flow: #0f9d76; --flow-soft: #ecfdf5; }
 
 .ai-flow > summary {
