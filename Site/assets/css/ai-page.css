@@ -280,26 +280,30 @@
 }
 
 /* Sub-blocks */
-.ai-block { margin-top: 26px; }
+.ai-block { margin-top: 34px; }
 .ai-block:first-child { margin-top: 0; }
 
 .ai-block__title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 12px;
-  font-size: 0.78rem;
+  gap: 10px;
+  margin: 0 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ai-line);
+  font-size: 0.86rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: #64748b;
+  letter-spacing: 0.08em;
+  color: var(--ai-ink);
 }
 
-.ai-block__title::after {
+.ai-block__title::before {
   content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--ai-line);
+  flex: 0 0 auto;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--ai-accent);
 }
 
 /* ---------- Text ---------- */
