@@ -776,6 +776,43 @@ a.ai-chip:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 }
 .ai-list li strong { color: var(--ai-ink); }
 
+/* Numbered steps */
+.ai-steps {
+  counter-reset: step;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-steps li {
+  position: relative;
+  counter-increment: step;
+  padding-left: 29px;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: #475569;
+}
+
+.ai-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--ai-accent-soft);
+  color: var(--ai-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.ai-steps li strong { color: var(--ai-ink); }
+
 /* ---------- Split layout ---------- */
 .ai-split {
   display: grid;
