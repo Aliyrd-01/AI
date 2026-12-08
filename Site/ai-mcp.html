@@ -117,7 +117,6 @@
 					<span class="ai-chip">Node.js SDK</span>
 					<span class="ai-chip">Streamable HTTP</span>
 					<span class="ai-chip">PostgreSQL</span>
-					<span class="ai-chip">MySQL</span>
 				</div>
 				<div class="ai-block" style="margin-top: 0;">
 					<h3 class="ai-block__title">Архитектура</h3>
@@ -129,7 +128,7 @@ flowchart LR
   S --> D[("PostgreSQL")]
 						</pre>
 					</div>
-					<p class="ai-note" style="margin-top: 10px;">Агент или n8n-воркфлоу общается с MCP-клиентом, клиент — с нашим MCP-сервером по Streamable HTTP, сервер — с PostgreSQL под read-only-ролью. Bearer-токен обязателен на каждом вызове.</p>
+					<p class="ai-note" style="margin-top: 10px;">Агент или n8n-воркфлоу общается с MCP-клиентом, клиент — с нашим MCP-сервером по Streamable HTTP, сервер — с PostgreSQL под ролью без прав записи (так настроено в этом примере). Bearer-токен обязателен на каждом вызове.</p>
 				</div>
 
 
@@ -144,17 +143,21 @@ flowchart LR
 						В проде обслуживает создание и обогащение CRM-записей в воркфлоу <strong>Lead Qualification</strong>
 						и инструментарий <strong>Unified Agent</strong>.
 					</p>
+					<p class="ai-text">
+						Read-only — настройка этого примера, а не свойство протокола: под задачу клиента сервер запускается
+						с записью, а роль в БД выдаётся только на нужные таблицы.
+					</p>
 
 					<div class="ai-metrics">
 						<div class="ai-metric"><div class="ai-metric__label">Инструментов</div><div class="ai-metric__value">10</div></div>
 						<div class="ai-metric"><div class="ai-metric__label">Транспорт</div><div class="ai-metric__value" style="font-size: 1.05rem;">Streamable HTTP</div></div>
 						<div class="ai-metric"><div class="ai-metric__label">Порт</div><div class="ai-metric__value">9002</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Авторизация</div><div class="ai-metric__value" style="font-size: 1.15rem;">Bearer</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Аутентификация</div><div class="ai-metric__value" style="font-size: 1.15rem;">Bearer</div></div>
 					</div>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Архитектура</h3>
+					<h3 class="ai-block__title">Путь запроса</h3>
 					<div class="ai-pipeline">
 						<div class="ai-step"><div class="ai-step__title">AI Agent / n8n</div><div class="ai-step__text">источник запроса</div></div>
 						<div class="ai-step__arrow">→</div>
@@ -162,7 +165,7 @@ flowchart LR
 						<div class="ai-step__arrow">→</div>
 						<div class="ai-step ai-step--accent"><div class="ai-step__title">MCP Server (pg)</div><div class="ai-step__text">Streamable HTTP · Bearer · порт 9002</div></div>
 						<div class="ai-step__arrow">→</div>
-						<div class="ai-step ai-step--ok"><div class="ai-step__title">PostgreSQL</div><div class="ai-step__text">read-only роль</div></div>
+						<div class="ai-step ai-step--ok"><div class="ai-step__title">PostgreSQL</div><div class="ai-step__text">роль без записи (в примере)</div></div>
 					</div>
 				</div>
 
@@ -190,11 +193,40 @@ flowchart LR
 						<div class="ai-table__caption">
 							Режим выбирается переменной <code>READ_ONLY</code>: по умолчанию <code>READ_ONLY=1</code> — агент видит только
 							<code>list_tables</code>, <code>describe_table</code>, <code>select</code>; write-инструменты возвращают ошибку READ_ONLY.
-							При <code>READ_ONLY=0</code> доступны все 10, ответственность за SQL — на вызывающей стороне.<br>
-							Resources: <code>postgres://tables</code>, <code>postgres://table/{name}</code> ·
-							Промпты: <code>explain_table</code>, <code>query_data</code>.
+							При <code>READ_ONLY=0</code> доступны все 10.
 						</div>
 					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Ресурсы и промпты: что это и где описано</h3>
+					<p class="ai-text">
+						Кроме инструментов MCP-сервер отдаёт ещё два типа возможностей. <strong>Ресурсы</strong> — данные
+						по адресу (URI): клиент читает их напрямую, не вызывая инструмент, — удобно, когда агенту нужно
+						просто посмотреть на схему. <strong>Промпты</strong> — готовые шаблоны запросов: клиент просит
+						шаблон по имени, сервер подставляет в него реальную схему таблицы и отдаёт текст для модели.
+					</p>
+					<p class="ai-text">
+						Отдельного хранилища нет: и то и другое объявлено в коде сервера — в обработчиках
+						<code>ListResources</code>/<code>ReadResource</code> и <code>ListPrompts</code>/<code>GetPrompt</code>.
+						Список таблиц и колонки запрашиваются из БД при каждом обращении, поэтому ресурсы всегда
+						соответствуют текущей схеме.
+					</p>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Что</th><th>Адрес / аргументы</th><th>Что возвращает</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Ресурс</td><td><code>postgres://tables</code></td><td>JSON-массив имён таблиц</td></tr>
+								<tr><td>Ресурс</td><td><code>postgres://table/{name}</code></td><td>Колонки, число строк и 5 примеров строк</td></tr>
+								<tr><td>Ресурс</td><td><code>postgres://table/{name}/schema</code></td><td>Только колонки и типы</td></tr>
+								<tr><td>Промпт</td><td><code>explain_table(table, detail?)</code></td><td>Текст «объясни таблицу»: колонки, число строк, при <code>detail=full</code> — 10 примеров строк</td></tr>
+								<tr><td>Промпт</td><td><code>query_data(table, question)</code></td><td>Текст «напиши SQL по вопросу»: список колонок и вопрос пользователя</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">Вызовы инструментов и промптов пишутся в audit-лог, если задан <code>AUDIT_FILE</code>.</p>
 				</div>
 
 				<div class="ai-split ai-split--even ai-block">
@@ -282,7 +314,7 @@ flowchart LR
 								</tr>
 								<tr>
 									<td><strong>Готовый npm-пакет (MySQL)</strong></td>
-									<td>Без кода, env-конфиг</td>
+									<td>Без кода: <code>npx -y @benborla29/mcp-server-mysql</code></td>
 									<td>Мониторинг новостей: запросы к MySQL (порт 9001)</td>
 									<td>Быстро дать агенту доступ к существующей БД</td>
 								</tr>
