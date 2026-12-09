@@ -296,7 +296,7 @@ flowchart LR
   ],
 }));</pre>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>2. Запись значений параметрами</strong> — таблица и колонки проверяются, данные уходят в <code>$1…$n</code>:</p>
+					<p class="ai-text" style="margin-top: 14px;"><strong>2. Запись значений параметрами</strong> — таблица и колонки проверяются, а данные уходят плейсхолдерами <code>$1</code>, <code>$2</code>, … вместо склейки строки:</p>
 					<pre class="ai-pre">case "insert": {
   assertWritable(name);                    // READ_ONLY=1 → отказ
   const table = safeIdent(requireArg(args, "table"), "table name");
