@@ -295,7 +295,7 @@ async function getTableCount(table) {
 
 function createMcpServer() {
   const mcpServer = new Server(
-    { name: "PostgreSQL MCP Server", version: "2.0.0" },
+    { name: "PostgreSQL MCP Server", version: "1.0.4" },
     { capabilities: { tools: {}, resources: {}, prompts: {} } }
   );
 

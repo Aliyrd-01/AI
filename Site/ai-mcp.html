@@ -286,6 +286,59 @@ flowchart LR
 				</div>
 
 				<div class="ai-block">
+					<h3 class="ai-block__title">Как это выглядит в коде</h3>
+					<p class="ai-text">
+						Три места, которые определяют сервер: объявление инструментов, запись значений параметрами
+						и проверка токена доступа.
+					</p>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>1. Регистрация инструментов</strong> — имя, описание и JSON Schema аргументов:</p>
+					<pre class="ai-pre">mcpServer.setRequestHandler(ListToolsRequestSchema, async () =&gt; ({
+  tools: [
+    { name: "list_tables", description: "List all tables",
+      inputSchema: { type: "object", properties: {}, required: [] } },
+    { name: "select", description: "Run a SELECT query",
+      inputSchema: { type: "object", properties: { sql: { type: "string" } },
+                     required: ["sql"] } },
+    { name: "insert", description: "Insert data into a table",
+      inputSchema: { type: "object", properties: { table: { type: "string" },
+                     data: { type: "object" } }, required: ["table", "data"] } },
+    // ... ещё 7 инструментов
+  ],
+}));</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>2. Запись значений параметрами</strong> — таблица и колонки проверяются, данные уходят в <code>$1…$n</code>:</p>
+					<pre class="ai-pre">case "insert": {
+  assertWritable(name);                    // READ_ONLY=1 → отказ
+  const table = safeIdent(requireArg(args, "table"), "table name");
+  const data  = requireArg(args, "data");
+  const cols  = Object.keys(data).map((c) =&gt; safeIdent(c, "column"));
+  const vals  = Object.values(data);
+  const ph    = vals.map((_, i) =&gt; `$${i + 1}`).join(",");
+  const sql   = `INSERT INTO ${table} (${cols.join(",")}) VALUES (${ph}) RETURNING *`;
+  rows = await runSql(sql, vals);          // значения — параметрами, не строкой
+  break;
+}</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>3. Проверка Bearer-токена</strong> — сравнение постоянного времени, без токена сервер не стартует:</p>
+					<pre class="ai-pre">const SECRET_KEY = process.env.REMOTE_SECRET_KEY || "";
+
+function tokenMatches(header) {
+  if (!SECRET_KEY) return true;            // только при ALLOW_NO_AUTH=1
+  if (!header) return false;
+  const expected = Buffer.from(`Bearer ${SECRET_KEY}`);
+  const actual   = Buffer.from(header);
+  return actual.length === expected.length &amp;&amp;
+         crypto.timingSafeEqual(actual, expected);
+}
+
+if (!SECRET_KEY &amp;&amp; !ALLOW_NO_AUTH) {
+  console.error("FATAL: REMOTE_SECRET_KEY is empty");
+  process.exit(1);
+}</pre>
+				</div>
+
+				<div class="ai-block">
 					<h3 class="ai-block__title">Подключение к агенту в n8n</h3>
 					<p class="ai-text">
 						Нода <strong>MCP Client</strong> включается в <strong>AI Agent</strong> как источник инструментов:
@@ -304,9 +357,10 @@ Headers:   Authorization: Bearer &lt;token&gt;</pre>
 					<div class="ai-callout">
 						<div class="ai-callout__icon">💻</div>
 						<div>
-							<p>Полный код: <code>projects/mcp-servers/pg-mcp-server/server.js</code> — 534 строки на официальном
-							SDK: 10 инструментов с JSON Schema, параметризованные запросы (<code>$1…</code>), проверка
-							Bearer-токена, ресурсы и промпты. На странице — только обмен JSON-RPC для <code>select</code>.</p>
+							<p>Полный код: <code>projects/mcp-servers/pg-mcp-server/server.js</code> — v1.0.4, 534 строки
+							на официальном SDK: 10 инструментов с JSON Schema, параметризованные запросы, проверка
+							Bearer-токена, ресурсы и промпты. Фрагменты выше — из этого файла, из них сокращены только
+							длинные объявления.</p>
 						</div>
 					</div>
 				</div>
