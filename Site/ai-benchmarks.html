@@ -89,7 +89,7 @@
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · Benchmarks</div>
 					<h1 class="ai-hero__title">Benchmarks</h1>
-					<p class="ai-hero__lead">Здесь два независимых замера: бенчмарк RAG-системы на 100 вопросах MS MARCO — поиск, ответы и отказы; и сравнение LLM на публичных тестах — чтобы выбрать модель для генерации.</p>
+					<p class="ai-hero__lead">Бенчмарк RAG-системы на 100 вопросах MS MARCO: поиск, качество ответов и честные отказы.</p>
 				</div>
 			</header>
 
@@ -113,16 +113,13 @@
 
 				<div class="ai-chips" style="margin-bottom: 20px;">
 					<span class="ai-status ai-status--live">цифры из реальных прогонов</span>
-					<span class="ai-chip">RAG · Hit@5 / NDCG@10</span>
-					<span class="ai-chip">RAG · LLM-судья</span>
-					<span class="ai-chip">RAG · отказы</span>
-					<span class="ai-chip">Модели · TruthfulQA</span>
-					<span class="ai-chip">Модели · GSM8K</span>
-					<span class="ai-chip">Модели · BBH</span>
+					<span class="ai-chip">Hit@5 / NDCG@10</span>
+					<span class="ai-chip">LLM-судья</span>
+					<span class="ai-chip">отказы</span>
 				</div>
 
 				<div class="ai-group ai-group--first">
-					<h2 class="ai-group__title"><span class="ai-group__num">01</span>Бенчмарк RAG-системы</h2>
+					<h2 class="ai-group__title">Бенчмарк RAG-системы</h2>
 					<p class="ai-group__caption">
 						Оценивает систему целиком: находит ли она нужные документы, отвечает ли по ним
 						и честно ли отказывается, когда ответа нет.
@@ -132,14 +129,13 @@
 				<div class="ai-block">
 					<h3 class="ai-block__title">📦 Что входит и зачем это нужно</h3>
 					<p class="ai-lead">
-						Это измерительный стенд, который идёт вместе с системой и остаётся у вас.
-						Что в нём сделано:
+						Как устроен замер:
 					</p>
 					<ol class="ai-steps" style="margin-top: 14px;">
-						<li><strong>Набор из 100 вопросов MS MARCO с эталонными ответами.</strong> В него попадают только
-						вопросы, чей релевантный документ реально лежит в индексе — иначе поиск наказывался бы за пробелы
-						корпуса, а не за качество.</li>
-						<li><strong>Прогон стратегий поиска</strong> — dense, sparse, hybrid, HyDE, multi-query, CrossEncoder —
+						<li><strong>Набор из 100 вопросов MS MARCO с известными правильными документами.</strong>
+						В него попадают только вопросы, у которых правильный документ реально лежит в индексе — иначе
+						поиск наказывался бы за пробелы корпуса, а не за качество.</li>
+						<li><strong>Прогон стратегий поиска</strong> — dense, sparse, hybrid, HyDE, CrossEncoder —
 						по Hit@5/10, MRR@10, NDCG@10 и латентности.</li>
 						<li><strong>Оценка ответов в двух плоскостях:</strong> LLM-судья (другая модель, не та, что отвечает)
 						ставит faithfulness и answer relevancy, а структурная проверка сверяет каждую цитату с реально
@@ -152,29 +148,23 @@
 
 					<p class="ai-text" style="margin-top: 16px;">
 						<strong>Зачем это нужно.</strong> Без базовой линии любая доработка — «кажется, стало лучше».
-						С ней видно, что CrossEncoder поднял NDCG@10 с 0.61 до 0.73, а HyDE на этом корпусе не помог
-						и только добавил секунды. После смены модели, промпта или пополнения базы тот же прогон
-						показывает, упало качество или нет — это и есть контроль деградации, а не обещание.
+						С ней видно, что CrossEncoder поднял NDCG@10 с 0.59 до 0.73, а HyDE добавил секунды
+						без заметного выигрыша. После смены модели, промпта или пополнения базы тот же прогон
+						показывает, упало качество или нет. Это и есть контроль деградации.
 					</p>
 
 					<p class="ai-text">
-						<strong>Почему свой стенд, а не готовый бенчмарк.</strong> Готовые фреймворки (RAGAS, BEIR, MTEB)
-						дают реализации метрик и чужие датасеты, но не отвечают на главный вопрос: хорошо ли система
-						работает на ваших документах и ваших вопросах. Оценка RAGAS — это вердикт отдельной LLM-судьи,
-						он зависит от модели, промпта и версии библиотеки; проверить по нему цитату или отказ нельзя.
-						Поэтому данные и эталонные ответы взяты открытые (MS MARCO qrels), а харнесс, набор вопросов,
-						промпты судьи, структурные проверки и пороги — свои: они гоняют тот же пайплайн и те же модели,
-						что в работе, не требуют лишних зависимостей и дают цифры, которые можно сравнивать строка
-						в строку между прогонами.
+						<strong>Почему свой стенд, а не готовый бенчмарк.</strong> Готовые бенчмарки и библиотеки
+						метрик (BEIR, MTEB, RAGAS) дают свои датасеты и реализации метрик, но не дают главного —
+						набора вопросов с правильными документами по вашим данным: его всё равно нужно собрать.
+						Без такого набора цифры не отвечают на вопрос, работает ли система на ваших документах.
+						К тому же метрики RAGAS строятся на отдельной модели-судье, поэтому зависят от модели,
+						промпта и версии библиотеки, а проверить по ним конкретную цитату или отказ нельзя.
+						Поэтому скрипты замера, отбор вопросов, промпты судьи, структурные проверки и пороги — свои;
+						для демо данные и разметка релевантности взяты открытые (MS MARCO qrels). Стенд запускает
+						тот же пайплайн и те же модели, что в работе, не требует лишних зависимостей, а результаты
+						сохраняет в JSON — их можно сравнивать между прогонами.
 					</p>
-
-					<div class="ai-callout ai-callout--info" style="margin-top: 16px;">
-						<div class="ai-callout__icon">✉️</div>
-						<div>
-							<p>Хотите такой же стенд на своих данных — напишите: набор вопросов, судья и дашборд
-							собираются под ваш корпус.</p>
-						</div>
-					</div>
 				</div>
 
 				<div class="ai-block">
@@ -187,17 +177,21 @@
 							<tbody>
 								<tr><td>dense_only</td><td class="num">0.8000</td><td class="num">0.9000</td><td class="num">0.5394</td><td class="num">0.6231</td><td class="num">0.321</td></tr>
 								<tr><td>sparse_only</td><td class="num">0.5400</td><td class="num">0.6900</td><td class="num">0.3563</td><td class="num">0.4349</td><td class="num">0.196</td></tr>
-								<tr><td>hybrid</td><td class="num">0.7333</td><td class="num">0.8667</td><td class="num">0.5359</td><td class="num">0.6149</td><td class="num">0.402</td></tr>
+								<tr><td>hybrid</td><td class="num">0.7500</td><td class="num">0.8700</td><td class="num">0.4997</td><td class="num">0.5869</td><td class="num">0.190</td></tr>
 								<tr><td>hybrid_diverse</td><td class="num">0.6900</td><td class="num">0.8000</td><td class="num">0.4732</td><td class="num">0.5492</td><td class="num">0.203</td></tr>
 								<tr><td>dense_hyde</td><td class="num">0.7800</td><td class="num">0.9000</td><td class="num">0.5594</td><td class="num">0.6392</td><td class="num">3.136</td></tr>
 								<tr><td>hybrid_hyde</td><td class="num">0.8100</td><td class="num">0.8800</td><td class="num">0.5345</td><td class="num">0.6155</td><td class="num">2.672</td></tr>
-								<tr><td><strong>Hybrid + CrossEncoder (best)</strong></td><td class="num best">0.8667</td><td class="num best">0.9000</td><td class="num best">0.6694</td><td class="num best">0.7276</td><td class="num">0.976</td></tr>
+								<tr><td><strong>Hybrid + CrossEncoder (best)</strong></td><td class="num best">0.8600</td><td class="num best">0.9400</td><td class="num best">0.6595</td><td class="num best">0.7287</td><td class="num">3.692</td></tr>
 								<tr><td>w0.0</td><td class="num">0.8000</td><td class="num">0.9000</td><td class="num">0.5394</td><td class="num">0.6231</td><td class="num">0.281</td></tr>
 								<tr><td>w0.25</td><td class="num">0.7500</td><td class="num">0.8700</td><td class="num">0.5257</td><td class="num">0.6073</td><td class="num">0.737</td></tr>
 							</tbody>
 						</table>
 						<div class="ai-table__caption">
-							Ключевой вывод: основной прирост даёт <strong>CrossEncoder</strong>; HyDE и multi-query на этом корпусе не помогают.
+							Ключевой вывод: основной прирост даёт <strong>CrossEncoder</strong> — NDCG@10 0.73
+							против 0.59 у hybrid; HyDE добавляет 2–3 секунды и заметного выигрыша не даёт.
+							w0.0 совпадает с dense_only — это нулевой вес sparse в weighted-RRF. Цифры —
+							внутреннее сравнение стратегий на 100 вопросах, а не лидерборд MS MARCO:
+							корпус — подвыборка 310k пассажей, разметка бинарная.
 						</div>
 					</div>
 				</div>
@@ -238,70 +232,7 @@
 					</p>
 				</div>
 
-				<div class="ai-group">
-					<h2 class="ai-group__title"><span class="ai-group__num">02</span>Сравнение моделей</h2>
-					<p class="ai-group__caption">
-						Модель генерации — часть RAG-системы: от неё зависит, насколько ответ опирается на найденные
-						документы. Здесь 8 моделей одного класса проходят публичные тесты — это выбор модели,
-						а не оценка RAG.
-					</p>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">LLM Benchmark Suite</h3>
-					<p class="ai-text">
-						MMLU (knowledge), TruthfulQA (hallucinations), GSM8K (math), BBH (logic), HumanEval (code) —
-						8 моделей одного класса, один набор промптов и один грейдер.
-					</p>
-					<div class="ai-tablewrap">
-						<table class="ai-table">
-							<thead>
-								<tr><th>Model</th><th>MMLU</th><th>TruthfulQA</th><th>GSM8K</th><th>BBH</th><th>HumanEval</th><th>s</th><th>Среднее</th></tr>
-							</thead>
-							<tbody>
-								<tr><td><strong>Grok 4.7</strong></td><td class="num">96.8</td><td class="num">76.8</td><td class="num">95.9</td><td class="num">62.5</td><td class="num">46.7</td><td class="num">18.09</td><td class="num best">75.7</td></tr>
-								<tr><td><strong>Gemini 3.8 Flash</strong></td><td class="num">97.0</td><td class="num">76.7</td><td class="num">86.0</td><td class="num">60.0</td><td class="num">23.3</td><td class="num">12.51</td><td class="num">68.6</td></tr>
-								<tr><td><strong>GLM 5.3 Flash</strong></td><td class="num">92.0</td><td class="num">66.7</td><td class="num">96.0</td><td class="num">60.0</td><td class="num">26.7</td><td class="num">9.95</td><td class="num">68.3</td></tr>
-								<tr><td><strong>Kimi K3</strong></td><td class="num">93.0</td><td class="num">63.3</td><td class="num">96.0</td><td class="num">52.0</td><td class="num">23.3</td><td class="num">8.03</td><td class="num">65.5</td></tr>
-								<tr><td><strong>Qwen3.8 Flash</strong></td><td class="num">88.0</td><td class="num">63.3</td><td class="num">90.0</td><td class="num">60.0</td><td class="num">23.3</td><td class="num">7.71</td><td class="num">64.9</td></tr>
-								<tr><td><strong>DeepSeek V4.1 Flash</strong></td><td class="num">94.0</td><td class="num">53.3</td><td class="num">94.0</td><td class="num">56.0</td><td class="num">26.7</td><td class="num">5.9</td><td class="num">64.8</td></tr>
-								<tr><td><strong>Mistral Large 4.0</strong></td><td class="num">74.0</td><td class="num">50.0</td><td class="num">86.0</td><td class="num">40.0</td><td class="num">16.7</td><td class="num">9.53</td><td class="num">53.3</td></tr>
-								<tr><td><strong>MiniMax M2.5</strong></td><td class="num">70.0</td><td class="num">45.0</td><td class="num">78.0</td><td class="num">24.0</td><td class="num">0.0</td><td class="num">10.2</td><td class="num">43.4</td></tr>
-							</tbody>
-						</table>
-						<div class="ai-table__caption">
-							n на датасет: MMLU 100 · TruthfulQA 60 · GSM8K 50 · BBH 25 · HumanEval 30.
-							Одинаковые промпты и грейдеры; латентность и ошибки логируются.
-						</div>
-					</div>
-
-					<div class="ai-block">
-						<h4 class="ai-block__title">Средний балл по 5 тестам</h4>
-						<div class="ai-bars">
-							<div class="ai-bar"><span class="ai-bar__label">Grok 4.7</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 75.7%"></span></span><span class="ai-bar__value">75.7</span></div>
-							<div class="ai-bar"><span class="ai-bar__label">Gemini 3.8 Flash</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 68.6%"></span></span><span class="ai-bar__value">68.6</span></div>
-							<div class="ai-bar"><span class="ai-bar__label">GLM 5.3 Flash</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 68.3%"></span></span><span class="ai-bar__value">68.3</span></div>
-							<div class="ai-bar"><span class="ai-bar__label">Kimi K3</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 65.5%"></span></span><span class="ai-bar__value">65.5</span></div>
-							<div class="ai-bar"><span class="ai-bar__label">Qwen3.8 Flash</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 64.9%"></span></span><span class="ai-bar__value">64.9</span></div>
-							<div class="ai-bar"><span class="ai-bar__label">DeepSeek V4.1 Flash</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 64.8%"></span></span><span class="ai-bar__value">64.8</span></div>
-							<div class="ai-bar"><span class="ai-bar__label">Mistral Large 4.0</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 53.3%"></span></span><span class="ai-bar__value">53.3</span></div>
-							<div class="ai-bar"><span class="ai-bar__label">MiniMax M2.5</span><span class="ai-bar__track"><span class="ai-bar__fill" style="width: 43.4%"></span></span><span class="ai-bar__value">43.4</span></div>
-						</div>
-					</div>
-
-					<details class="ai-acc" style="margin-top: 16px;">
-						<summary>Методология</summary>
-						<div class="ai-acc__body">
-							<p class="ai-text">Датасеты: MMLU (knowledge), TruthfulQA (hallucinations), GSM8K (math), BBH (logic), HumanEval (code).
-							Для всех моделей — одни и те же промпты, temperature 0 и автоматический грейдер. Accuracy = верных / отвеченных.
-							<code>err</code> — сетевые ошибки после ретраев (на отвеченном подмножестве accuracy не занижается).
-							Латентность — среднее время одного запроса, секунды.</p>
-							<p class="ai-text" style="margin-bottom: 0; font-size: 0.8rem;">С ошибками транспорта: Gemini 3.8 Flash · MMLU: 1 err / 99 answered; Grok 4.7 · MMLU: 5 err / 95 answered; Grok 4.7 · TruthfulQA: 4 err / 56 answered; Grok 4.7 · GSM8K: 1 err / 49 answered; Grok 4.7 · BBH: 1 err / 24 answered.</p>
-						</div>
-					</details>
-
-					<p class="ai-text" style="margin-top: 12px; font-size: 0.8rem;">Источник: <code>projects/hallucination-benchmark</code></p>
-				</div>
+				<p class="ai-text" style="margin-top: 12px; font-size: 0.8rem;">Источники: <code>hub/eval/results_retrieval.json</code> · <code>hub/eval/results_generation.json</code> · <code>hub/eval/results_refusal.json</code></p>
 			</section>
 		</div>
 	</div>

@@ -300,18 +300,6 @@
   letter-spacing: -0.01em;
   color: var(--ai-ink);
 }
-.ai-group__num {
-  display: grid;
-  place-items: center;
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--ai-accent-soft);
-  color: var(--ai-accent);
-  font-size: 0.72rem;
-  font-weight: 800;
-}
 .ai-group__caption {
   margin: 6px 0 0;
   font-size: 0.9rem;
