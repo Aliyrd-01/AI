@@ -279,6 +279,46 @@
   flex: 0 0 auto;
 }
 
+/* Benchmark groups */
+.ai-group {
+  margin: 38px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--ai-line);
+}
+.ai-group--first {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.ai-group__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ai-ink);
+}
+.ai-group__num {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--ai-accent-soft);
+  color: var(--ai-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.ai-group__caption {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ai-muted);
+}
+
 /* Sub-blocks */
 .ai-block { margin-top: 34px; }
 .ai-block:first-child { margin-top: 0; }

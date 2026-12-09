@@ -89,7 +89,7 @@
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · Benchmarks</div>
 					<h1 class="ai-hero__title">Benchmarks</h1>
-					<p class="ai-hero__lead">Мы строим RAG-системы и доказываем качество цифрами: retrieval, генерация и сравнение LLM на публичных бенчмарках.</p>
+					<p class="ai-hero__lead">Здесь два независимых замера: бенчмарк RAG-системы на 100 вопросах MS MARCO — поиск, ответы и отказы; и сравнение LLM на публичных тестах — чтобы выбрать модель для генерации.</p>
 				</div>
 			</header>
 
@@ -113,15 +113,24 @@
 
 				<div class="ai-chips" style="margin-bottom: 20px;">
 					<span class="ai-status ai-status--live">цифры из реальных прогонов</span>
-					<span class="ai-chip">LLM-судья</span>
-					<span class="ai-chip">Hit@5 / NDCG@10</span>
-					<span class="ai-chip">TruthfulQA</span>
-					<span class="ai-chip">GSM8K</span>
-					<span class="ai-chip">BBH</span>
+					<span class="ai-chip">RAG · Hit@5 / NDCG@10</span>
+					<span class="ai-chip">RAG · LLM-судья</span>
+					<span class="ai-chip">RAG · отказы</span>
+					<span class="ai-chip">Модели · TruthfulQA</span>
+					<span class="ai-chip">Модели · GSM8K</span>
+					<span class="ai-chip">Модели · BBH</span>
+				</div>
+
+				<div class="ai-group ai-group--first">
+					<h2 class="ai-group__title"><span class="ai-group__num">01</span>Бенчмарк RAG-системы</h2>
+					<p class="ai-group__caption">
+						Оценивает систему целиком: находит ли она нужные документы, отвечает ли по ним
+						и честно ли отказывается, когда ответа нет.
+					</p>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">📦 Бенчмарк RAG-системы: что вы получаете</h3>
+					<h3 class="ai-block__title">📦 Что входит и зачем это нужно</h3>
 					<p class="ai-lead">
 						Это измерительный стенд, который идёт вместе с системой и остаётся у вас.
 						Что в нём сделано:
@@ -226,6 +235,15 @@
 					<p class="ai-text" style="margin-top: 10px;">
 						refusal_rate по вопросам вне корпуса + контроль на in-corpus вопросах; сигналы: нет валидной цитаты /
 						модель сама отказалась / низкая уверенность retrieval.
+					</p>
+				</div>
+
+				<div class="ai-group">
+					<h2 class="ai-group__title"><span class="ai-group__num">02</span>Сравнение моделей</h2>
+					<p class="ai-group__caption">
+						Модель генерации — часть RAG-системы: от неё зависит, насколько ответ опирается на найденные
+						документы. Здесь 8 моделей одного класса проходят публичные тесты — это выбор модели,
+						а не оценка RAG.
 					</p>
 				</div>
 
