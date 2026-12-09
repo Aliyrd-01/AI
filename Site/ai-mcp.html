@@ -112,7 +112,7 @@
 				
 
 				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--live">10 инструментов · read-only</span>
+					<span class="ai-status ai-status--live">10 инструментов</span>
 					<span class="ai-chip">MCP</span>
 					<span class="ai-chip">Node.js SDK</span>
 					<span class="ai-chip">Streamable HTTP</span>
@@ -258,7 +258,7 @@ flowchart LR
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Свой сервер: зачем он нужен и как собрать другой</h3>
+					<h3 class="ai-block__title">Свой сервер: зачем он нужен</h3>
 					<p class="ai-lead">
 						Это пример реализации, а не единственный сервер: MCP — протокол, серверов можно поднять
 						сколько нужно, под каждый источник — CRM, файлы, внутренний API. Здесь показан полный цикл
@@ -272,17 +272,6 @@ flowchart LR
 						<code>insert</code>, <code>update</code>, DDL. Один сервер обслуживает всех потребителей:
 						SQL не размазан по коду воркфлоу.
 					</p>
-
-					<p class="ai-text" style="margin-top: 14px;">
-						<strong>Что меняется в новом сервере.</strong> Транспорт, авторизация, обработка ошибок
-						и лимиты — те же. Отличается только слой инструментов:
-					</p>
-					<ol class="ai-steps">
-						<li><strong>Описать инструменты</strong> — имя, описание, JSON Schema аргументов.</li>
-						<li><strong>Реализовать обработчики</strong> — валидация и параметризованный вызов источника.</li>
-						<li><strong>Поднять транспорт</strong> — Streamable HTTP и проверка Bearer-токена на входе.</li>
-						<li><strong>Подключить клиентов</strong> — нода MCP Client в n8n или SDK в агенте; инструменты проверить вручную.</li>
-					</ol>
 				</div>
 
 				<div class="ai-block">
