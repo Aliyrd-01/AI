@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Integrations — AI · Alexander Syrotenko</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Integration architecture: data sources, sinks and exchange protocols. Every connection has its purpose and current status.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-en.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Alexander Syrotenko</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-en.html" class="site-nav__link">Home</a></li>
+				<li><a href="portfolio-en.html" class="site-nav__link">Portfolio</a></li>
+				<li><a href="resume-en.html" class="site-nav__link">Resume</a></li>
+				<li><a href="docs-en.html" class="site-nav__link">Documentation</a></li>
+				<li><a href="ai-en.html"   class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-integrations-en.html" class="lang-btn active">EN</a>
+					<a href="ai-integrations.html"    class="lang-btn">RU</a>
+					<a href="ai-integrations-ua.html"    class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Toggle menu">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Information sections</div>
+					<h1 class="ai-hero__title">Integrations</h1>
+					<p class="ai-hero__lead">Integration architecture: data sources, sinks and exchange protocols. Every connection has its purpose and current status.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="AI sections">
+				<a href="ai-en.html" class="ai-subnav__link">Overview</a>
+				<a href="ai-rag-en.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n-en.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-en.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp-en.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks-en.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified-en.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-en.html" class="ai-subnav__link">🧩 Projects</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-en.html" class="ai-subnav__link is-active">🔌 Integrations</a>
+				<a href="ai-security-en.html" class="ai-subnav__link">🔐 Security</a>
+				<a href="ai-testing-en.html" class="ai-subnav__link">🧪 Testing</a>
+			</nav>
+
+<section class="ai-section" id="p-integrations">
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--live">connection matrix · protocols</span>
+					<span class="ai-chip">✅ working connection</span>
+					<span class="ai-chip">⚪ enabled per task</span>
+				</div>
+
+				<div class="ai-block" style="margin-top: 0;">
+					<h3 class="ai-block__title">Diagram</h3>
+					<div class="ai-mermaid">
+						<pre class="mermaid">
+flowchart LR
+  D[["Documents"]] --> R["RAG index · Qdrant"]
+  W[["Web / RSS"]] --> N["n8n workflows"]
+  F[["Web form"]] --> N
+  TG[["Telegram"]] <--> N
+  R <--> A["Agent · LLM"]
+  S[("PostgreSQL CRM")] <--> M["MCP bridge"]
+  M <--> A
+  A --> O[["Answer / report"]]
+  N --> S
+						</pre>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">The processing in the middle is the RAG index (Qdrant), the MCP bridge to SQL and the n8n workflows; the diagram reflects the working configuration of the project.</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Sources (input)</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Source</th><th>Protocol</th><th>Goes to</th><th>Status</th><th>Configuration</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Documents (txt, md, docx, pdf)</td><td>Files → chunks</td><td>RAG index · Qdrant</td><td>✅ active</td><td>Folder/archive, chunking rules</td></tr>
+								<tr><td>Web pages</td><td>HTTP + parsing</td><td>Web Surfer · research flow</td><td>✅ active</td><td>Domain list, depth limits</td></tr>
+								<tr><td>PostgreSQL (CRM)</td><td>Read-only SQL · MCP</td><td>Unified Agent, n8n</td><td>✅ active</td><td>Host/port/DB, read-only role, MCP_TOKEN</td></tr>
+								<tr><td>MySQL</td><td>SQL · MCP</td><td>MCP MySQL server</td><td>⚪ in the repo</td><td>Host/port/DB, credentials</td></tr>
+								<tr><td>Telegram (incoming)</td><td>Long polling / webhook</td><td>n8n Support &amp; Escalation</td><td>✅ active</td><td>Bot token, operator chat id</td></tr>
+								<tr><td>Lead web form</td><td>Webhook · Basic Auth</td><td>n8n Lead Qualification</td><td>✅ active</td><td>Webhook URL, form credentials</td></tr>
+								<tr><td>RSS feeds</td><td>RSS / Atom</td><td>n8n Content Publisher</td><td>✅ active</td><td>Feed URL, launch schedule</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Sinks (output)</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Sink</th><th>Protocol</th><th>What it does</th><th>Status</th><th>Configuration</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Qdrant Cloud</td><td>REST · vector DB</td><td>Stores the index and serves chunks</td><td>✅ active</td><td>QDRANT_URL, API key, collection</td></tr>
+								<tr><td>PostgreSQL (CRM)</td><td>SQL · native nodes / MCP</td><td>Reads and upserts leads</td><td>✅ active</td><td>Credentials, table schema</td></tr>
+								<tr><td>Telegram (replies, alerts)</td><td>Bot API</td><td>Reply to the client, alert the operator</td><td>✅ active</td><td>Bot token</td></tr>
+								<tr><td>LLM API (OpenAI-compatible)</td><td>HTTPS · chat completions</td><td>RAG generation, agent, LLM judge</td><td>✅ active</td><td>API key, base URL, model</td></tr>
+								<tr><td>MCP clients (Claude, Inspector)</td><td>MCP · Streamable HTTP</td><td>Talk to our MCP servers</td><td>✅ active</td><td>URL /mcp + Bearer token</td></tr>
+								<tr><td>Any HTTP/REST service</td><td>HTTP · n8n node</td><td>CRM, ERP, internal APIs</td><td>⚪ in the repo</td><td>URL, method, authorisation</td></tr>
+								<tr><td>Result files (CSV, SQL, DOCX)</td><td>Files</td><td>Export of reports and data</td><td>✅ active</td><td>—</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">LLM providers</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card">
+							<div class="ai-card__title">Primary LLM Gateway ✅</div>
+							<p class="ai-card__text">The demo's main model: a tool-calling LLM through an OpenAI-compatible API.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">8 models in the benchmark ✅</div>
+							<p class="ai-card__text">Grok, Gemini, GLM, Kimi, Qwen, DeepSeek, Mistral, MiniMax.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Any OpenAI-compatible API ✅</div>
+							<p class="ai-card__text">Change the base URL and the model in <code>.env</code>.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">How to connect a new source</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">1 · Contract</div>
+							<p class="ai-card__text">We describe how the data is obtained: API/file/webhook, authorisation, frequency, volume.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">2 · Wiring</div>
+							<p class="ai-card__text">A tool in the agent, an n8n node or an ingest into the RAG index — depending on the scenario.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">3 · Verification</div>
+							<p class="ai-card__text">A run on the eval set or scenarios: metrics before/after, call trace.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<div class="ai-callout">
+						<div class="ai-callout__icon">ℹ️</div>
+						<div>
+							<p>A status of “active” means the connection works in the current configuration; “enabled per task” means the integration is implemented and is wired up per project.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">See also</h3>
+					<div class="ai-inline-links">
+						<a href="ai-mcp-en.html" class="ai-link">🔌 MCP servers: SQL through chat</a>
+						<a href="ai-rag-en.html" class="ai-link">🔎 RAG system: retrieval and citations</a>
+						<a href="ai-n8n-en.html" class="ai-link">🔗 n8n pipelines</a>
+						<a href="ai-unified-en.html" class="ai-link">🧭 Unified Agent: RAG + CRM</a>
+					</div>
+				</div>
+
+			</section>
+		</div>
+	</div>
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Alexander Syrotenko</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Alexander Syrotenko. All rights reserved.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-en.html">Home</a></li>
+					<li><a href="portfolio-en.html">Portfolio</a></li>
+					<li><a href="resume-en.html">Resume</a></li>
+					<li><a href="docs-en.html">Documentation</a></li>
+					<li><a href="ai-en.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

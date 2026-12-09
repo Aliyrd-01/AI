@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<title>Benchmarks — AI · Олександр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Бенчмарк RAG-системи на 100 питаннях MS MARCO: пошук, якість відповідей з LLM-суддею та чесні відмови.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-ua.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Олександр Сиротенко</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-ua.html" class="site-nav__link">Головна</a></li>
+				<li><a href="portfolio-ua.html" class="site-nav__link">Портфоліо</a></li>
+				<li><a href="resume-ua.html" class="site-nav__link">Резюме</a></li>
+				<li><a href="docs-ua.html" class="site-nav__link">Документація</a></li>
+				<li><a href="ai-ua.html"   class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-benchmarks-en.html" class="lang-btn">EN</a>
+					<a href="ai-benchmarks.html"    class="lang-btn">RU</a>
+					<a href="ai-benchmarks-ua.html"    class="lang-btn active">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Відкрити меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · Benchmarks</div>
+					<h1 class="ai-hero__title">Benchmarks</h1>
+					<p class="ai-hero__lead">Бенчмарк RAG-системи на 100 питаннях MS MARCO: пошук, якість відповідей і чесні відмови.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Розділи AI">
+				<a href="ai-ua.html" class="ai-subnav__link">Огляд</a>
+				<a href="ai-rag-ua.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n-ua.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-ua.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp-ua.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks-ua.html" class="ai-subnav__link is-active">📊 Benchmarks</a>
+				<a href="ai-unified-ua.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-ua.html" class="ai-subnav__link">🧩 Проєкти</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-ua.html" class="ai-subnav__link">🔌 Інтеграції</a>
+				<a href="ai-security-ua.html" class="ai-subnav__link">🔐 Безпека</a>
+				<a href="ai-testing-ua.html" class="ai-subnav__link">🧪 Тестування</a>
+			</nav>
+
+<section class="ai-section" id="p-bench">
+				
+
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--live">цифри з реальних прогонів</span>
+					<span class="ai-chip">Hit@5 / NDCG@10</span>
+					<span class="ai-chip">LLM-суддя</span>
+					<span class="ai-chip">відмови</span>
+				</div>
+
+				<div class="ai-group ai-group--first">
+					<h2 class="ai-group__title">Бенчмарк RAG-системи</h2>
+					<p class="ai-group__caption">
+						Оцінює систему загалом: чи знаходить вона потрібні документи, чи відповідає за ними
+						і чи чесно відмовляється, коли відповіді немає.
+					</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">📦 Що входить і для чого це потрібно</h3>
+					<p class="ai-lead">
+						Як влаштований замір:
+					</p>
+					<ol class="ai-steps" style="margin-top: 14px;">
+						<li><strong>Набір зі 100 питань MS MARCO з відомими правильними документами.</strong>
+						До нього потрапляють лише питання, у яких правильний документ реально є в індексі — інакше
+						пошук карали б за прогалини корпусу, а не за якість.</li>
+						<li><strong>Прогін стратегій пошуку</strong> — dense, sparse, hybrid, HyDE, CrossEncoder —
+						за Hit@5/10, MRR@10, NDCG@10 і латентністю.</li>
+						<li><strong>Оцінка відповідей у двох площинах:</strong> LLM-суддя (інша модель, не та, що відповідає)
+						виставляє faithfulness та answer relevancy, а структурна перевірка звіряє кожну цитату з реально
+						витягнутим фрагментом — це факт, а не думка моделі.</li>
+						<li><strong>Замір чесності:</strong> 26 питань поза корпусом і 10 контрольних. Система має
+						відмовитися, коли відповіді немає, і не відмовити, коли вона є.</li>
+						<li><strong>Результати складаються в JSON</strong> і показуються в дашборді: прогін повторюється
+						однією командою й порівнюється з попереднім.</li>
+					</ol>
+
+					<p class="ai-text" style="margin-top: 16px;">
+						<strong>Навіщо це потрібно.</strong> Без базової лінії будь-яка доробка — «здається, стало краще».
+						З нею видно, що CrossEncoder підняв NDCG@10 з 0.59 до 0.73, а HyDE додав секунди
+						без помітного виграшу. Після зміни моделі, промпту або поповнення бази той самий прогін
+						показує, чи впала якість. Це і є контроль деградації.
+					</p>
+
+					<p class="ai-text">
+						<strong>Чому власний стенд, а не готовий бенчмарк.</strong> Готові бенчмарки та бібліотеки
+						метрик (BEIR, MTEB, RAGAS) дають власні датасети й реалізації метрик, але не дають головного —
+						набору питань із правильними документами для ваших даних: його все одно треба зібрати.
+						Без такого набору цифри не відповідають на питання, чи працює система на ваших документах.
+						До того ж метрики RAGAS будуються на окремій моделі-судді, тому залежать від моделі,
+						промпту й версії бібліотеки, а перевірити за ними конкретну цитату або відмову не можна.
+						Тому скрипти заміру, відбір питань, промпти судді, структурні перевірки та пороги — власні;
+						для демо дані й розмітку релевантності взято з відкритого джерела (MS MARCO qrels). Стенд запускає
+						той самий пайплайн і ті самі моделі, що в роботі, не потребує зайвих залежностей, а результати
+						зберігає в JSON — їх можна порівнювати між прогонами.
+					</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Retrieval — 100 питань MS MARCO</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Strategy</th><th>Hit@5</th><th>Hit@10</th><th>MRR@10</th><th>NDCG@10</th><th>avg s</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>dense_only</td><td class="num">0.8000</td><td class="num">0.9000</td><td class="num">0.5394</td><td class="num">0.6231</td><td class="num">0.321</td></tr>
+								<tr><td>sparse_only</td><td class="num">0.5400</td><td class="num">0.6900</td><td class="num">0.3563</td><td class="num">0.4349</td><td class="num">0.196</td></tr>
+								<tr><td>hybrid</td><td class="num">0.7500</td><td class="num">0.8700</td><td class="num">0.4997</td><td class="num">0.5869</td><td class="num">0.190</td></tr>
+								<tr><td>hybrid_diverse</td><td class="num">0.6900</td><td class="num">0.8000</td><td class="num">0.4732</td><td class="num">0.5492</td><td class="num">0.203</td></tr>
+								<tr><td>dense_hyde</td><td class="num">0.7800</td><td class="num">0.9000</td><td class="num">0.5594</td><td class="num">0.6392</td><td class="num">3.136</td></tr>
+								<tr><td>hybrid_hyde</td><td class="num">0.8100</td><td class="num">0.8800</td><td class="num">0.5345</td><td class="num">0.6155</td><td class="num">2.672</td></tr>
+								<tr><td><strong>Hybrid + CrossEncoder (best)</strong></td><td class="num best">0.8600</td><td class="num best">0.9400</td><td class="num best">0.6595</td><td class="num best">0.7287</td><td class="num">3.692</td></tr>
+								<tr><td>w0.0</td><td class="num">0.8000</td><td class="num">0.9000</td><td class="num">0.5394</td><td class="num">0.6231</td><td class="num">0.281</td></tr>
+								<tr><td>w0.25</td><td class="num">0.7500</td><td class="num">0.8700</td><td class="num">0.5257</td><td class="num">0.6073</td><td class="num">0.737</td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							Ключовий висновок: основний приріст дає <strong>CrossEncoder</strong> — NDCG@10 0.73
+							проти 0.59 у hybrid; HyDE додає 2–3 секунди й помітного виграшу не дає.
+							w0.0 збігається з dense_only — це нульова вага sparse у weighted-RRF. Цифри —
+							внутрішнє порівняння стратегій на 100 питаннях, а не лідерборд MS MARCO:
+							корпус — підвибірка 310k пасажів, розмітка бінарна.
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Генерація — LLM-суддя</h3>
+					<div class="ai-metrics">
+						<div class="ai-metric"><div class="ai-metric__label">Faithfulness</div><div class="ai-metric__value ai-metric__value--ok">0.952</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Answer relevancy</div><div class="ai-metric__value ai-metric__value--ok">0.926</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Citations valid</div><div class="ai-metric__value">1.000</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">avg eval</div><div class="ai-metric__value">30.2s</div></div>
+					</div>
+					<p class="ai-text" style="margin-top: 10px; font-size: 0.8rem;">Суддя: <code>окрема модель</code> · Модель-відповідач: <code>основна модель</code> · n=50</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Відмови (OOD) — чесність системи</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-metric">
+							<div class="ai-metric__label">Частота відмов (OOD)</div>
+							<div class="ai-metric__value ai-metric__value--ok">1.000</div>
+							<div class="ai-metric__hint">ціль ≥ 0.70</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Хибні відмови (in-corpus)</div>
+							<div class="ai-metric__value ai-metric__value--ok">0.000</div>
+							<div class="ai-metric__hint">не більше 0.10</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Вердикт</div>
+							<div class="ai-metric__value ai-metric__value--ok">PASS ✅</div>
+							<div class="ai-metric__hint">26 OOD + 10 контрольних питань</div>
+						</div>
+					</div>
+					<p class="ai-text" style="margin-top: 10px;">
+						refusal_rate на питаннях поза корпусом + контроль на in-corpus питаннях; сигнали: немає валідної цитати /
+						модель сама відмовилась / низька впевненість retrieval.
+					</p>
+				</div>
+
+				<p class="ai-text" style="margin-top: 12px; font-size: 0.8rem;">Джерела: <code>hub/eval/results_retrieval.json</code> · <code>hub/eval/results_generation.json</code> · <code>hub/eval/results_refusal.json</code></p>
+			</section>
+		</div>
+	</div>
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Олександр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Олександр Сиротенко. Усі права захищені.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-ua.html">Головна</a></li>
+					<li><a href="portfolio-ua.html">Портфоліо</a></li>
+					<li><a href="resume-ua.html">Резюме</a></li>
+					<li><a href="docs-ua.html">Документація</a></li>
+					<li><a href="ai-ua.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

@@ -143,7 +143,7 @@
 								<option value="hybrid_diverse">Hybrid + MMR diversity</option>
 								<option value="hybrid_weighted">Hybrid — weighted RRF</option>
 								<option value="hybrid_hyde">Hybrid + HyDE (гипотетический ответ)</option>
-								<option value="hybrid_hyde_cross_encoder">Hybrid + HyDE + CrossEncoder — лучшее качество</option>
+								<option value="hybrid_hyde_cross_encoder">Hybrid + HyDE + CrossEncoder</option>
 								<option value="multi_query">Multi-query (LLM переписывает запрос) + hybrid</option>
 								<option value="hybrid_llm_rerank">Hybrid + LLM rerank</option>
 								<option value="dense_hyde">Dense + HyDE</option>
@@ -369,11 +369,11 @@
 								</tr>
 								<tr>
 									<td>hybrid</td>
-									<td class="num">0.7333</td>
-									<td class="num">0.8667</td>
-									<td class="num">0.5359</td>
-									<td class="num">0.6149</td>
-									<td class="num">0.402</td>
+									<td class="num">0.7500</td>
+									<td class="num">0.8700</td>
+									<td class="num">0.4997</td>
+									<td class="num">0.5869</td>
+									<td class="num">0.190</td>
 								</tr>
 								<tr>
 									<td>hybrid_diverse</td>
@@ -401,11 +401,11 @@
 								</tr>
 								<tr>
 									<td><strong>Hybrid + CrossEncoder (best)</strong></td>
-									<td class="num best">0.8667</td>
-									<td class="num best">0.9000</td>
-									<td class="num best">0.6694</td>
-									<td class="num best">0.7276</td>
-									<td class="num">0.976</td>
+									<td class="num best">0.8600</td>
+									<td class="num best">0.9400</td>
+									<td class="num best">0.6595</td>
+									<td class="num best">0.7287</td>
+									<td class="num">3.692</td>
 								</tr>
 								<tr>
 									<td>w0.0</td>
@@ -426,8 +426,10 @@
 							</tbody>
 						</table>
 						<div class="ai-table__caption">
-							Ключевой вывод: основной прирост даёт <strong>CrossEncoder</strong>; HyDE и multi-query на этом корпусе не помогают.
+							Ключевой вывод: основной прирост даёт <strong>CrossEncoder</strong> — NDCG@10 0.73
+							против 0.59 у hybrid; HyDE добавляет 2–3 секунды и заметного выигрыша не даёт.
 							Hit@K / MRR@10 / NDCG@10 — доли 0–1, avg s — средняя латентность запроса.
+							Цифры — внутреннее сравнение стратегий на 100 вопросах, а не лидерборд MS MARCO.
 						</div>
 					</div>
 				</div>

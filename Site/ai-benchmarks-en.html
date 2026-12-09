@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Benchmarks — AI · Alexander Syrotenko</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="RAG system benchmark on 100 MS MARCO questions: retrieval, answer quality with an LLM judge, and honest refusals.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-en.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Alexander Syrotenko</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-en.html" class="site-nav__link">Home</a></li>
+				<li><a href="portfolio-en.html" class="site-nav__link">Portfolio</a></li>
+				<li><a href="resume-en.html" class="site-nav__link">Resume</a></li>
+				<li><a href="docs-en.html" class="site-nav__link">Documentation</a></li>
+				<li><a href="ai-en.html"   class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-benchmarks-en.html" class="lang-btn active">EN</a>
+					<a href="ai-benchmarks.html"    class="lang-btn">RU</a>
+					<a href="ai-benchmarks-ua.html"    class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Toggle menu">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · Benchmarks</div>
+					<h1 class="ai-hero__title">Benchmarks</h1>
+					<p class="ai-hero__lead">A RAG system benchmark on 100 MS MARCO questions: retrieval, answer quality and honest refusals.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="AI sections">
+				<a href="ai-en.html" class="ai-subnav__link">Overview</a>
+				<a href="ai-rag-en.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n-en.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-en.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp-en.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks-en.html" class="ai-subnav__link is-active">📊 Benchmarks</a>
+				<a href="ai-unified-en.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-en.html" class="ai-subnav__link">🧩 Projects</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-en.html" class="ai-subnav__link">🔌 Integrations</a>
+				<a href="ai-security-en.html" class="ai-subnav__link">🔐 Security</a>
+				<a href="ai-testing-en.html" class="ai-subnav__link">🧪 Testing</a>
+			</nav>
+
+<section class="ai-section" id="p-bench">
+				
+
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--live">figures from real runs</span>
+					<span class="ai-chip">Hit@5 / NDCG@10</span>
+					<span class="ai-chip">LLM judge</span>
+					<span class="ai-chip">refusals</span>
+				</div>
+
+				<div class="ai-group ai-group--first">
+					<h2 class="ai-group__title">RAG system benchmark</h2>
+					<p class="ai-group__caption">
+						Evaluates the system end to end: does it find the right documents, answer from them,
+						and refuse honestly when there is no answer.
+					</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">📦 What is measured and why</h3>
+					<p class="ai-lead">
+						How the measurement works:
+					</p>
+					<ol class="ai-steps" style="margin-top: 14px;">
+						<li><strong>A set of 100 MS MARCO questions with known correct documents.</strong>
+						Only questions whose correct document is actually present in the index are included — otherwise
+						search would be penalised for gaps in the corpus rather than for quality.</li>
+						<li><strong>A run of search strategies</strong> — dense, sparse, hybrid, HyDE, CrossEncoder —
+						scored by Hit@5/10, MRR@10, NDCG@10 and latency.</li>
+						<li><strong>Answer evaluation on two levels:</strong> an LLM judge (a different model from the one answering)
+						scores faithfulness and answer relevancy, while a structural check matches every citation against the actually
+						retrieved fragment — that is a fact, not a model opinion.</li>
+						<li><strong>An honesty measurement:</strong> 26 out-of-corpus questions and 10 control questions. The system must
+						refuse when there is no answer and must not refuse when there is one.</li>
+						<li><strong>Results are written to JSON</strong> and shown in a dashboard: a run is repeated
+						with one command and compared to the previous one.</li>
+					</ol>
+
+					<p class="ai-text" style="margin-top: 16px;">
+						<strong>Why this matters.</strong> Without a baseline, any change is “it seems better”.
+						With it, you can see that CrossEncoder raised NDCG@10 from 0.59 to 0.73, while HyDE added seconds
+						without a noticeable gain. After a model change, a prompt change or a corpus update, the same run
+						shows whether quality dropped. That is how degradation is controlled.
+					</p>
+
+					<p class="ai-text">
+						<strong>Why a custom harness instead of an off-the-shelf benchmark.</strong> Ready-made benchmarks and metric
+						libraries (BEIR, MTEB, RAGAS) provide their own datasets and metric implementations, but not the main thing —
+						a set of questions with correct documents for your data: it still has to be built.
+						Without such a set, the numbers do not answer whether the system works on your documents.
+						On top of that, RAGAS metrics rely on a separate judge model, so they depend on the model,
+						the prompt and the library version, and they cannot verify a specific citation or a refusal.
+						That is why the measurement scripts, question selection, judge prompts, structural checks and thresholds are custom;
+						for the demo, the data and relevance labels are taken from an open source (MS MARCO qrels). The harness runs
+						the same pipeline and the same models as in production, needs no extra dependencies, and stores results
+						in JSON — so runs can be compared.
+					</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Retrieval — 100 MS MARCO questions</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Strategy</th><th>Hit@5</th><th>Hit@10</th><th>MRR@10</th><th>NDCG@10</th><th>avg s</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>dense_only</td><td class="num">0.8000</td><td class="num">0.9000</td><td class="num">0.5394</td><td class="num">0.6231</td><td class="num">0.321</td></tr>
+								<tr><td>sparse_only</td><td class="num">0.5400</td><td class="num">0.6900</td><td class="num">0.3563</td><td class="num">0.4349</td><td class="num">0.196</td></tr>
+								<tr><td>hybrid</td><td class="num">0.7500</td><td class="num">0.8700</td><td class="num">0.4997</td><td class="num">0.5869</td><td class="num">0.190</td></tr>
+								<tr><td>hybrid_diverse</td><td class="num">0.6900</td><td class="num">0.8000</td><td class="num">0.4732</td><td class="num">0.5492</td><td class="num">0.203</td></tr>
+								<tr><td>dense_hyde</td><td class="num">0.7800</td><td class="num">0.9000</td><td class="num">0.5594</td><td class="num">0.6392</td><td class="num">3.136</td></tr>
+								<tr><td>hybrid_hyde</td><td class="num">0.8100</td><td class="num">0.8800</td><td class="num">0.5345</td><td class="num">0.6155</td><td class="num">2.672</td></tr>
+								<tr><td><strong>Hybrid + CrossEncoder (best)</strong></td><td class="num best">0.8600</td><td class="num best">0.9400</td><td class="num best">0.6595</td><td class="num best">0.7287</td><td class="num">3.692</td></tr>
+								<tr><td>w0.0</td><td class="num">0.8000</td><td class="num">0.9000</td><td class="num">0.5394</td><td class="num">0.6231</td><td class="num">0.281</td></tr>
+								<tr><td>w0.25</td><td class="num">0.7500</td><td class="num">0.8700</td><td class="num">0.5257</td><td class="num">0.6073</td><td class="num">0.737</td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							Key takeaway: the main gain comes from <strong>CrossEncoder</strong> — NDCG@10 0.73
+							versus 0.59 for hybrid; HyDE adds 2–3 seconds and gives no noticeable gain.
+							w0.0 matches dense_only — it is the zero sparse weight in weighted RRF. The figures are an
+							internal comparison of strategies on 100 questions, not the MS MARCO leaderboard:
+							the corpus is a 310k-passage subset and the labels are binary.
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Generation — LLM judge</h3>
+					<div class="ai-metrics">
+						<div class="ai-metric"><div class="ai-metric__label">Faithfulness</div><div class="ai-metric__value ai-metric__value--ok">0.952</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Answer relevancy</div><div class="ai-metric__value ai-metric__value--ok">0.926</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Citations valid</div><div class="ai-metric__value">1.000</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">avg eval</div><div class="ai-metric__value">30.2s</div></div>
+					</div>
+					<p class="ai-text" style="margin-top: 10px; font-size: 0.8rem;">Judge: <code>separate model</code> · Answering model: <code>main model</code> · n=50</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Refusals (OOD) — system honesty</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-metric">
+							<div class="ai-metric__label">Refusal rate (OOD)</div>
+							<div class="ai-metric__value ai-metric__value--ok">1.000</div>
+							<div class="ai-metric__hint">target ≥ 0.70</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">False refusals (in-corpus)</div>
+							<div class="ai-metric__value ai-metric__value--ok">0.000</div>
+							<div class="ai-metric__hint">no more than 0.10</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Verdict</div>
+							<div class="ai-metric__value ai-metric__value--ok">PASS ✅</div>
+							<div class="ai-metric__hint">26 OOD + 10 control questions</div>
+						</div>
+					</div>
+					<p class="ai-text" style="margin-top: 10px;">
+						refusal_rate on out-of-corpus questions plus a control check on in-corpus questions; signals: no valid citation /
+						the model refused by itself / low retrieval confidence.
+					</p>
+				</div>
+
+				<p class="ai-text" style="margin-top: 12px; font-size: 0.8rem;">Sources: <code>hub/eval/results_retrieval.json</code> · <code>hub/eval/results_generation.json</code> · <code>hub/eval/results_refusal.json</code></p>
+			</section>
+		</div>
+	</div>
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Alexander Syrotenko</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Alexander Syrotenko. All rights reserved.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-en.html">Home</a></li>
+					<li><a href="portfolio-en.html">Portfolio</a></li>
+					<li><a href="resume-en.html">Resume</a></li>
+					<li><a href="docs-en.html">Documentation</a></li>
+					<li><a href="ai-en.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

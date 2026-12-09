@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Agents — AI · Alexander Syrotenko</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="AutoAgent fork (HKUDS, MIT): a multi-agent core where a dispatcher assigns work to specialised agents (files, web, code). Three flows as implementation examples with ready run artifacts.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-en.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Alexander Syrotenko</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-en.html" class="site-nav__link">Home</a></li>
+				<li><a href="portfolio-en.html" class="site-nav__link">Portfolio</a></li>
+				<li><a href="resume-en.html" class="site-nav__link">Resume</a></li>
+				<li><a href="docs-en.html" class="site-nav__link">Documentation</a></li>
+				<li><a href="ai-en.html"   class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-agents-en.html" class="lang-btn active">EN</a>
+					<a href="ai-agents.html"    class="lang-btn">RU</a>
+					<a href="ai-agents-ua.html"    class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Toggle menu">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · Agents</div>
+					<h1 class="ai-hero__title">Agents</h1>
+					<p class="ai-hero__lead">A fork of <strong>AutoAgent (HKUDS, MIT)</strong>: a multi-agent core where a dispatcher assigns work to specialised agents (files, web, code). The three flows below are implementation examples built on this approach, with ready run artifacts.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="AI sections">
+				<a href="ai-en.html" class="ai-subnav__link">Overview</a>
+				<a href="ai-rag-en.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n-en.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-en.html" class="ai-subnav__link is-active">🤖 Agents</a>
+				<a href="ai-mcp-en.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks-en.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified-en.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-en.html" class="ai-subnav__link">🧩 Projects</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-en.html" class="ai-subnav__link">🔌 Integrations</a>
+				<a href="ai-security-en.html" class="ai-subnav__link">🔐 Security</a>
+				<a href="ai-testing-en.html" class="ai-subnav__link">🧪 Testing</a>
+			</nav>
+
+<section class="ai-section" id="p-agents">
+				
+
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--live">AutoAgent · 3 examples</span>
+					<span class="ai-chip">AutoAgent (HKUDS)</span>
+					<span class="ai-chip">multi-model</span>
+					<span class="ai-chip">pytest</span>
+					<span class="ai-chip">MCP</span>
+				</div>
+				<div class="ai-block" style="margin-top: 0;">
+					<h3 class="ai-block__title">Architecture</h3>
+					<div class="ai-mermaid">
+						<pre class="mermaid">
+flowchart LR
+  U([Task]) --> TR["System Triage Agent"]
+  TR --> CD["Coding Agent"]
+  TR --> WS["Web Surfer"]
+  TR --> FS["File Surfer"]
+  FS --> R([Result])
+  WS --> R
+  CD --> R
+						</pre>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">The head System Triage Agent takes a natural-language task and delegates it to sub-agents — File Surfer (local files and documents), Web Surfer (web search) and Coding Agent (code, refactoring, tests). Results are collected into one answer.</p>
+				</div>
+
+
+				<!-- Comparison -->
+				<div class="ai-block">
+					<h3 class="ai-block__title">How Agents differs from the Unified Agent</h3>
+					<p class="ai-text" style="margin-bottom: 12px;">
+						In short: <strong>Agents</strong> is “do the work for me” (multi-step, offline cases).
+						<strong>Unified Agent</strong> is “answer a question from my data” (dialogue, online).
+					</p>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr>
+									<th></th>
+									<th>🤖 Agents</th>
+									<th>🧭 Unified Agent</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><strong>What it is</strong></td>
+									<td>The AutoAgent multi-agent framework: a dispatcher agent plus specialised agents (files, web, code)</td>
+									<td>One agent with tools: a knowledge base and a CRM</td>
+								</tr>
+								<tr>
+									<td><strong>How it works</strong></td>
+									<td>Splits the task into subtasks, assigns roles, collects artifacts; models are chosen per phase</td>
+									<td>Chooses the tool for the question itself: document search or SQL in the CRM</td>
+								</tr>
+								<tr>
+									<td><strong>What you get</strong></td>
+									<td>A report with sources, fixed code plus tests, a table plus SQL — ready run artifacts</td>
+									<td>A chat answer tagged [KB]/[DB], a call trace, tokens and cost</td>
+								</tr>
+								<tr>
+									<td><strong>How to see it</strong></td>
+									<td>Offline cases: artifacts in the repository, run from the CLI</td>
+									<td>An interactive demo on the site: ask anything</td>
+								</tr>
+								<tr>
+									<td><strong>When to choose it</strong></td>
+									<td>You need an autonomous executor for a complex multi-step task</td>
+									<td>You need answers from your documents and CRM data in a dialogue</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="ai-inline-links">
+						<a href="ai-unified-en.html" class="ai-link">Go to the Unified Agent →</a>
+					</div>
+				</div>
+
+				<!-- AutoAgent -->
+				<div class="ai-block">
+					<h3 class="ai-block__title">AutoAgent — routing tasks to sub-agents</h3>
+					<p class="ai-lead">
+						The open-source <strong>AutoAgent (HKUDS)</strong> framework: the head <strong>System Triage Agent</strong>
+						takes a natural-language task and delegates it to sub-agents — <strong>File Surfer</strong>
+						(local files and documents), <strong>Web Surfer</strong> (web search) and
+						<strong>Coding Agent</strong> (code, refactoring, tests). Results are collected into one answer.
+					</p>
+					<p class="ai-text" style="margin-top: 12px;">
+						<strong>This is the core of the project.</strong> The three flows below are <strong>implementation examples</strong> of the same
+						“dispatcher → specialised agents” scheme: they follow the framework's architecture and run on our
+						orchestration over chat-completions — so a run is reproducible and the result stays verifiable
+						(pytest, pandas validation, artifacts in the run folder).
+					</p>
+
+					<div class="ai-metrics" style="margin-bottom: 16px;">
+						<div class="ai-metric">
+							<div class="ai-metric__label">Flows</div>
+							<div class="ai-metric__value">3</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Models</div>
+							<div class="ai-metric__value">4</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Agents</div>
+							<div class="ai-metric__value">1 + 3</div>
+						</div>
+					</div>
+
+					<div class="ai-pipeline">
+						<div class="ai-step"><div class="ai-step__title">Task</div><div class="ai-step__text">natural language</div></div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--accent"><div class="ai-step__title">System Triage Agent</div><div class="ai-step__text">routing</div></div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step"><div class="ai-step__title">Coding Agent</div><div class="ai-step__text">code · refactoring · tests</div></div>
+						<div class="ai-step"><div class="ai-step__title">Web Surfer</div><div class="ai-step__text">web search</div></div>
+						<div class="ai-step"><div class="ai-step__title">File Surfer</div><div class="ai-step__text">local files</div></div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--ok"><div class="ai-step__title">Result</div><div class="ai-step__text">single answer</div></div>
+					</div>
+				</div>
+
+				<!-- Flows -->
+				<div class="ai-block">
+					<h3 class="ai-block__title">3 flows — implementation examples</h3>
+
+					<details class="ai-acc ai-flow" data-flow="1" open>
+						<summary><span class="ai-flow__num">01</span><span class="ai-flow__title">Research assistant</span><span class="ai-flow__tag">web + files</span></summary>
+						<div class="ai-acc__body">
+							<p class="ai-text"><strong>Task:</strong> collect facts on a topic from the web and local documents, and produce a report with source links.</p>
+							<ul class="ai-list">
+								<li><strong>Planner</strong> — 2–4 subtasks + search queries</li>
+								<li><strong>Web Surfer</strong> — DuckDuckGo, domain deduplication, page text</li>
+								<li><strong>File Surfer</strong> — local <code>sources/</code> by keyword match</li>
+								<li><strong>Compiler</strong> — a report with <code>[n]</code> links, discrepancies and limitations</li>
+							</ul>
+							<p class="ai-text" style="margin-top: 12px;"><strong>Value:</strong> a report with citations and source verification; input is a question, output is <code>report.md</code> and <code>report.docx</code>.</p>
+
+							<div class="ai-pipeline" style="margin: 14px 0;">
+								<div class="ai-step"><div class="ai-step__title">Task</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">Planner</div><div class="ai-step__text">subtasks + queries</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Web Surfer</div><div class="ai-step__text">web</div></div>
+								<div class="ai-step"><div class="ai-step__title">File Surfer</div><div class="ai-step__text">local sources</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--ok"><div class="ai-step__title">Compiler</div><div class="ai-step__text">report.md / .docx</div></div>
+							</div>
+
+							<div class="ai-metrics" style="margin-bottom: 14px;">
+								<div class="ai-metric"><div class="ai-metric__label">Subtasks</div><div class="ai-metric__value">4</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">Sources</div><div class="ai-metric__value">8</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">Local / web</div><div class="ai-metric__value">2 / 6</div></div>
+							</div>
+
+							<details class="ai-acc">
+								<summary>Report: “Evaluating RAG system quality in production” (excerpt)</summary>
+								<div class="ai-acc__body">
+									<p class="ai-text"><strong>Short answer.</strong> Metrics fall into two levels: retrieval (Hit Rate@K, MRR@K, NDCG@K) and generation (RAGAS faithfulness, answer relevancy, grounding) [1][3]; hybrid search usually gives a better balance than dense-only or sparse-only [1]. In production you should monitor not only latency and error rate but also semantic signals: index freshness, the distribution of relevance scores and the share of empty results [6][8]. Content in a RAG request accounts for about 85% of tokens — the main candidate for savings [1].</p>
+									<p class="ai-text"><strong>What the numbers show.</strong> In one experiment grounding was noticeably lower than the other metrics — 0.26 versus 0.82 for faithfulness [1]. Automation relies on a golden dataset of synthetic question-answer pairs, request tracing (LangSmith) and LLM-as-a-Judge, where cross-model evaluation (the judge model differs from the generative one) reduces bias [1][4][5].</p>
+									<p class="ai-text" style="margin-bottom: 0;"><em>An excerpt of a real report (input in Russian); the full text is in the run artifacts.</em></p>
+								</div>
+							</details>
+
+							<p class="ai-text" style="margin: 14px 0 8px; font-size: 0.82rem;"><strong>Run artifacts:</strong></p>
+							<div class="ai-chips">
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case1/report.md" data-artifact="case1/report.md" target="_blank" rel="noopener">report.md <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case1/sources.json" data-artifact="case1/sources.json" target="_blank" rel="noopener">sources.json <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+							</div>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Source: <a class="ai-link" href="https://github.com/Aliyrd-01/AI/blob/main/projects/autoagent/cases/case1_research.py" target="_blank" rel="noopener">case1_research.py</a></p>
+						</div>
+					</details>
+
+					<details class="ai-acc ai-flow" data-flow="2">
+						<summary><span class="ai-flow__num">02</span><span class="ai-flow__title">Repository agent</span><span class="ai-flow__tag">code + tests</span></summary>
+						<div class="ai-acc__body">
+							<p class="ai-text"><strong>Task:</strong> find bugs in a repository, fix them, confirm with tests, and produce a report with a diff.</p>
+							<ul class="ai-list">
+								<li><strong>Planner</strong> — reads the code and pytest output, finds the causes of failures</li>
+								<li><strong>Coding Agent</strong> — edits each file, checks syntax</li>
+								<li><strong>Tester</strong> — pytest on a copy, up to 3 iterations</li>
+								<li><strong>Reporter</strong> — bugs, diff, test result</li>
+							</ul>
+							<p class="ai-text" style="margin-top: 12px;"><strong>Value:</strong> baseline → fix → test verification. The agent cannot change the tests.</p>
+
+							<div class="ai-pipeline" style="margin: 14px 0;">
+								<div class="ai-step"><div class="ai-step__title">Task</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Baseline pytest</div><div class="ai-step__text">3 failed / 5 passed</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">Planner</div><div class="ai-step__text">cause analysis</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">Coding Agent</div><div class="ai-step__text">file edits</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">pytest</div><div class="ai-step__text">fail → up to 3 iterations</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--ok"><div class="ai-step__title">Reporter</div><div class="ai-step__text">report + diff</div></div>
+							</div>
+
+							<div class="ai-metrics" style="margin-bottom: 14px;">
+								<div class="ai-metric"><div class="ai-metric__label">Baseline</div><div class="ai-metric__value" style="font-size: 1.15rem;">3 failed / 5 passed</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">After fixes</div><div class="ai-metric__value ai-metric__value--ok">8 passed</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">Files changed</div><div class="ai-metric__value">2</div></div>
+							</div>
+
+							<details class="ai-acc">
+								<summary>pytest: 3 failures → 8 passed — what exactly failed</summary>
+								<div class="ai-acc__body">
+									<p class="ai-text" style="margin-bottom: 8px;"><strong>Baseline:</strong> three tests failed, each for its own reason.</p>
+									<pre class="ai-pre">F.F...F.                                             [100%]
+
+FAILED test_add_item_accumulates_existing       assert 3 == 5
+FAILED test_remove_item_rejects_negative_stock  DID NOT RAISE ValueError
+FAILED test_total_value_missing_price           KeyError: 'b'
+
+3 failed, 5 passed in 0.21s</pre>
+									<p class="ai-text" style="margin: 12px 0 8px;"><strong>After fixes:</strong> the test file was not changed — only the code was edited (<code>inventory.py</code>, <code>pricing.py</code>).</p>
+									<pre class="ai-pre">........                                             [100%]
+8 passed in 0.07s</pre>
+								</div>
+							</details>
+
+							<p class="ai-text" style="margin: 14px 0 8px; font-size: 0.82rem;"><strong>Run artifacts:</strong></p>
+							<div class="ai-chips">
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case2/report.md" data-artifact="case2/report.md" target="_blank" rel="noopener">report.md <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case2/run_info.json" data-artifact="case2/run_info.json" target="_blank" rel="noopener">run_info.json <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case2/diff.patch" data-artifact="case2/diff.patch" target="_blank" rel="noopener">diff.patch <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case2/repo_fixed.zip" download>repo_fixed.zip &#8595;</a>
+							</div>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Source: <a class="ai-link" href="https://github.com/Aliyrd-01/AI/blob/main/projects/autoagent/cases/case2_repo.py" target="_blank" rel="noopener">case2_repo.py</a></p>
+						</div>
+					</details>
+
+					<details class="ai-acc ai-flow" data-flow="3">
+						<summary><span class="ai-flow__num">03</span><span class="ai-flow__title">Documents → data</span><span class="ai-flow__tag">documents + data</span></summary>
+						<div class="ai-acc__body">
+							<p class="ai-text"><strong>Task:</strong> a batch of incoming files → extract fields → a CSV table and a database record.</p>
+							<ul class="ai-list">
+								<li><strong>File Surfer</strong> — txt / md / docx / pdf</li>
+								<li><strong>Extraction</strong> — strict JSON by schema, retry on an invalid response</li>
+								<li><strong>Validation</strong> — pandas: gaps, arithmetic, line-item sum, duplicates + checking values against the document text</li>
+								<li><strong>Output</strong> — CSV, JSON, a summary and SQL; only OK rows go into SQL</li>
+							</ul>
+							<p class="ai-text" style="margin-top: 12px;"><strong>Value:</strong> incoming documents → a table and ready SQL; CHECK rows go to manual review.</p>
+
+							<div class="ai-pipeline" style="margin: 14px 0;">
+								<div class="ai-step"><div class="ai-step__title">Documents</div><div class="ai-step__text">txt / md / docx / pdf</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">File Surfer</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--accent"><div class="ai-step__title">Extraction</div><div class="ai-step__text">strict JSON by schema</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">Validation</div><div class="ai-step__text">pandas checks</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step"><div class="ai-step__title">CSV / summary</div></div>
+								<div class="ai-step"><div class="ai-step__title">insert.sql</div></div>
+								<div class="ai-step__arrow">→</div>
+								<div class="ai-step ai-step--ok"><div class="ai-step__title">MCP PostgreSQL</div></div>
+							</div>
+
+							<div class="ai-metrics" style="margin-bottom: 14px;">
+								<div class="ai-metric"><div class="ai-metric__label">Documents</div><div class="ai-metric__value">4</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">OK / CHECK</div><div class="ai-metric__value">2 / 2</div></div>
+								<div class="ai-metric"><div class="ai-metric__label">OK total</div><div class="ai-metric__value">$2,959.60</div></div>
+							</div>
+
+							<h4 class="ai-block__title">Invoices</h4>
+							<div class="ai-tablewrap" style="margin-bottom: 14px;">
+								<table class="ai-table">
+									<thead>
+										<tr><th>invoice_no</th><th>vendor</th><th>date</th><th>total</th><th>status</th><th>issues</th></tr>
+									</thead>
+									<tbody>
+										<tr><td>INV-1001</td><td>ACME SUPPLY CO.</td><td>2026-09-12</td><td class="num">264.60</td><td><span class="ai-chip ai-chip--ok">OK</span></td><td>—</td></tr>
+										<tr><td>INV-1002</td><td>Blue Harbor Consulting LLC</td><td>2026-09-15</td><td class="num">1368.00</td><td><span class="ai-chip ai-chip--warn">CHECK</span></td><td>duplicate invoice_no</td></tr>
+										<tr><td>INV-1003</td><td>Greenleaf Analytics GmbH</td><td>2026-09-18</td><td class="num">2695.00</td><td><span class="ai-chip ai-chip--ok">OK</span></td><td>—</td></tr>
+										<tr><td>INV-1002</td><td>Blue Harbor Consulting LLC</td><td>2026-09-18</td><td class="num">600.00</td><td><span class="ai-chip ai-chip--warn">CHECK</span></td><td>arithmetic: 475.00 + 95.00 ≠ 600.00; duplicate invoice_no</td></tr>
+									</tbody>
+								</table>
+							</div>
+
+							<h4 class="ai-block__title">Validation rules</h4>
+							<ul class="ai-list ai-list--check">
+								<li>required fields are not empty</li>
+								<li>total &gt; 0</li>
+								<li>subtotal + tax = total</li>
+								<li>sum of line items = subtotal</li>
+								<li>invoice_no is unique</li>
+								<li>vendor, date and amount actually appear in the document text</li>
+							</ul>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.8rem;">CHECK rows do not go into SQL.</p>
+
+							<h4 class="ai-block__title" style="margin-top: 18px;">Line items</h4>
+							<div class="ai-tablewrap">
+								<table class="ai-table">
+									<thead>
+										<tr><th>invoice_no</th><th>description</th><th>qty</th><th>unit_price</th><th>amount</th></tr>
+									</thead>
+									<tbody>
+										<tr><td>INV-1001</td><td>Widget A</td><td class="num">10</td><td class="num">12.50</td><td class="num">125.00</td></tr>
+										<tr><td>INV-1001</td><td>Widget B</td><td class="num">4</td><td class="num">30.00</td><td class="num">120.00</td></tr>
+										<tr><td>INV-1002</td><td>Consulting hours</td><td class="num">12</td><td class="num">95.00</td><td class="num">1140.00</td></tr>
+										<tr><td>INV-1003</td><td>Data pipeline audit</td><td class="num">1</td><td class="num">2000.00</td><td class="num">2000.00</td></tr>
+										<tr><td>INV-1003</td><td>Support plan</td><td class="num">3</td><td class="num">150.00</td><td class="num">450.00</td></tr>
+										<tr><td>INV-1002</td><td>Consulting hours</td><td class="num">5</td><td class="num">95.00</td><td class="num">475.00</td></tr>
+									</tbody>
+								</table>
+								<div class="ai-table__caption">SQL for PostgreSQL (via MCP): OK rows only, <code>ON CONFLICT (invoice_no) DO NOTHING</code>.</div>
+							</div>
+
+							<h4 class="ai-block__title" style="margin-top: 20px;">Artifacts</h4>
+							<div class="ai-chips">
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/summary.md" data-artifact="case3/summary.md" target="_blank" rel="noopener">summary.md <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/invoices.csv" data-artifact="case3/invoices.csv" target="_blank" rel="noopener">invoices.csv <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/items.csv" data-artifact="case3/items.csv" target="_blank" rel="noopener">items.csv <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/extracted.json" data-artifact="case3/extracted.json" target="_blank" rel="noopener">extracted.json <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/insert.sql" data-artifact="case3/insert.sql" target="_blank" rel="noopener">insert.sql <span class="ai-chip__eye" aria-hidden="true">&#128065;</span></a>
+								<a class="ai-chip ai-chip--dark" href="assets/artifacts/case3/documents.zip" download>documents.zip &#8595;</a>
+							</div>
+							<p class="ai-text" style="margin-top: 10px; font-size: 0.78rem;">Source: <a class="ai-link" href="https://github.com/Aliyrd-01/AI/blob/main/projects/autoagent/cases/case3_docs_to_data.py" target="_blank" rel="noopener">case3_docs_to_data.py</a></p>
+						</div>
+					</details>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Running it</h3>
+					<p class="ai-text">From the root of the AutoAgent project:</p>
+					<pre class="ai-pre">python cases/case1_research.py "&lt;question&gt;" --pages 8
+python cases/case2_repo.py
+python cases/case3_docs_to_data.py</pre>
+					<div class="ai-inline-links">
+						<a href="https://github.com/Aliyrd-01/AI" target="_blank" rel="noopener" class="ai-link">GitHub: repository →</a>
+						<a href="https://github.com/Aliyrd-01/AI/tree/main/projects/autoagent/cases" target="_blank" rel="noopener" class="ai-link">Sources of the three flows →</a>
+					</div>
+					<p class="ai-text" style="margin-top: 12px; font-size: 0.8rem;">Stack: Python · httpx · BeautifulSoup · pandas · pytest · python-docx · MCP</p>
+				</div>
+			</section>
+		</div>
+	</div>
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Alexander Syrotenko</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Alexander Syrotenko. All rights reserved.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-en.html">Home</a></li>
+					<li><a href="portfolio-en.html">Portfolio</a></li>
+					<li><a href="resume-en.html">Resume</a></li>
+					<li><a href="docs-en.html">Documentation</a></li>
+					<li><a href="ai-en.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/vendor/marked.min.js" defer></script>
+	<script src="assets/js/artifacts-data.js" defer></script>
+	<script src="assets/js/artifact-viewer.js" defer></script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

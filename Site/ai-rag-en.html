@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>RAG — Production Demo — AI · Alexander Syrotenko</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Hybrid dense + sparse search with RRF, CrossEncoder reranking and generation with citations. Retrieval settings, source breakdown and trace are available in the UI; quality is backed by metrics on an eval set.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-en.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Alexander Syrotenko</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-en.html" class="site-nav__link">Home</a></li>
+				<li><a href="portfolio-en.html" class="site-nav__link">Portfolio</a></li>
+				<li><a href="resume-en.html" class="site-nav__link">Resume</a></li>
+				<li><a href="docs-en.html" class="site-nav__link">Documentation</a></li>
+				<li><a href="ai-en.html"   class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-rag-en.html" class="lang-btn active">EN</a>
+					<a href="ai-rag.html"    class="lang-btn">RU</a>
+					<a href="ai-rag-ua.html"    class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Toggle menu">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · RAG</div>
+					<h1 class="ai-hero__title">RAG — Production Demo</h1>
+					<p class="ai-hero__lead">Hybrid dense + sparse search with RRF, CrossEncoder reranking and generation with citations. Retrieval settings, source breakdown and trace are available in the UI; quality is backed by metrics on an eval set.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="AI sections">
+				<a href="ai-en.html" class="ai-subnav__link">Overview</a>
+				<a href="ai-rag-en.html" class="ai-subnav__link is-active">🔎 RAG</a>
+				<a href="ai-n8n-en.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-en.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp-en.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks-en.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified-en.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-en.html" class="ai-subnav__link">🧩 Projects</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-en.html" class="ai-subnav__link">🔌 Integrations</a>
+				<a href="ai-security-en.html" class="ai-subnav__link">🔐 Security</a>
+				<a href="ai-testing-en.html" class="ai-subnav__link">🧪 Testing</a>
+			</nav>
+
+<section class="ai-section" id="p-rag">
+				<div class="ai-app" id="ragApp">
+					<aside class="ai-panel ai-panel--sticky">
+						<div class="ai-panel__title">
+							<span>Retrieval settings</span>
+							<span class="ai-status ai-status--live">production demo</span>
+						</div>
+
+						<label class="ai-field" for="ragMode">
+							<span class="ai-field__label">Mode</span>
+							<select class="ai-select" id="ragMode">
+								<option value="qa">Q&amp;A (single question)</option>
+								<option value="chat">Chat (memory + follow-up)</option>
+							</select>
+						</label>
+
+						<label class="ai-field" for="ragCorpus">
+							<span class="ai-field__label">Corpus</span>
+							<select class="ai-select" id="ragCorpus">
+								<option>MS MARCO · web passages (Q&amp;A)</option>
+								<option>SciDocs (BeIR) · scientific abstracts</option>
+							</select>
+							<span class="ai-field__hint">MS MARCO · 310 746 docs · dense 768d + sparse BM25</span>
+						</label>
+
+						<label class="ai-field" for="ragStrategy">
+							<span class="ai-field__label">Strategy</span>
+							<select class="ai-select" id="ragStrategy">
+								<option value="hybrid_cross_encoder">Hybrid + CrossEncoder rerank — default</option>
+								<option value="dense_only">Dense only (Nomic v1.5) — fast baseline</option>
+								<option value="sparse_only">Sparse only (BM25 + IDF)</option>
+								<option value="hybrid">Hybrid — dense + sparse (RRF) + IDF</option>
+								<option value="hybrid_diverse">Hybrid + MMR diversity</option>
+								<option value="hybrid_weighted">Hybrid — weighted RRF</option>
+								<option value="hybrid_hyde">Hybrid + HyDE (hypothetical answer)</option>
+								<option value="hybrid_hyde_cross_encoder">Hybrid + HyDE + CrossEncoder</option>
+								<option value="multi_query">Multi-query (LLM rewrites the query) + hybrid</option>
+								<option value="hybrid_llm_rerank">Hybrid + LLM rerank</option>
+								<option value="dense_hyde">Dense + HyDE</option>
+							</select>
+						</label>
+
+						<label class="ai-field" for="ragTopK">
+							<span class="ai-field__label">Candidates (top K) <span class="ai-field__hint" data-rag-topk>8</span></span>
+							<input class="ai-range" id="ragTopK" type="range" min="1" max="20" step="1" value="8">
+						</label>
+
+						<label class="ai-field" for="ragRerank" data-rag-rerank>
+							<span class="ai-field__label">After rerank <span class="ai-field__hint" data-rag-rerank-label>5</span></span>
+							<input class="ai-range" id="ragRerank" type="range" min="1" max="10" step="1" value="5">
+						</label>
+
+						<hr class="ai-panel__divider">
+
+						<div class="ai-panel__title" style="margin-bottom: 10px;">Answer</div>
+
+						<label class="ai-field" for="ragMinScore">
+							<span class="ai-field__label">Min. top score <span class="ai-field__hint" data-rag-min>0.15</span></span>
+							<input class="ai-range" id="ragMinScore" type="range" min="0" max="1" step="0.05" value="0.15">
+							<span class="ai-field__hint">0 = off. Below the threshold — an honest refusal instead of a weak answer.</span>
+						</label>
+
+						<label class="ai-check" for="ragStrict">
+							<input type="checkbox" id="ragStrict" checked>
+							<span>Strict grounding: refuse if the answer has no valid citations</span>
+						</label>
+
+						<hr class="ai-panel__divider">
+
+						<div class="ai-panel__title" style="margin-bottom: 10px;">
+							<span>Example questions</span>
+						</div>
+						<div class="ai-examples" id="ragExamples"></div>
+						<button class="ai-btn ai-btn--outline ai-btn--sm ai-btn--block" id="ragChatClear" type="button" hidden style="margin-top: 12px;">
+							<i class="fas fa-rotate-left"></i> Clear chat
+						</button>
+					</aside>
+
+					<div class="ai-out">
+						<div class="ai-block" style="margin-top: 0;">
+							<h3 class="ai-block__title">Question</h3>
+							<form class="ai-form-row" id="ragForm">
+								<input class="ai-input" id="ragQuestion" type="text" placeholder="e.g. what causes inflation" autocomplete="off" aria-label="Question">
+								<button class="ai-btn ai-btn--accent" type="submit">
+									<i class="fas fa-paper-plane"></i> Ask
+								</button>
+							</form>
+							<p class="ai-note" id="ragDemoNote" style="margin-top: 10px;"></p>
+						</div>
+
+						<div class="ai-result" id="ragResult" hidden>
+							<div class="ai-panel">
+								<div class="ai-panel__title">
+									<span>Answer</span>
+									<span class="ai-status ai-status--live">ready</span>
+								</div>
+								<div id="ragConversation"></div>
+								<div class="ai-meter" id="ragMeter" style="margin-top: 14px;"></div>
+								<p class="ai-note" id="ragMeta" style="margin-top: 10px;"></p>
+							</div>
+
+							<div class="ai-panel" id="ragSourcesPanel" hidden>
+								<div class="ai-panel__title">
+									<span>Sources</span>
+									<span class="ai-field__hint" id="ragSrcCount"></span>
+								</div>
+								<div id="ragSources"></div>
+							</div>
+
+							<details class="ai-acc">
+								<summary>Trace (dense vs sparse vs fused)</summary>
+								<div class="ai-acc__body" id="ragTrace"></div>
+							</details>
+
+							<details class="ai-acc">
+								<summary>Compare all strategies (A/B on this question)</summary>
+								<div class="ai-acc__body">
+									<button class="ai-btn ai-btn--soft ai-btn--sm" id="ragCompareBtn" type="button">Compare all</button>
+									<div id="ragCompare" style="margin-top: 12px;"></div>
+								</div>
+							</details>
+
+							<div class="ai-chips">
+								<button class="ai-btn ai-btn--outline ai-btn--sm" id="ragCopy" type="button">
+									<i class="fas fa-copy"></i> Copy
+								</button>
+								<button class="ai-btn ai-btn--outline ai-btn--sm" id="ragDownload" type="button">
+									<i class="fas fa-download"></i> Download .md
+								</button>
+							</div>
+						</div>
+
+						<div class="ai-block">
+							<h3 class="ai-block__title">What the settings mean</h3>
+							<div class="ai-grid ai-grid--2">
+								<div class="ai-card">
+									<div class="ai-card__title">Hybrid retrieval (dense + sparse)</div>
+									<p class="ai-card__text">Dense search captures meaning, sparse (BM25) captures exact terms and rare words. Results are merged with RRF, so both paraphrased questions and queries with an exact code or name are found.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">CrossEncoder reranking</div>
+									<p class="ai-card__text">Candidates from the first search are rescored by a model that reads the question and the document together. It is more accurate and more expensive, so reranking is applied to the top K, not the whole index.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">Top K and after rerank</div>
+									<p class="ai-card__text">Top K is how many candidates retrieval fetches. “After rerank” is how many remain after reranking. Fewer documents means cheaper generation but a higher risk of losing the needed chunk.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">Min. top score and strict grounding</div>
+									<p class="ai-card__text">Min score cuts off weak retrieval: if the best document is below the threshold, the system honestly says “no answer in the corpus”. Strict grounding forbids an answer without valid citations — the model does not answer from its own knowledge.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">Citations</div>
+									<p class="ai-card__text">Every fact in the answer is marked [n] and links to a specific source below. If a citation is not supported by the retrieved chunk, the answer is rejected — this is checked separately from the model.</p>
+								</div>
+								<div class="ai-card">
+									<div class="ai-card__title">Chat and follow-up</div>
+									<p class="ai-card__text">In chat mode a follow-up is rewritten into a standalone query before retrieval: “what about inflation?” becomes “what causes inflation”, so the retriever receives the full query rather than a fragment.</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				
+
+				
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Pipeline</h3>
+					<div class="ai-pipeline">
+						<div class="ai-step">
+							<div class="ai-step__num">01</div>
+							<div class="ai-step__title">Documents</div>
+							<div class="ai-step__text">MS MARCO corpus · 310 746 docs</div>
+						</div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step">
+							<div class="ai-step__num">02</div>
+							<div class="ai-step__title">Chunking + embeddings</div>
+							<div class="ai-step__text">FastEmbed · dense 768d + sparse BM25 + client IDF</div>
+						</div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step">
+							<div class="ai-step__num">03</div>
+							<div class="ai-step__title">Hybrid search</div>
+							<div class="ai-step__text">dense + sparse, merged with RRF</div>
+						</div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--accent">
+							<div class="ai-step__num">04</div>
+							<div class="ai-step__title">CrossEncoder rerank</div>
+							<div class="ai-step__text">Reranking the top-K candidates</div>
+						</div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--ok">
+							<div class="ai-step__num">05</div>
+							<div class="ai-step__title">LLM with citations</div>
+							<div class="ai-step__text">Strict grounding: no citations — no answer</div>
+						</div>
+					</div>
+				</div>
+				<div class="ai-block">
+					<h3 class="ai-block__title">Generation metrics</h3>
+					<div class="ai-metrics">
+						<div class="ai-metric">
+							<div class="ai-metric__label">Faithfulness</div>
+							<div class="ai-metric__value ai-metric__value--ok">0.952</div>
+							<div class="ai-metric__hint">the answer relies on the retrieved documents</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Answer relevancy</div>
+							<div class="ai-metric__value ai-metric__value--ok">0.926</div>
+							<div class="ai-metric__hint">the answer addresses the question</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">Citations valid</div>
+							<div class="ai-metric__value">1.000</div>
+							<div class="ai-metric__hint">every reference points to a real chunk</div>
+						</div>
+						<div class="ai-metric">
+							<div class="ai-metric__label">avg eval</div>
+							<div class="ai-metric__value">30.2s</div>
+							<div class="ai-metric__hint">judge: separate model · n=50</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Retrieval — 100 MS MARCO questions</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr>
+									<th>Strategy</th>
+									<th>Hit@5</th>
+									<th>Hit@10</th>
+									<th>MRR@10</th>
+									<th>NDCG@10</th>
+									<th>avg s</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>dense_only</td>
+									<td class="num">0.8000</td>
+									<td class="num">0.9000</td>
+									<td class="num">0.5394</td>
+									<td class="num">0.6231</td>
+									<td class="num">0.321</td>
+								</tr>
+								<tr>
+									<td>sparse_only</td>
+									<td class="num">0.5400</td>
+									<td class="num">0.6900</td>
+									<td class="num">0.3563</td>
+									<td class="num">0.4349</td>
+									<td class="num">0.196</td>
+								</tr>
+								<tr>
+									<td>hybrid</td>
+									<td class="num">0.7500</td>
+									<td class="num">0.8700</td>
+									<td class="num">0.4997</td>
+									<td class="num">0.5869</td>
+									<td class="num">0.190</td>
+								</tr>
+								<tr>
+									<td>hybrid_diverse</td>
+									<td class="num">0.6900</td>
+									<td class="num">0.8000</td>
+									<td class="num">0.4732</td>
+									<td class="num">0.5492</td>
+									<td class="num">0.203</td>
+								</tr>
+								<tr>
+									<td>dense_hyde</td>
+									<td class="num">0.7800</td>
+									<td class="num">0.9000</td>
+									<td class="num">0.5594</td>
+									<td class="num">0.6392</td>
+									<td class="num">3.136</td>
+								</tr>
+								<tr>
+									<td>hybrid_hyde</td>
+									<td class="num">0.8100</td>
+									<td class="num">0.8800</td>
+									<td class="num">0.5345</td>
+									<td class="num">0.6155</td>
+									<td class="num">2.672</td>
+								</tr>
+								<tr>
+									<td><strong>Hybrid + CrossEncoder (best)</strong></td>
+									<td class="num best">0.8600</td>
+									<td class="num best">0.9400</td>
+									<td class="num best">0.6595</td>
+									<td class="num best">0.7287</td>
+									<td class="num">3.692</td>
+								</tr>
+								<tr>
+									<td>w0.0</td>
+									<td class="num">0.8000</td>
+									<td class="num">0.9000</td>
+									<td class="num">0.5394</td>
+									<td class="num">0.6231</td>
+									<td class="num">0.281</td>
+								</tr>
+								<tr>
+									<td>w0.25</td>
+									<td class="num">0.7500</td>
+									<td class="num">0.8700</td>
+									<td class="num">0.5257</td>
+									<td class="num">0.6073</td>
+									<td class="num">0.737</td>
+								</tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							Key takeaway: the main gain comes from <strong>CrossEncoder</strong> — NDCG@10 0.73
+							versus 0.59 for hybrid; HyDE adds 2–3 seconds and gives no noticeable gain.
+							Hit@K / MRR@10 / NDCG@10 are shares 0–1, avg s is mean query latency.
+							The figures are an internal comparison on 100 questions, not the MS MARCO leaderboard.
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-split ai-split--even ai-block">
+					<div>
+						<h3 class="ai-block__title">11 search strategies</h3>
+						<ul class="ai-list">
+							<li><strong>Hybrid + CrossEncoder rerank</strong> — default, high quality</li>
+							<li><strong>Dense only (Nomic v1.5)</strong> — fast baseline</li>
+							<li><strong>Hybrid — dense + sparse (RRF) + IDF</strong></li>
+							<li><strong>Hybrid + MMR diversity</strong></li>
+							<li><strong>Hybrid + HyDE (hypothetical answer)</strong></li>
+							<li><strong>Hybrid + HyDE + CrossEncoder</strong> — best quality</li>
+							<li><strong>Multi-query (LLM rewrites) + hybrid</strong></li>
+							<li><strong>Sparse only (BM25 + IDF)</strong></li>
+							<li><strong>Hybrid — weighted RRF</strong></li>
+							<li><strong>Hybrid + LLM rerank</strong></li>
+							<li><strong>Dense + HyDE</strong></li>
+						</ul>
+					</div>
+					<div>
+						<h3 class="ai-block__title">Demo controls</h3>
+						<div class="ai-grid" style="gap: 10px;">
+							<div class="ai-card ai-card--soft">
+								<div class="ai-card__title">Mode</div>
+								<p class="ai-card__text">Q&amp;A (single question) · Chat (memory + follow-up). Chat rewrites a follow-up into a standalone query before retrieval: “what about inflation?” → “what causes inflation”.</p>
+							</div>
+							<div class="ai-card ai-card--soft">
+								<div class="ai-card__title">Corpus</div>
+								<p class="ai-card__text">MS MARCO (<code>rag_v2_q_test</code>) · SciDocs (<code>rag_scidocs</code>). Collections: dense 768d + sparse BM25 + client IDF.</p>
+							</div>
+							<div class="ai-card ai-card--soft">
+								<div class="ai-card__title">Answer and filters</div>
+								<p class="ai-card__text">Candidates (top K) 8 · After rerank 5 · min. top score 0.15 · strict grounding on · language and source filters.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">System behaviour</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-quote-right text-primary"></i> Citations</div>
+							<p class="ai-card__text">Every answer comes with a source list: <code>[1] msmarco#id · score 0.000</code>, a “✅ cited” marker and a snippet of up to 400 characters. The top document's confidence is shown separately.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-ban text-danger"></i> Honest refusal</div>
+							<p class="ai-card__text"><strong>“Refused:”</strong> — the answer does not rely on the retrieved documents and has no valid citation. Strict grounding hides an unverified answer.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-triangle-exclamation text-warning"></i> Weak retrieval</div>
+							<p class="ai-card__text"><strong>“No answer in the corpus”</strong> — retrieval is weak or empty, showing top confidence against the threshold. Database and generation errors are explained in plain language.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-stopwatch text-primary"></i> Request timings</div>
+							<p class="ai-card__text">Total / Retrieval / Generation / TTFT, model and cache marker, tokens and an estimated cost in dollars per request.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-code-branch text-primary"></i> A/B and trace</div>
+							<p class="ai-card__text">A comparison of all 11 strategies on one question and a dense vs sparse vs fused (RRF) trace — up to 8 documents per column.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title"><i class="fas fa-chart-line text-primary"></i> Observability</div>
+							<p class="ai-card__text">LangSmith — distributed tracing (<code>LANGCHAIN_TRACING_V2</code>). 👍/👎 feedback on every answer and answer export to <code>.md</code>.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Alexander Syrotenko</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Alexander Syrotenko. All rights reserved.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-en.html">Home</a></li>
+					<li><a href="portfolio-en.html">Portfolio</a></li>
+					<li><a href="resume-en.html">Resume</a></li>
+					<li><a href="docs-en.html">Documentation</a></li>
+					<li><a href="ai-en.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

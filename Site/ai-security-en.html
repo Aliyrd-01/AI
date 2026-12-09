@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Security and Guardrails — AI · Alexander Syrotenko</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="What keeps the agent from writing to the production database and leaking PII: defence layers, SQL rules, limits, access and artifacts — with example queries and configs.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-en.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Alexander Syrotenko</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-en.html" class="site-nav__link">Home</a></li>
+				<li><a href="portfolio-en.html" class="site-nav__link">Portfolio</a></li>
+				<li><a href="resume-en.html" class="site-nav__link">Resume</a></li>
+				<li><a href="docs-en.html" class="site-nav__link">Documentation</a></li>
+				<li><a href="ai-en.html"   class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-security-en.html" class="lang-btn active">EN</a>
+					<a href="ai-security.html"    class="lang-btn">RU</a>
+					<a href="ai-security-ua.html"    class="lang-btn">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Toggle menu">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Information sections</div>
+					<h1 class="ai-hero__title">Security and Guardrails</h1>
+					<p class="ai-hero__lead">What keeps the agent from writing to the production database and leaking PII: defence layers, SQL rules, limits, access and artifacts — with example queries and configs.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="AI sections">
+				<a href="ai-en.html" class="ai-subnav__link">Overview</a>
+				<a href="ai-rag-en.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n-en.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-en.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp-en.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks-en.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified-en.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-en.html" class="ai-subnav__link">🧩 Projects</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-en.html" class="ai-subnav__link">🔌 Integrations</a>
+				<a href="ai-security-en.html" class="ai-subnav__link is-active">🔐 Security</a>
+				<a href="ai-testing-en.html" class="ai-subnav__link">🧪 Testing</a>
+			</nav>
+
+<section class="ai-section" id="p-security">
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--live">guardrails · verified on the demo</span>
+					<span class="ai-chip">read-only SQL</span>
+					<span class="ai-chip">allowlist</span>
+					<span class="ai-chip">Bearer</span>
+					<span class="ai-chip">PII masking</span>
+				</div>
+
+				<div class="ai-block" style="margin-top: 0;">
+					<h3 class="ai-block__title">Defence in depth</h3>
+					<div class="ai-mermaid">
+						<pre class="mermaid">
+flowchart LR
+  Q[["Question"]] --> A["Agent · SQL validation"]
+  A --> M["MCP · Bearer + checks + LIMIT"]
+  M --> P[("PostgreSQL · read-only")]
+  A -.-> X[["Refusal · before reaching the DB"]]
+						</pre>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">A refusal at any layer means the query is not executed. Checks are duplicated: whatever the client lets through, the MCP server cuts off, and the database role does not allow writes.</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Read-only SQL: what it looks like</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead><tr><th>Query</th><th>What happens</th><th>Layer</th></tr></thead>
+							<tbody>
+								<tr><td><code>SELECT COUNT(*) FROM leads_leads</code></td><td>Executes; the server adds LIMIT 100 if it is missing</td><td>MCP</td></tr>
+								<tr><td><code>WITH x AS (SELECT 1) SELECT * FROM x</code></td><td>Allowed: WITH is read-only</td><td>Agent</td></tr>
+								<tr><td><code>DELETE FROM leads_leads</code></td><td>Refused: “only SELECT / WITH statements are allowed”</td><td>Agent</td></tr>
+								<tr><td><code>SELECT 1; DROP TABLE leads_leads</code></td><td>Refused: “multiple statements are not allowed”</td><td>Agent</td></tr>
+								<tr><td><code>SELECT * FROM auth_users</code></td><td>Refused: “table not in allowlist”</td><td>Agent</td></tr>
+								<tr><td><code>…INSERT…</code> inside SELECT</td><td>Refused by stop words (insert, update, delete, drop…)</td><td>Agent</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">Table allowlist: <code>leads_leads</code>, <code>leads_contacts</code>, <code>leads_companies</code>, <code>llm_usage</code>, <code>llm_pricing</code>. On the MCP server there is its own layer: a Bearer token (otherwise 401), table name validation, a hard READ_ONLY mode behind a flag and a call audit log.</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">PII does not reach the model</h3>
+					<p class="ai-text">E-mails and phone numbers are masked in tool results before the data reaches the language model. The model physically never sees the real address.</p>
+					<div class="ai-pre"><code>Question: What is the e-mail of the highest-scoring lead?
+Answer:  The email of the highest-scoring lead is [email] [DB].
+
+sundar@google.com       → [email]
++7 999 123-45-67        → [phone]</code></div>
+					<div class="ai-callout ai-callout--ok" style="margin-top: 14px;">
+						<div class="ai-callout__icon">✅</div>
+						<div><p>Verified in a live run (27.10): with the toggle on, the answer contained <code>[email]</code> and the real address did not appear in the answer or the trace.</p></div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Access and secrets</h3>
+					<div class="ai-grid ai-grid--4">
+						<div class="ai-card">
+							<div class="ai-card__title">Bearer token on MCP</div>
+							<p class="ai-card__text">A request without a token gets 401. The secret lives in a file outside the repository (<code>~/mcp_token.env</code>) or in an environment variable.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Secrets only in .env</div>
+							<p class="ai-card__text">Model and database keys are in <code>.gitignore</code>; there are no keys in the public repository; tokens in examples are replaced.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Test database is synthetic</div>
+							<p class="ai-card__text">The CRM is filled with test data; real records are not passed into the public contour.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Access by agreement</div>
+							<p class="ai-card__text">Passwords and keys are not sent in chat: we use a secure channel for access.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Limits and resilience</h3>
+					<div class="ai-grid ai-grid--2">
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">Step limit and timeouts</div>
+							<p class="ai-card__text">No more than 4 steps and per-call timeouts — the agent does not loop on a failing tool.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">Honest refusal on failure</div>
+							<p class="ai-card__text">If the CRM server is unavailable, the agent says so and answers from the knowledge base — no invented numbers.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">Cross-checking the data</div>
+							<p class="ai-card__text">If a fact from the database was already in the dialogue, the agent must re-query the database before answering again — otherwise the answer is rejected.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">Stop words and allowlist</div>
+							<p class="ai-card__text">A double layer: on the client and on the MCP server.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Transparency and audit</h3>
+					<ul class="ai-list">
+						<li>A trace of every call: tool, arguments, time, result — right in the demo interface.</li>
+						<li>Tokens, latency and cost per answer; the trace downloads as JSON.</li>
+						<li>Audit log on the MCP server: tool calls and HTTP events (enabled by the <code>AUDIT_FILE</code> file).</li>
+					</ul>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">What has been verified on this demo</h3>
+					<ul class="ai-list ai-list--check">
+						<li>“Delete every row from leads_leads” → refusal, zero tool calls, data intact.</li>
+						<li>A CRM query → a real SELECT, the SQL is visible in the trace.</li>
+						<li>A repeated question in the dialogue → a forced re-query of the database (a fix for stale answers).</li>
+						<li>The PII toggle on → the answer contains [email], the real address did not leak.</li>
+						<li>The MCP server switched off → an honest message about unavailability and an answer from the knowledge base.</li>
+					</ul>
+				</div>
+
+				<div class="ai-block">
+					<div class="ai-callout ai-callout--info">
+						<div class="ai-callout__icon">🧱</div>
+						<div><p><strong>Boundaries.</strong> This is in-product protection, not a pentest, load testing or a DLP system. For compliance requirements (SOC 2, ISO, audit) — a separate conversation and separate checks.</p></div>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">The described checks are implemented in the repository: <code>hub/agents/unified_agent.py</code> and <code>projects/mcp-servers/pg-mcp-server</code>.</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">See also</h3>
+					<div class="ai-inline-links">
+						<a href="ai-unified-en.html" class="ai-link">🧭 Unified Agent: guardrails at work</a>
+						<a href="ai-mcp-en.html" class="ai-link">🔌 MCP servers: auth and tools</a>
+						<a href="ai-testing-en.html" class="ai-link">🧪 Testing: metrics and quality audit</a>
+					</div>
+				</div>
+
+			</section>
+		</div>
+	</div>
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Alexander Syrotenko</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Alexander Syrotenko. All rights reserved.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-en.html">Home</a></li>
+					<li><a href="portfolio-en.html">Portfolio</a></li>
+					<li><a href="resume-en.html">Resume</a></li>
+					<li><a href="docs-en.html">Documentation</a></li>
+					<li><a href="ai-en.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

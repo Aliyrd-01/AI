@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<title>Проєкти — AI · Олександр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Напрацювання, включені до репозиторію поруч із хабом (папка projects/).">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-ua.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Олександр Сиротенко</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-ua.html" class="site-nav__link">Головна</a></li>
+				<li><a href="portfolio-ua.html" class="site-nav__link">Портфоліо</a></li>
+				<li><a href="resume-ua.html" class="site-nav__link">Резюме</a></li>
+				<li><a href="docs-ua.html" class="site-nav__link">Документація</a></li>
+				<li><a href="ai-ua.html"   class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-projects-en.html" class="lang-btn">EN</a>
+					<a href="ai-projects.html"    class="lang-btn">RU</a>
+					<a href="ai-projects-ua.html"    class="lang-btn active">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Відкрити меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Продукти · Проєкти</div>
+					<h1 class="ai-hero__title">Проєкти</h1>
+					<p class="ai-hero__lead">Напрацювання, включені до репозиторію поруч із хабом (папка <code>projects/</code>).</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Розділи AI">
+				<a href="ai-ua.html" class="ai-subnav__link">Огляд</a>
+				<a href="ai-rag-ua.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n-ua.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-ua.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp-ua.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks-ua.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified-ua.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-ua.html" class="ai-subnav__link is-active">🧩 Проєкти</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-ua.html" class="ai-subnav__link">🔌 Інтеграції</a>
+				<a href="ai-security-ua.html" class="ai-subnav__link">🔐 Безпека</a>
+				<a href="ai-testing-ua.html" class="ai-subnav__link">🧪 Тестування</a>
+			</nav>
+
+<section class="ai-section" id="p-projects">
+				
+
+				<div class="ai-grid ai-grid--2">
+					<div class="ai-card ai-card--hover">
+						<div class="ai-card__title">🔎 Production RAG</div>
+						<p class="ai-card__text">Гібридний retrieval (dense+sparse RRF), CrossEncoder-реранкінг, HyDE, multi-query, цитати, чесна відмова, LLM-пул. Метрики: Hit@5 0.86 / NDCG@10 0.73 для hybrid+CrossEncoder. Eval і CI включені.</p>
+						<div class="ai-card__meta">Python · Streamlit · Qdrant · FastEmbed · LangChain</div>
+						<a href="https://github.com/Aliyrd-01/AI/tree/main/hub/rag" target="_blank" rel="noopener" class="ai-link" style="display: inline-block; margin-top: 10px; font-size: 0.82rem;">Код на GitHub →</a>
+					</div>
+
+					<div class="ai-card ai-card--hover">
+						<div class="ai-card__title">🔗 n8n automations</div>
+						<p class="ai-card__text">Content Publisher (RSS→LLM→Telegram), Lead Qualification (A/B промптів + Postgres CRM + облік вартості), AI Support &amp; Escalation. Розібрано на сторінці n8n.</p>
+						<div class="ai-card__meta">n8n · PostgreSQL · LLM · cost tracking</div>
+						<a href="https://github.com/Aliyrd-01/AI/tree/main/hub/assets/n8n" target="_blank" rel="noopener" class="ai-link" style="display: inline-block; margin-top: 10px; font-size: 0.82rem;">Код на GitHub →</a>
+					</div>
+
+					<div class="ai-card ai-card--hover">
+						<div class="ai-card__title">🤖 AutoAgent (multi-agent)</div>
+						<p class="ai-card__text">Форк HKUDS AutoAgent: Triage → File/Web/Coding, multi-model за фазами (triage/planner/coder/reporter), CLI. Оптимізований під OpenAI-сумісні API.</p>
+						<div class="ai-card__meta">Python · LLM agents · Multi-model</div>
+						<a href="https://github.com/Aliyrd-01/AI/tree/main/projects/autoagent" target="_blank" rel="noopener" class="ai-link" style="display: inline-block; margin-top: 10px; font-size: 0.82rem;">Код на GitHub →</a>
+					</div>
+
+					<div class="ai-card ai-card--hover">
+						<div class="ai-card__title">🔌 MCP servers (PostgreSQL)</div>
+						<p class="ai-card__text">MCP-сервер із 10 інструментами SQL (list_tables, describe_table, select, …). За замовчуванням read-only: запис заблоковано на рівні PostgreSQL. Ресурси й промпти; використовується в Lead Qualification для CRM.</p>
+						<div class="ai-card__meta">MCP · Node.js · PostgreSQL</div>
+						<a href="https://github.com/Aliyrd-01/AI/tree/main/projects/mcp-servers" target="_blank" rel="noopener" class="ai-link" style="display: inline-block; margin-top: 10px; font-size: 0.82rem;">Код на GitHub →</a>
+					</div>
+
+					<div class="ai-card ai-card--hover">
+						<div class="ai-card__title">📊 LLM Benchmark Suite</div>
+						<p class="ai-card__text">TruthfulQA (галюцинації), GSM8K (математика), BBH (логіка) — порівняння моделей в окремому проєкті.</p>
+						<div class="ai-card__meta">Python · LLM eval</div>
+						<a href="https://github.com/Aliyrd-01/AI/tree/main/projects/hallucination-benchmark" target="_blank" rel="noopener" class="ai-link" style="display: inline-block; margin-top: 10px; font-size: 0.82rem;">Код на GitHub →</a>
+					</div>
+
+					<div class="ai-card ai-card--hover">
+						<div class="ai-card__title">🕸️ GraphRAG / LightRAG</div>
+						<p class="ai-card__text">Граф-орієнтований retrieval на LightRAG: інгест документів і відповіді за базою знань.</p>
+						<div class="ai-card__meta">Python · LightRAG · Graph DB</div>
+						<a href="https://github.com/Aliyrd-01/AI/tree/main/projects/graphrag-lightrag" target="_blank" rel="noopener" class="ai-link" style="display: inline-block; margin-top: 10px; font-size: 0.82rem;">Код на GitHub →</a>
+					</div>
+
+					<div class="ai-card ai-card--hover">
+						<div class="ai-card__title">💬 Telegram LightRAG bot</div>
+						<p class="ai-card__text">Telegram-бот із LightRAG-пам'яттю: відповідає за базою знань, веде діалог.</p>
+						<div class="ai-card__meta">Python · Telegram · LightRAG</div>
+						<a href="https://github.com/Aliyrd-01/AI/tree/main/projects/telegram-bot" target="_blank" rel="noopener" class="ai-link" style="display: inline-block; margin-top: 10px; font-size: 0.82rem;">Код на GitHub →</a>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<div class="ai-callout">
+						<div class="ai-callout__icon">🐙</div>
+						<div>
+							<p><strong>Репозиторій:</strong> <a href="https://github.com/Aliyrd-01/AI" target="_blank" rel="noopener" class="ai-link">github.com/Aliyrd-01/AI</a><br>
+							<strong>GitHub:</strong> <a href="https://github.com/Aliyrd-01" target="_blank" rel="noopener" class="ai-link">Aliyrd-01</a></p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Олександр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Олександр Сиротенко. Усі права захищені.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-ua.html">Головна</a></li>
+					<li><a href="portfolio-ua.html">Портфоліо</a></li>
+					<li><a href="resume-ua.html">Резюме</a></li>
+					<li><a href="docs-ua.html">Документація</a></li>
+					<li><a href="ai-ua.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

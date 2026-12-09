@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<title>Власний MCP-сервер — AI · Олександр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="PostgreSQL MCP-сервер власної розробки: 10 інструментів, Streamable HTTP, Bearer-автентифікація. За замовчуванням read-only — запис лише за READ_ONLY=0.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-ua.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Олександр Сиротенко</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-ua.html" class="site-nav__link">Головна</a></li>
+				<li><a href="portfolio-ua.html" class="site-nav__link">Портфоліо</a></li>
+				<li><a href="resume-ua.html" class="site-nav__link">Резюме</a></li>
+				<li><a href="docs-ua.html" class="site-nav__link">Документація</a></li>
+				<li><a href="ai-ua.html"   class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-mcp-en.html" class="lang-btn">EN</a>
+					<a href="ai-mcp.html"    class="lang-btn">RU</a>
+					<a href="ai-mcp-ua.html"    class="lang-btn active">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Відкрити меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · MCP</div>
+					<h1 class="ai-hero__title">Власний MCP-сервер</h1>
+					<p class="ai-hero__lead">PostgreSQL MCP-сервер власної розробки: 10 інструментів, Streamable HTTP, Bearer-автентифікація.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Розділи AI">
+				<a href="ai-ua.html" class="ai-subnav__link">Огляд</a>
+				<a href="ai-rag-ua.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n-ua.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-ua.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp-ua.html" class="ai-subnav__link is-active">🔌 MCP</a>
+				<a href="ai-benchmarks-ua.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified-ua.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-ua.html" class="ai-subnav__link">🧩 Проєкти</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-ua.html" class="ai-subnav__link">🔌 Інтеграції</a>
+				<a href="ai-security-ua.html" class="ai-subnav__link">🔐 Безпека</a>
+				<a href="ai-testing-ua.html" class="ai-subnav__link">🧪 Тестування</a>
+			</nav>
+
+<section class="ai-section" id="p-mcp">
+				
+
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--live">10 інструментів</span>
+					<span class="ai-chip">MCP</span>
+					<span class="ai-chip">Node.js SDK</span>
+					<span class="ai-chip">Streamable HTTP</span>
+					<span class="ai-chip">PostgreSQL</span>
+				</div>
+				<div class="ai-block" style="margin-top: 0;">
+					<h3 class="ai-block__title">Архітектура</h3>
+					<div class="ai-mermaid">
+						<pre class="mermaid">
+flowchart LR
+  A["AI Agent / n8n"] --> C["MCP Client"]
+  C --> S["MCP Server (pg)"]
+  S --> D[("PostgreSQL")]
+						</pre>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">Агент або n8n-воркфлоу спілкується з MCP-клієнтом, клієнт — із нашим MCP-сервером через Streamable HTTP, сервер — із PostgreSQL під роллю без прав запису (так налаштовано в цьому прикладі). Bearer-токен обов'язковий на кожному виклику.</p>
+				</div>
+
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">PostgreSQL MCP Server</h3>
+					<p class="ai-lead">
+						Власна реалізація MCP-сервера на Node.js (офіційний SDK): 10 інструментів, ресурси й промпти,
+						транспорт Streamable HTTP, перевірка Bearer-токена на кожному запиті. У режимі за замовчуванням (READ_ONLY=1)
+						доступні лише читання та схема, а запис заблоковано на рівні самої БД
+						(<code>default_transaction_read_only=on</code>). Агент працює з базою через стандартний протокол —
+						будує SQL із запиту користувача й повертає результат у чат, без SQL у коді воркфлоу.
+						У проді обслуговує створення та збагачення CRM-записів у воркфлоу <strong>Lead Qualification</strong>
+						та інструментарій <strong>Unified Agent</strong>.
+					</p>
+					<p class="ai-text">
+						Read-only — налаштування цього прикладу, а не властивість протоколу: під задачу клієнта сервер запускається
+						із записом, а роль у БД видається лише на потрібні таблиці.
+					</p>
+
+					<div class="ai-metrics">
+						<div class="ai-metric"><div class="ai-metric__label">Інструментів</div><div class="ai-metric__value">10</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Транспорт</div><div class="ai-metric__value" style="font-size: 1.05rem;">Streamable HTTP</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Порт</div><div class="ai-metric__value">9002</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Автентифікація</div><div class="ai-metric__value" style="font-size: 1.15rem;">Bearer</div></div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Шлях запиту</h3>
+					<div class="ai-pipeline">
+						<div class="ai-step"><div class="ai-step__title">AI Agent / n8n</div><div class="ai-step__text">джерело запиту</div></div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step"><div class="ai-step__title">MCP Client</div><div class="ai-step__text">нода n8n або SDK</div></div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--accent"><div class="ai-step__title">MCP Server (pg)</div><div class="ai-step__text">Streamable HTTP · Bearer · порт 9002</div></div>
+						<div class="ai-step__arrow">→</div>
+						<div class="ai-step ai-step--ok"><div class="ai-step__title">PostgreSQL</div><div class="ai-step__text">роль без запису (у прикладі)</div></div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Усі 10 інструментів агента</h3>
+					<p class="ai-text" style="font-size: 0.82rem; color: #7c8a9c; margin-bottom: 10px;">У read-only доступні 3, решта — лише за <code>READ_ONLY=0</code>.</p>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Інструмент</th><th>Опис</th><th>Параметри</th></tr>
+							</thead>
+							<tbody>
+								<tr><td><code>list_tables</code></td><td>Отримання списку всіх таблиць у базі даних</td><td>—</td></tr>
+								<tr><td><code>describe_table</code></td><td>Схема та типи колонок цільової таблиці</td><td><code>table</code></td></tr>
+								<tr><td><code>select</code></td><td>Читання даних (SELECT/WITH); запис і data-modifying CTE заборонені</td><td><code>sql</code></td></tr>
+								<tr><td><code>insert</code></td><td>Створення записів — лише за <code>READ_ONLY=0</code></td><td><code>table</code>, <code>data</code></td></tr>
+								<tr><td><code>update</code></td><td>Модифікація записів — лише за <code>READ_ONLY=0</code></td><td><code>table</code>, <code>set</code>, <code>where</code></td></tr>
+								<tr><td><code>delete_rows</code></td><td>Видалення рядків — лише за <code>READ_ONLY=0</code></td><td><code>table</code>, <code>where</code></td></tr>
+								<tr><td><code>create_table</code></td><td>DDL: створення таблиці — лише за <code>READ_ONLY=0</code></td><td><code>sql</code></td></tr>
+								<tr><td><code>add_column</code></td><td>DDL: додавання колонки — лише за <code>READ_ONLY=0</code></td><td><code>table</code>, <code>column_def</code></td></tr>
+								<tr><td><code>create_index</code></td><td>DDL: індекс — лише за <code>READ_ONLY=0</code></td><td><code>table</code>, <code>columns</code></td></tr>
+								<tr><td><code>run_sql</code></td><td>Будь-який SQL — лише за <code>READ_ONLY=0</code></td><td><code>sql</code></td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							Режим вибирається змінною <code>READ_ONLY</code>: за замовчуванням <code>READ_ONLY=1</code> — агент бачить лише
+							<code>list_tables</code>, <code>describe_table</code>, <code>select</code>; write-інструменти повертають помилку READ_ONLY.
+							За <code>READ_ONLY=0</code> доступні всі 10.
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Ресурси та промпти: що це і де описано</h3>
+					<p class="ai-text">
+						Крім інструментів MCP-сервер віддає ще два типи можливостей. <strong>Ресурси</strong> — дані
+						за адресою (URI): клієнт читає їх напряму, не викликаючи інструмент, — зручно, коли агенту потрібно
+						просто подивитися на схему. <strong>Промпти</strong> — готові шаблони запитів: клієнт просить
+						шаблон за назвою, сервер підставляє в нього реальну схему таблиці й віддає текст для моделі.
+					</p>
+					<p class="ai-text">
+						Окремого сховища немає: і те й те оголошено в коді сервера — в обробниках
+						<code>ListResources</code>/<code>ReadResource</code> і <code>ListPrompts</code>/<code>GetPrompt</code>.
+						Список таблиць і колонки запитуються з БД під час кожного звернення, тому ресурси завжди
+						відповідають поточній схемі.
+					</p>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Що</th><th>Адреса / аргументи</th><th>Що повертає</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Ресурс</td><td><code>postgres://tables</code></td><td>JSON-масив назв таблиць</td></tr>
+								<tr><td>Ресурс</td><td><code>postgres://table/{name}</code></td><td>Колонки, кількість рядків і 5 прикладів рядків</td></tr>
+								<tr><td>Ресурс</td><td><code>postgres://table/{name}/schema</code></td><td>Лише колонки та типи</td></tr>
+								<tr><td>Промпт</td><td><code>explain_table(table, detail?)</code></td><td>Текст «поясни таблицю»: колонки, кількість рядків, за <code>detail=full</code> — 10 прикладів рядків</td></tr>
+								<tr><td>Промпт</td><td><code>query_data(table, question)</code></td><td>Текст «напиши SQL за питанням»: список колонок і питання користувача</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">Виклики інструментів і промптів пишуться в audit-лог, якщо задано <code>AUDIT_FILE</code>.</p>
+				</div>
+
+				<div class="ai-split ai-split--even ai-block">
+					<div>
+						<h3 class="ai-block__title">Виклик інструмента select через JSON-RPC</h3>
+						<pre class="ai-pre">// Запит
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "select",
+    "arguments": { "sql": "SELECT COUNT(*) FROM leads_leads" }
+  }
+}</pre>
+					</div>
+					<div>
+						<h3 class="ai-block__title">Відповідь (скорочено)</h3>
+						<pre class="ai-pre">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      { "type": "text", "text": "[{\"count\": \"142\"}]" }
+    ]
+  }
+}</pre>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Власний сервер: навіщо він потрібен</h3>
+					<p class="ai-lead">
+						Це приклад реалізації, а не єдиний сервер: MCP — протокол, серверів можна підняти
+						скільки потрібно, під кожне джерело — CRM, файли, внутрішній API. Тут показано повний цикл
+						на PostgreSQL: дані, права, SQL. Для іншого джерела змінюється лише шар інструментів.
+					</p>
+					<p class="ai-text">
+						Чому для PostgreSQL написано власний: потрібен доступ по мережі з n8n-воркфлоу і з
+						<strong>Unified Agent</strong>, Bearer-токен на кожному виклику, read-only за замовчуванням
+						(запис — лише за <code>READ_ONLY=0</code> і окремою роллю в БД) та власні інструменти
+						замість одного «виконай SQL» — <code>list_tables</code>, <code>describe_table</code>,
+						<code>insert</code>, <code>update</code>, DDL. Один сервер обслуговує всіх споживачів:
+						SQL не розмазаний по коду воркфлоу.
+					</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Як це виглядає в коді</h3>
+					<p class="ai-text">
+						Три місця, які визначають сервер: оголошення інструментів, запис значень параметрами
+						й перевірка токена доступу.
+					</p>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>1. Реєстрація інструментів</strong> — назва, опис і JSON Schema аргументів:</p>
+					<pre class="ai-pre">mcpServer.setRequestHandler(ListToolsRequestSchema, async () =&gt; ({
+  tools: [
+    { name: "list_tables", description: "List all tables",
+      inputSchema: { type: "object", properties: {}, required: [] } },
+    { name: "select", description: "Run a SELECT query",
+      inputSchema: { type: "object", properties: { sql: { type: "string" } },
+                     required: ["sql"] } },
+    { name: "insert", description: "Insert data into a table",
+      inputSchema: { type: "object", properties: { table: { type: "string" },
+                     data: { type: "object" } }, required: ["table", "data"] } },
+    // ... ще 7 інструментів
+  ],
+}));</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>2. Запис значень параметрами</strong> — таблиця й колонки перевіряються, а дані йдуть плейсхолдерами <code>$1</code>, <code>$2</code>, … замість склеювання рядка:</p>
+					<pre class="ai-pre">case "insert": {
+  assertWritable(name);                    // READ_ONLY=1 → відмова
+  const table = safeIdent(requireArg(args, "table"), "table name");
+  const data  = requireArg(args, "data");
+  const cols  = Object.keys(data).map((c) =&gt; safeIdent(c, "column"));
+  const vals  = Object.values(data);
+  const ph    = vals.map((_, i) => `$${i + 1}`).join(",");
+  const sql   = `INSERT INTO ${table} (${cols.join(",")}) VALUES (${ph}) RETURNING *`;
+  rows = await runSql(sql, vals);          // значення — параметрами, не рядком
+  break;
+}</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>3. Перевірка Bearer-токена</strong> — порівняння сталого часу, без токена сервер не стартує:</p>
+					<pre class="ai-pre">const SECRET_KEY = process.env.REMOTE_SECRET_KEY || "";
+
+function tokenMatches(header) {
+  if (!SECRET_KEY) return true;            // лише за ALLOW_NO_AUTH=1
+  if (!header) return false;
+  const expected = Buffer.from(`Bearer ${SECRET_KEY}`);
+  const actual   = Buffer.from(header);
+  return actual.length === expected.length &amp;&amp;
+         crypto.timingSafeEqual(actual, expected);
+}
+
+if (!SECRET_KEY &amp;&amp; !ALLOW_NO_AUTH) {
+  console.error("FATAL: REMOTE_SECRET_KEY is empty");
+  process.exit(1);
+}</pre>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Підключення до агента в n8n</h3>
+					<p class="ai-text">
+						Нода <strong>MCP Client</strong> вмикається в <strong>AI Agent</strong> як джерело інструментів:
+						агент бачить усі 10 tools, сам вирішує, до яких звернутися, і за схемою передає аргументи.
+						Адреса задається змінною <code>MCP_URL</code>, токен порівнюється з <code>SECRET_KEY</code>
+						на кожному запиті — за незбігу сервер відповідає HTTP 401.
+						Туторіал із запуску: <code>projects/mcp-servers/mcp_tutorial.md</code>.
+					</p>
+					<pre class="ai-pre">Name:      PostgreSQL MCP
+Transport: Streamable HTTP
+URL:       POST /mcp
+Headers:   Authorization: Bearer &lt;token&gt;</pre>
+				</div>
+
+				<div class="ai-block">
+					<div class="ai-callout">
+						<div class="ai-callout__icon">💻</div>
+						<div>
+							<p>Повний код: <code>projects/mcp-servers/pg-mcp-server/server.js</code> — v1.0.4, 534 рядки
+							на офіційному SDK: 10 інструментів із JSON Schema, параметризовані запити, перевірка
+							Bearer-токена, ресурси й промпти. Фрагменти вище — із цього файлу, з них скорочено лише
+							довгі оголошення.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Олександр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Олександр Сиротенко. Усі права захищені.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-ua.html">Головна</a></li>
+					<li><a href="portfolio-ua.html">Портфоліо</a></li>
+					<li><a href="resume-ua.html">Резюме</a></li>
+					<li><a href="docs-ua.html">Документація</a></li>
+					<li><a href="ai-ua.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>

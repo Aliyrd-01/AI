@@ -1,53 +1,79 @@
 <!DOCTYPE html>
-<html lang="uk"> 
+<html lang="uk">
 <head>
-	<title>AI Проєкти & Архітектура — Олександр Сиротенко</title>
-	
+	<title>AI Портфоліо — RAG, n8n, агенти, MCP — Олександр Сиротенко</title>
+
 	<!-- Meta -->
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="shortcut icon" href="favicon.ico"> 
-	
+	<meta name="description" content="AI-портфоліо: production RAG із гібридним пошуком і реранкінгом, n8n-автоматизації, мультиагентні системи, власні MCP-сервери, бенчмарк RAG і Unified Agent.">
+	<link rel="shortcut icon" href="favicon.ico">
+
 	<!-- Google Fonts -->
 	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
-	
+
 	<!-- FontAwesome JS-->
 	<script defer src="assets/fontawesome/js/all.min.js"></script>
-	
-	<!-- DevResume Theme CSS -->  
+
+	<!-- DevResume Theme CSS -->
 	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
-	
+
 	<!-- Global Navigation CSS -->
 	<link rel="stylesheet" href="assets/css/site-nav.css">
-</head> 
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
 
 <body>
 
 	<!-- ===== Global Site Navigation ===== -->
-	<nav class="site-nav">
+<nav class="site-nav">
 		<div class="site-nav__container">
 			<a href="index-ua.html" class="site-nav__brand">
 				<div class="site-nav__badge">AS</div>
 				<div>
 					<div class="site-nav__name">Олександр Сиротенко</div>
-					<div class="site-nav__role">Lead QA & AI Автоматизація</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
 				</div>
 			</a>
 
 			<ul class="site-nav__menu">
-				<li><a href="index-ua.html"     class="site-nav__link">Головна</a></li>
+				<li><a href="index-ua.html" class="site-nav__link">Головна</a></li>
 				<li><a href="portfolio-ua.html" class="site-nav__link">Портфоліо</a></li>
-				<li><a href="resume-ua.html"    class="site-nav__link">Резюме</a></li>
-				<li><a href="docs-ua.html"      class="site-nav__link">Документація</a></li>
-				<li><a href="ai-ua.html"        class="site-nav__link active">AI</a></li>
+				<li><a href="resume-ua.html" class="site-nav__link">Резюме</a></li>
+				<li><a href="docs-ua.html" class="site-nav__link">Документація</a></li>
+				<li><a href="ai-ua.html"   class="site-nav__link active">AI</a></li>
 			</ul>
 
 			<div class="site-nav__controls">
 				<div class="lang-switch">
 					<a href="ai-en.html" class="lang-btn">EN</a>
 					<a href="ai.html"    class="lang-btn">RU</a>
-					<a href="ai-ua.html" class="lang-btn active">UA</a>
+					<a href="ai-ua.html"    class="lang-btn active">UA</a>
 				</div>
 				<button class="site-nav__burger" aria-label="Відкрити меню">
 					<i class="fas fa-bars"></i>
@@ -56,186 +82,224 @@
 		</div>
 	</nav>
 
-	<!-- ===== DevResume Main Wrapper ===== -->
-	<div class="main-wrapper">
-		<div class="container px-3 px-lg-5">
-
-			<article class="resume-wrapper mx-auto theme-bg-light p-4 p-md-5 mb-5 shadow-lg">
-				
-				<!-- Header Title -->
-				<div class="resume-header mb-4">
-					<h2 class="resume-name mb-1 text-uppercase">AI Проєкти & Архітектура</h2>
-					<div class="resume-tagline text-muted">Технічний розбір реалізованих рішень у сфері штучного інтелекту та автоматизації</div>
-				</div>
-
-				<!-- Nav tabs -->
-				<ul class="nav nav-pills mb-4 gap-2 flex-wrap" id="aiTabs">
-					<li class="nav-item">
-						<button class="btn btn-sm btn-outline-primary active tab-switch" data-target="rag">RAG Pipeline</button>
-					</li>
-					<li class="nav-item">
-						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="mcp">MCP Servers</button>
-					</li>
-					<li class="nav-item">
-						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="n8n">n8n Automation</button>
-					</li>
-					<li class="nav-item">
-						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="agents">AutoAgent</button>
-					</li>
-					<li class="nav-item">
-						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="graph">GraphRAG</button>
-					</li>
-					<li class="nav-item">
-						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="bench">Benchmarks</button>
-					</li>
-					<li class="nav-item">
-						<button class="btn btn-sm btn-outline-primary tab-switch" data-target="hub">Hub Dashboard</button>
-					</li>
-				</ul>
-
-				<hr class="my-4">
-
-				<!-- Tab 1: RAG -->
-				<div class="tab-pane-content" id="pane-rag">
-					<h3 class="resume-section-heading text-uppercase mb-3">Продакшн RAG Архітектура</h3>
-					<p class="small text-muted mb-3">
-						Дворівнева система пошуку: лексична відповідність (BM25) комбінується з косинусним семантичним пошуком (ChromaDB), після чого топ видачі переранжовується моделлю Cohere Rerank перед передачею в промпт генерації.
-					</p>
-					
-					<div class="p-3 bg-white rounded border mb-4">
-						<div class="fw-bold small text-muted text-uppercase mb-2">Потік обробки даних:</div>
-						<div class="d-flex align-items-center flex-wrap gap-2 small">
-							<span class="badge bg-light text-dark border p-2">Документи</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-light text-dark border p-2">Чанкінг</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-light text-dark border p-2">ChromaDB</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-light text-dark border p-2">Гібридний пошук</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-primary text-white p-2">Cohere Rerank</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-success text-white p-2">LLM відповідь</span>
-						</div>
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+<header class="ai-hero">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow">
+						<span class="ai-hero__dot"></span>
+						Products
 					</div>
-
-					<div class="row g-3">
-						<div class="col-12 col-md-6">
-							<div class="border p-3 rounded h-100 bg-white">
-								<h6 class="fw-bold"><i class="fas fa-search me-2 text-primary"></i>Гібридний пошук</h6>
-								<p class="small text-muted mb-0">Поєднує повнотекстовий пошук BM25 та векторний пошук ембедингів для максимального охоплення термінології.</p>
-							</div>
+					<h1 class="ai-hero__title">AI Портфоліо:<br>RAG, автоматизації та <span>агенти</span></h1>
+					<p class="ai-hero__lead">
+						Розбори робочих пайплайнів і виміряні метрики: production RAG із гібридним пошуком,
+						n8n-воркфлоу, мультиагентні системи, власні MCP-сервери та Unified Agent.
+					</p>
+					<div class="ai-hero__cta">
+						<a href="ai-rag-ua.html" class="ai-btn ai-btn--primary">
+							<i class="fas fa-search"></i> Дивитися RAG
+						</a>
+						<a href="#products" class="ai-btn ai-btn--ghost">
+							Усі продукти <i class="fas fa-arrow-down"></i>
+						</a>
+					</div>
+					<div class="ai-hero__stats">
+						<div>
+							<div class="ai-hero__stat-value">12</div>
+							<div class="ai-hero__stat-label">розділів</div>
 						</div>
-						<div class="col-12 col-md-6">
-							<div class="border p-3 rounded h-100 bg-white">
-								<h6 class="fw-bold"><i class="fas fa-check-double me-2 text-primary"></i>Eval-фреймворк</h6>
-								<p class="small text-muted mb-0">Автоматична оцінка точності вилучення (MRR, Recall@K) та відсутності галюцинацій (Faithfulness).</p>
-							</div>
+						<div>
+							<div class="ai-hero__stat-value">0.86</div>
+							<div class="ai-hero__stat-label">Hit@5 · hybrid + CE</div>
+						</div>
+						<div>
+							<div class="ai-hero__stat-value">10</div>
+							<div class="ai-hero__stat-label">MCP-інструментів</div>
+						</div>
+						<div>
+							<div class="ai-hero__stat-value">1.000</div>
+							<div class="ai-hero__stat-label">валідних цитат</div>
 						</div>
 					</div>
 				</div>
+			</header>
 
-				<!-- Tab 2: MCP -->
-				<div class="tab-pane-content d-none" id="pane-mcp">
-					<h3 class="resume-section-heading text-uppercase mb-3">Model Context Protocol Сервери</h3>
-					<p class="small text-muted mb-3">
-						Два незалежних сервери протоколу MCP (PostgreSQL та MySQL) для надання AI-асистентам безпечного інструментального доступу до реляційних баз даних.
-					</p>
+			<nav class="ai-subnav" aria-label="Розділи AI">
+				<a href="ai-ua.html" class="ai-subnav__link is-active">Огляд</a>
+				<a href="ai-rag-ua.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n-ua.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-ua.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp-ua.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks-ua.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified-ua.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-ua.html" class="ai-subnav__link">🧩 Проєкти</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-ua.html" class="ai-subnav__link">🔌 Інтеграції</a>
+				<a href="ai-security-ua.html" class="ai-subnav__link">🔐 Безпека</a>
+				<a href="ai-testing-ua.html" class="ai-subnav__link">🧪 Тестування</a>
+			</nav>
 
-					<div class="p-3 bg-white rounded border mb-4">
-						<div class="fw-bold small text-muted text-uppercase mb-2">Архітектура MCP:</div>
-						<div class="d-flex align-items-center flex-wrap gap-2 small">
-							<span class="badge bg-light text-dark border p-2">LLM Асистент</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-light text-dark border p-2">MCP Client</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-primary text-white p-2">MCP Server (SSE / stdio)</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-success text-white p-2">PostgreSQL / MySQL</span>
-						</div>
+<section class="ai-section" id="products">
+				<div class="ai-section__head">
+					<div class="ai-section__icon">🧠</div>
+					<div>
+						<h2 class="ai-section__title">Products</h2>
+						<p class="ai-section__caption">
+							Кожен сервіс — окрема сторінка з робочим інтерфейсом, архітектурою та метриками.
+						</p>
 					</div>
+					<span class="ai-section__num">01</span>
+				</div>
 
-					<div class="row g-3">
-						<div class="col-12 col-md-6">
-							<div class="border p-3 rounded h-100 bg-white">
-								<h6 class="fw-bold"><i class="fas fa-shield-alt me-2 text-primary"></i>Безпечний доступ</h6>
-								<p class="small text-muted mb-0">Примусовий read-only режим, валідація типів параметрів та обмеження доступу до системних схем.</p>
-							</div>
+				<div class="ai-products">
+					<a href="ai-rag-ua.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🔎</div>
+							<h3 class="ai-product__name">RAG</h3>
 						</div>
-						<div class="col-12 col-md-6">
-							<div class="border p-3 rounded h-100 bg-white">
-								<h6 class="fw-bold"><i class="fas fa-sitemap me-2 text-primary"></i>Інтроспекція схем</h6>
-								<p class="small text-muted mb-0">Динамічне вилучення DDL, списку таблиць, зв'язків зовнішніх ключів та типів колонок.</p>
-							</div>
+						<p class="ai-product__desc">
+							Гібридний retrieval (dense+sparse RRF), CrossEncoder-реранкінг, цитати, чесна відмова,
+							11 стратегій, виміряні метрики.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">Qdrant</span>
+							<span class="ai-product__tag">FastEmbed</span>
+							<span class="ai-product__tag">LangChain</span>
 						</div>
+						<div class="ai-product__foot"><span>Відкрити демо</span><span>→</span></div>
+					</a>
+
+					<a href="ai-n8n-ua.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🔗</div>
+							<h3 class="ai-product__name">N8N</h3>
+						</div>
+						<p class="ai-product__desc">
+							3 воркфлоу: Automated AI Content Publisher (RSS→LLM→Telegram), Lead Qualification &amp; Scoring
+							(A/B промптів + CRM), AI Support &amp; Escalation.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">N8N</span>
+							<span class="ai-product__tag">PostgreSQL</span>
+							<span class="ai-product__tag">Telegram</span>
+						</div>
+						<div class="ai-product__foot"><span>Пайплайни</span><span>→</span></div>
+					</a>
+
+					<a href="ai-agents-ua.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🤖</div>
+							<h3 class="ai-product__name">Agents</h3>
+						</div>
+						<p class="ai-product__desc">
+							Багатоагентна система AutoAgent (triage → File/Web/Coding, multi-model за фазами)
+							і 3 приклади реалізації.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">AutoAgent</span>
+							<span class="ai-product__tag">Multi-model</span>
+						</div>
+						<div class="ai-product__foot"><span>Агенти</span><span>→</span></div>
+					</a>
+
+					<a href="ai-mcp-ua.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🔌</div>
+							<h3 class="ai-product__name">MCP</h3>
+						</div>
+						<p class="ai-product__desc">
+							MCP-сервери до PostgreSQL/MySQL (Streamable HTTP): агент виконує SQL через чат.
+							Використовуються в n8n Lead Qualification та Unified Agent.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">MCP</span>
+							<span class="ai-product__tag">Node.js</span>
+							<span class="ai-product__tag">Bearer</span>
+						</div>
+						<div class="ai-product__foot"><span>MCP-сервери</span><span>→</span></div>
+					</a>
+
+					<a href="ai-benchmarks-ua.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">📊</div>
+							<h3 class="ai-product__name">Benchmarks</h3>
+						</div>
+						<p class="ai-product__desc">
+							Бенчмарк RAG-системи на 100 питаннях MS MARCO: retrieval (Hit@5, NDCG@10),
+							генерація з LLM-суддею та чесні відмови.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">LLM-суддя</span>
+							<span class="ai-product__tag">Eval</span>
+						</div>
+						<div class="ai-product__foot"><span>Метрики</span><span>→</span></div>
+					</a>
+
+					<a href="ai-unified-ua.html" class="ai-product">
+						<div class="ai-product__top">
+							<div class="ai-product__icon">🧭</div>
+							<h3 class="ai-product__name">Unified Agent</h3>
+						</div>
+						<p class="ai-product__desc">
+							Один tool-calling агент: сам обирає RAG-пошук або CRM (PostgreSQL через MCP).
+							Read-only SQL, білий список таблиць, PII-маскування, трейс і eval-базова лінія.
+						</p>
+						<div class="ai-product__tags">
+							<span class="ai-product__tag">Tool calling</span>
+							<span class="ai-product__tag">Guardrails</span>
+						</div>
+						<div class="ai-product__foot"><span>Демо агента</span><span>→</span></div>
+					</a>
+
+
+
+				</div>
+			</section>
+
+			<!-- ===== Інформаційні розділи ===== -->
+			<section class="ai-section" id="info">
+				<div class="ai-section__head">
+					<div class="ai-section__icon">🗂</div>
+					<div>
+						<h2 class="ai-section__title">Інформаційні розділи</h2>
+						<p class="ai-section__caption">
+							Матриця інтеграцій, шари захисту, методика тестування та контакти — окремі сторінки
+							з артефактами й прикладами з демо.
+						</p>
 					</div>
+					<span class="ai-section__num">02</span>
 				</div>
 
-				<!-- Tab 3: n8n -->
-				<div class="tab-pane-content d-none" id="pane-n8n">
-					<h3 class="resume-section-heading text-uppercase mb-3">n8n Автоматизація & AI-воркфлоу</h3>
-					<p class="small text-muted mb-3">
-						Автоматизація бізнес-процесів та синтезу тестових даних з інтеграцією LangChain AI Agent нод, обробкою вебхуків та телеграм-ботів.
-					</p>
-					<div class="p-3 bg-white rounded border mb-3">
-						<div class="fw-bold small text-muted text-uppercase mb-2">Workflow Lead Qualification:</div>
-						<div class="d-flex align-items-center flex-wrap gap-2 small">
-							<span class="badge bg-light text-dark border p-2">Webhook / Форма</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-light text-dark border p-2">Валідація</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-primary text-white p-2">LLM Скоринг</span>
-							<i class="fas fa-arrow-right text-muted"></i>
-							<span class="badge bg-success text-white p-2">Telegram Алерти</span>
-						</div>
-					</div>
+				<div class="ai-grid ai-grid--2">
+					<a href="ai-integrations-ua.html" class="ai-card ai-card--hover" style="display: block; text-decoration: none; color: inherit;">
+						<div class="ai-card__title">🔌 Інтеграції</div>
+						<p class="ai-card__text">Архітектура зв'язків: джерела даних, приймачі та протоколи обміну. Схема відображає робочу конфігурацію проєкту.</p>
+						<div class="ai-card__meta">Qdrant · PostgreSQL · Telegram · n8n · MCP</div>
+					</a>
+					<a href="ai-security-ua.html" class="ai-card ai-card--hover" style="display: block; text-decoration: none; color: inherit;">
+						<div class="ai-card__title">🔐 Безпека та Guardrails</div>
+						<p class="ai-card__text">Read-only SQL, білий список таблиць, PII-маскування, Bearer-авторизація, ліміти кроків — шари захисту й перевірені приклади.</p>
+						<div class="ai-card__meta">read-only · allowlist · PII · audit</div>
+					</a>
+					<a href="ai-testing-ua.html" class="ai-card ai-card--hover" style="display: block; text-decoration: none; color: inherit;">
+						<div class="ai-card__title">🧪 Тестування RAG і Agents</div>
+						<p class="ai-card__text">Quality gates та evals: що саме перевіряється в RAG, агентах і воркфлоу, як це вбудувати в CI і що потрапить у звіт.</p>
+						<div class="ai-card__meta">LLM-суддя · Hit@K · MRR · NDCG</div>
+					</a>
+
 				</div>
-
-				<!-- Tab 4: AutoAgent -->
-				<div class="tab-pane-content d-none" id="pane-agents">
-					<h3 class="resume-section-heading text-uppercase mb-3">AutoAgent Мультиагентна система</h3>
-					<p class="small text-muted mb-3">
-						Автономна мультиагентна система на Python: декомпозиція задач, ієрархія планувальника та виконавців із динамічним викликом інструментів.
-					</p>
-				</div>
-
-				<!-- Tab 5: GraphRAG -->
-				<div class="tab-pane-content d-none" id="pane-graph">
-					<h3 class="resume-section-heading text-uppercase mb-3">GraphRAG / LightRAG Графи знань</h3>
-					<p class="small text-muted mb-3">
-						Побудова семантичного графа знань за документацією: вилучення сутностей, атрибутів та взаємозв'язків для точного multi-hop пошуку.
-					</p>
-				</div>
-
-				<!-- Tab 6: Benchmarks -->
-				<div class="tab-pane-content d-none" id="pane-bench">
-					<h3 class="resume-section-heading text-uppercase mb-3">LLM Бенчмарки & Аудит галюцинацій</h3>
-					<p class="small text-muted mb-3">
-						Фреймворк порівняльного тестування моделей на стандартних датасетах (MMLU, HumanEval, TruthfulQA) з розрахунком відсотка галюцинацій.
-					</p>
-				</div>
-
-				<!-- Tab 7: Hub -->
-				<div class="tab-pane-content d-none" id="pane-hub">
-					<h3 class="resume-section-heading text-uppercase mb-3">Інтерактивний дашборд AI Hub</h3>
-					<p class="small text-muted mb-3">
-						Єдиний дашборд-вітрина на Streamlit для наочного тестування всіх AI-пайплайнів з відео-турами та замірами затримок.
-					</p>
-				</div>
-
-			</article>
-
+			</section>
 		</div>
 	</div>
-
-	<!-- ===== Modern Deep-Slate Footer ===== -->
+<!-- ===== Modern Deep-Slate Footer ===== -->
 	<footer class="site-footer">
 		<div class="site-footer__container">
 			<div class="site-footer__top">
 				<div>
 					<div class="site-footer__brand-title">Олександр Сиротенко</div>
 					<div class="site-footer__brand-subtitle">
-						Lead QA & AI Automation Engineer
+						Lead QA &amp; AI Automation Engineer
 					</div>
 				</div>
 				<div class="site-footer__contacts">
@@ -251,7 +315,7 @@
 				</div>
 			</div>
 			<div class="site-footer__bottom">
-				<div>&copy; 2026 Олександр Сиротенко. Всі права захищені.</div>
+				<div>&copy; 2026 Олександр Сиротенко. Усі права захищені.</div>
 				<ul class="site-footer__nav">
 					<li><a href="index-ua.html">Головна</a></li>
 					<li><a href="portfolio-ua.html">Портфоліо</a></li>
@@ -264,24 +328,12 @@
 	</footer>
 
 	<script>
-		// Tab switcher for AI page
-		document.querySelectorAll('.tab-switch').forEach(btn => {
-			btn.addEventListener('click', function() {
-				document.querySelectorAll('.tab-switch').forEach(b => b.classList.remove('active'));
-				this.classList.add('active');
-				const target = this.getAttribute('data-target');
-				document.querySelectorAll('.tab-pane-content').forEach(p => p.classList.add('d-none'));
-				const activePane = document.getElementById('pane-' + target);
-				if (activePane) activePane.classList.remove('d-none');
-			});
-		});
-
-		// Burger toggle
-		const burger = document.querySelector('.site-nav__burger');
-		const menu = document.querySelector('.site-nav__menu');
-		if (burger && menu) {
-			burger.addEventListener('click', () => menu.classList.toggle('open'));
-		}
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
 	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
 </body>
 </html>

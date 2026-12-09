@@ -111,7 +111,7 @@
 <section class="ai-section" id="p-testing">
 				<div class="ai-chips" style="margin-bottom: 20px;">
 					<span class="ai-status ai-status--live">методика и результаты замеров</span>
-					<span class="ai-chip">RAGAS</span>
+					<span class="ai-chip">LLM-судья</span>
 					<span class="ai-chip">Hit@K · MRR · NDCG</span>
 					<span class="ai-chip">CI quality gate</span>
 				</div>
@@ -135,7 +135,7 @@
 					<div class="ai-grid ai-grid--2">
 						<div class="ai-card">
 							<div class="ai-card__title">RAG-системы</div>
-							<p class="ai-card__text">Поиск: Hit@5/10, MRR@10, NDCG@10, латентность по стратегиям (dense / sparse / hybrid / rerank). Генерация: faithfulness, answer relevancy (RAGAS), корректность отказов, валидность цитат — каждая ссылка [n] сверяется с реально извлечённым чанком.</p>
+							<p class="ai-card__text">Поиск: Hit@5/10, MRR@10, NDCG@10, латентность по стратегиям (dense / sparse / hybrid / rerank). Генерация: faithfulness, answer relevancy (LLM-судья), корректность отказов, валидность цитат — каждая ссылка [n] сверяется с реально извлечённым чанком.</p>
 						</div>
 						<div class="ai-card">
 							<div class="ai-card__title">AI-агенты</div>
@@ -186,7 +186,7 @@
 
 				<div class="ai-block">
 					<h3 class="ai-block__title">Наши собственные измерения</h3>
-					<p class="ai-text">Retrieval-бенчмарки на MS MARCO (Hit@K / MRR / NDCG: dense / sparse / hybrid, HyDE, CrossEncoder-rerank, multi-query), RAGAS-оценка генерации с кросс-модельным судьёй, замер честности — refusal rate на OOD-вопросах (страница Benchmarks), сравнение 8 LLM на MMLU / TruthfulQA / GSM8K / BBH / HumanEval — всё открыто и воспроизводится скриптами.</p>
+					<p class="ai-text">Retrieval-бенчмарки на MS MARCO (Hit@K / MRR / NDCG: dense / sparse / hybrid, HyDE, CrossEncoder-rerank, multi-query), оценка генерации LLM-судьёй (кросс-модельная) и замер честности — refusal rate на OOD-вопросах (страница Benchmarks). Отдельный проект — сравнение 8 LLM на MMLU / TruthfulQA / GSM8K / BBH / HumanEval. Всё открыто и воспроизводится скриптами.</p>
 
 					<h4 class="ai-block__title" style="font-size: 0.86rem;">Пример отчёта</h4>
 					<div class="ai-tablewrap">
@@ -195,13 +195,13 @@
 							<tbody>
 								<tr><td><code>dense_only</code></td><td class="num">0.800</td><td class="num">0.900</td><td class="num">0.539</td><td class="num">0.623</td><td class="num">0.321</td></tr>
 								<tr><td><code>sparse_only</code></td><td class="num">0.540</td><td class="num">0.690</td><td class="num">0.356</td><td class="num">0.435</td><td class="num">0.196</td></tr>
-								<tr><td><code>hybrid</code></td><td class="num">0.733</td><td class="num">0.867</td><td class="num">0.536</td><td class="num">0.615</td><td class="num">0.402</td></tr>
-								<tr><td><code>hybrid_diverse</code></td><td class="num">0.690</td><td class="num">0.800</td><td class="num">0.473</td><td class="num">0.549</td><td class="num">0.478</td></tr>
-								<tr><td><code>hybrid_ce</code></td><td class="num best">0.860</td><td class="num best">0.940</td><td class="num best">0.601</td><td class="num best">0.730</td><td class="num">0.552</td></tr>
+								<tr><td><code>hybrid</code></td><td class="num">0.750</td><td class="num">0.870</td><td class="num">0.500</td><td class="num">0.587</td><td class="num">0.190</td></tr>
+								<tr><td><code>hybrid_diverse</code></td><td class="num">0.690</td><td class="num">0.800</td><td class="num">0.473</td><td class="num">0.549</td><td class="num">0.203</td></tr>
+								<tr><td><code>hybrid_ce</code></td><td class="num best">0.860</td><td class="num best">0.940</td><td class="num best">0.660</td><td class="num best">0.729</td><td class="num">3.692</td></tr>
 							</tbody>
 						</table>
 					</div>
-					<p class="ai-note" style="margin-top: 10px;">Фрагмент полного прогона (100 вопросов, MS MARCO): сводная таблица стратегий из отчёта. Реранк-вариант hybrid_ce на этом же наборе — Hit@5 0.86 / NDCG@10 0.73 (прогон final-ce). Полные JSON, примеры падений и приоритеты передаются вместе с баз-линией.</p>
+					<p class="ai-note" style="margin-top: 10px;">Фрагмент полного прогона (100 вопросов, MS MARCO): сводная таблица стратегий из отчёта. Полные JSON, примеры падений и приоритеты передаются вместе с баз-линией.</p>
 					<div class="ai-inline-links">
 						<a href="ai-benchmarks.html" class="ai-link">📊 Посмотреть цифры → Benchmarks</a>
 						<a href="ai-contacts.html" class="ai-link">✉️ Обсудить тестирование → Контакты</a>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<title>Тестування RAG і Agents — AI · Олександр Сиротенко</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Вимірюємо якість RAG-систем і агентів: метрики, базова лінія, звіт із пріоритетами. Підключається до впровадження, після доопрацювань і на кожному релізі.">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/fontawesome/js/all.min.js"></script>
+
+	<!-- DevResume Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
+
+	<!-- Global Navigation CSS -->
+	<link rel="stylesheet" href="assets/css/site-nav.css">
+
+	<!-- AI section CSS -->
+	<link rel="stylesheet" href="assets/css/ai-page.css">
+
+	<!-- Mermaid (diagrams) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+	<style>
+		body { background: #eef1f6; }
+		.main-wrapper { padding-bottom: 0 !important; }
+		.ai-page { padding: 0 0 44px; }
+
+		@media (max-width: 640px) {
+			.site-nav__brand { min-width: 0; gap: 10px; }
+			.site-nav__brand > div:last-child { min-width: 0; }
+			.site-nav__name {
+				font-size: 0.92rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 42vw;
+			}
+			.site-nav__role { display: none; }
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ===== Global Site Navigation ===== -->
+<nav class="site-nav">
+		<div class="site-nav__container">
+			<a href="index-ua.html" class="site-nav__brand">
+				<div class="site-nav__badge">AS</div>
+				<div>
+					<div class="site-nav__name">Олександр Сиротенко</div>
+					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+				</div>
+			</a>
+
+			<ul class="site-nav__menu">
+				<li><a href="index-ua.html" class="site-nav__link">Головна</a></li>
+				<li><a href="portfolio-ua.html" class="site-nav__link">Портфоліо</a></li>
+				<li><a href="resume-ua.html" class="site-nav__link">Резюме</a></li>
+				<li><a href="docs-ua.html" class="site-nav__link">Документація</a></li>
+				<li><a href="ai-ua.html"   class="site-nav__link active">AI</a></li>
+			</ul>
+
+			<div class="site-nav__controls">
+				<div class="lang-switch">
+					<a href="ai-testing-en.html" class="lang-btn">EN</a>
+					<a href="ai-testing.html"    class="lang-btn">RU</a>
+					<a href="ai-testing-ua.html"    class="lang-btn active">UA</a>
+				</div>
+				<button class="site-nav__burger" aria-label="Відкрити меню">
+					<i class="fas fa-bars"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- ===== Page ===== -->
+	<div class="main-wrapper ai-page">
+		<div class="ai-shell">
+			<header class="ai-hero ai-hero--compact">
+				<div class="ai-hero__inner">
+					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Інформаційні розділи</div>
+					<h1 class="ai-hero__title">Тестування RAG і Agents</h1>
+					<p class="ai-hero__lead">Вимірюємо якість RAG-систем і агентів: метрики, базова лінія, звіт із пріоритетами. Підключається до впровадження, після доопрацювань і на кожному релізі.</p>
+				</div>
+			</header>
+
+			<nav class="ai-subnav" aria-label="Розділи AI">
+				<a href="ai-ua.html" class="ai-subnav__link">Огляд</a>
+				<a href="ai-rag-ua.html" class="ai-subnav__link">🔎 RAG</a>
+				<a href="ai-n8n-ua.html" class="ai-subnav__link">🔗 N8N</a>
+				<a href="ai-agents-ua.html" class="ai-subnav__link">🤖 Agents</a>
+				<a href="ai-mcp-ua.html" class="ai-subnav__link">🔌 MCP</a>
+				<a href="ai-benchmarks-ua.html" class="ai-subnav__link">📊 Benchmarks</a>
+				<a href="ai-unified-ua.html" class="ai-subnav__link">🧭 Unified Agent</a>
+				<a href="ai-projects-ua.html" class="ai-subnav__link">🧩 Проєкти</a>
+				<span class="ai-subnav__sep" aria-hidden="true"></span>
+				<a href="ai-integrations-ua.html" class="ai-subnav__link">🔌 Інтеграції</a>
+				<a href="ai-security-ua.html" class="ai-subnav__link">🔐 Безпека</a>
+				<a href="ai-testing-ua.html" class="ai-subnav__link is-active">🧪 Тестування</a>
+			</nav>
+
+<section class="ai-section" id="p-testing">
+				<div class="ai-chips" style="margin-bottom: 20px;">
+					<span class="ai-status ai-status--live">методика й результати замірів</span>
+					<span class="ai-chip">LLM-суддя</span>
+					<span class="ai-chip">Hit@K · MRR · NDCG</span>
+					<span class="ai-chip">CI quality gate</span>
+				</div>
+
+				<div class="ai-block" style="margin-top: 0;">
+					<div class="ai-panel">
+						<h3 class="ai-block__title" style="margin-top: 0;">Що ви отримуєте</h3>
+						<p class="ai-text">1) Набір тестів на ваші дані: питання з еталонними відповідями або сценарії для агентів. 2) Метрики якості з прозорою методикою: retrieval (Hit@K, MRR, NDCG), генерація (faithfulness, answer relevancy, валідність цитат), агенти (правильність викликів інструментів, завершення задачі, ліміти кроків). 3) Зафіксовану базову лінію — щоб будь-яка деградація після правок була видна одразу. 4) Звіт: де падає, чому, що виправляти в першу чергу.</p>
+						<div class="ai-callout ai-callout--info" style="margin-top: 14px;">
+							<div class="ai-callout__icon">🧪</div>
+							<div>
+								<p>Є RAG або агент у проді? Проженемо його за нашою методикою і віддамо pass/fail-базову лінію.</p>
+								<p><a href="ai-contacts-ua.html" class="ai-link">Написати нам →</a></p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Що тестуємо</h3>
+					<div class="ai-grid ai-grid--2">
+						<div class="ai-card">
+							<div class="ai-card__title">RAG-системи</div>
+							<p class="ai-card__text">Пошук: Hit@5/10, MRR@10, NDCG@10, латентність за стратегіями (dense / sparse / hybrid / rerank). Генерація: faithfulness, answer relevancy (LLM-суддя), коректність відмов, валідність цитат — кожне посилання [n] звіряється з реально витягнутим чанком.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">AI-агенти</div>
+							<p class="ai-card__text">Правильність вибору й аргументів інструментів, завершення задачі на сценаріях, стійкість до битих входів, ліміти кроків і петель, вартість і латентність на задачу, поведінка при відмові інструмента.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Як це влаштовано</h3>
+					<div class="ai-grid ai-grid--4">
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">1 · Eval-набір</div>
+							<p class="ai-card__text">Збираємо golden-питання / сценарії на ваших даних і домені.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">2 · Прогін</div>
+							<p class="ai-card__text">Харнес ганяє систему однаковими промптами й логує кожен крок.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">3 · Суддя</div>
+							<p class="ai-card__text">LLM-суддя, незалежний від моделі-відповідача, + структурні перевірки цитат і викликів.</p>
+						</div>
+						<div class="ai-card ai-card--soft">
+							<div class="ai-card__title">4 · Звіт і CI</div>
+							<p class="ai-card__text">Цифри, приклади падінь, пріоритети. Базова лінія вбудовується в CI як quality gate.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Формати роботи</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card ai-card--hover">
+							<div class="ai-card__title">Оцінка до впровадження</div>
+							<p class="ai-card__text">Разовий прогін за методикою: базова лінія і звіт із пріоритетами. Близько тижня.</p>
+						</div>
+						<div class="ai-card ai-card--hover">
+							<div class="ai-card__title">Регрес після доопрацювань</div>
+							<p class="ai-card__text">Той самий набір після правок: дельта до базової лінії й список зламаного. Один день.</p>
+						</div>
+						<div class="ai-card ai-card--hover">
+							<div class="ai-card__title">Quality gate в CI</div>
+							<p class="ai-card__text">Автопрогін на кожен реліз: падіння метрик блокує merge. Налаштування 2–3 дні.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Наші власні вимірювання</h3>
+					<p class="ai-text">Retrieval-бенчмарки на MS MARCO (Hit@K / MRR / NDCG: dense / sparse / hybrid, HyDE, CrossEncoder-rerank, multi-query), оцінка генерації LLM-суддею (крос-модельна) і замір чесності — refusal rate на OOD-питаннях (сторінка Benchmarks). Окремий проєкт — порівняння 8 LLM на MMLU / TruthfulQA / GSM8K / BBH / HumanEval. Усе відкрито й відтворюється скриптами.</p>
+
+					<h4 class="ai-block__title" style="font-size: 0.86rem;">Приклад звіту</h4>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead><tr><th>Стратегія</th><th>Hit@5</th><th>Hit@10</th><th>MRR@10</th><th>NDCG@10</th><th>avg s</th></tr></thead>
+							<tbody>
+								<tr><td><code>dense_only</code></td><td class="num">0.800</td><td class="num">0.900</td><td class="num">0.539</td><td class="num">0.623</td><td class="num">0.321</td></tr>
+								<tr><td><code>sparse_only</code></td><td class="num">0.540</td><td class="num">0.690</td><td class="num">0.356</td><td class="num">0.435</td><td class="num">0.196</td></tr>
+								<tr><td><code>hybrid</code></td><td class="num">0.750</td><td class="num">0.870</td><td class="num">0.500</td><td class="num">0.587</td><td class="num">0.190</td></tr>
+								<tr><td><code>hybrid_diverse</code></td><td class="num">0.690</td><td class="num">0.800</td><td class="num">0.473</td><td class="num">0.549</td><td class="num">0.203</td></tr>
+								<tr><td><code>hybrid_ce</code></td><td class="num best">0.860</td><td class="num best">0.940</td><td class="num best">0.660</td><td class="num best">0.729</td><td class="num">3.692</td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p class="ai-note" style="margin-top: 10px;">Фрагмент повного прогону (100 питань, MS MARCO): зведена таблиця стратегій зі звіту. Повні JSON, приклади падінь і пріоритети передаються разом із базовою лінією.</p>
+					<div class="ai-inline-links">
+						<a href="ai-benchmarks-ua.html" class="ai-link">📊 Подивитися цифри → Benchmarks</a>
+						<a href="ai-contacts-ua.html" class="ai-link">✉️ Обговорити тестування → Контакти</a>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Часті питання</h3>
+					<details class="ai-acc">
+						<summary>Скільки даних потрібно для старту?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Достатньо 30–50 питань з еталонними відповідями. Збираємо разом: за вашою документацією, тікетами й логами реальних запитів.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>Чи потрібен доступ до прод-даних?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Ні. Достатньо репрезентативної вибірки корпусу й доступу до API тестованої системи; секрети й PII нам не передаються.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>Чим це відрізняється від «прогнати RAGAS»?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">RAGAS — лише частина пайплайну. Головне — golden-набір на вашому домені, відтворюваний харнес і базова лінія, вбудована в CI.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>Скільки це триває?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Перша оцінка — близько тижня. Регрес після доопрацювань — день. Quality gate в CI — налаштування 2–3 дні.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>Наскільки об'єктивний суддя?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">LLM-суддя — не та модель, що відповідає, плюс структурні перевірки (цитати, виклики інструментів), які від судді не залежать.</p></div>
+					</details>
+				</div>
+
+			</section>
+		</div>
+	</div>
+<!-- ===== Modern Deep-Slate Footer ===== -->
+	<footer class="site-footer">
+		<div class="site-footer__container">
+			<div class="site-footer__top">
+				<div>
+					<div class="site-footer__brand-title">Олександр Сиротенко</div>
+					<div class="site-footer__brand-subtitle">
+						Lead QA &amp; AI Automation Engineer
+					</div>
+				</div>
+				<div class="site-footer__contacts">
+					<a href="mailto:aliyrd.com@gmail.com" class="site-footer__contact-pill">
+						<i class="fas fa-envelope text-primary"></i> aliyrd.com@gmail.com
+					</a>
+					<a href="https://t.me/pranson01" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-telegram text-info"></i> @pranson01
+					</a>
+					<a href="https://www.youtube.com/@automation-field-notes/videos" target="_blank" class="site-footer__contact-pill">
+						<i class="fab fa-youtube text-danger"></i> YouTube
+					</a>
+				</div>
+			</div>
+			<div class="site-footer__bottom">
+				<div>&copy; 2026 Олександр Сиротенко. Усі права захищені.</div>
+				<ul class="site-footer__nav">
+					<li><a href="index-ua.html">Головна</a></li>
+					<li><a href="portfolio-ua.html">Портфоліо</a></li>
+					<li><a href="resume-ua.html">Резюме</a></li>
+					<li><a href="docs-ua.html">Документація</a></li>
+					<li><a href="ai-ua.html">AI</a></li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		(function () {
+			var burger = document.querySelector('.site-nav__burger');
+			var menu = document.querySelector('.site-nav__menu');
+			if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('open'); });
+		})();
+	</script>
+	<script src="assets/js/ai-demo.js" defer></script>
+</body>
+</html>
