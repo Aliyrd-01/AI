@@ -334,6 +334,19 @@
   background: var(--ai-accent);
 }
 
+/* Sub-heading inside a block: no rule, no bar, clearly smaller and muted
+   than the block title (otherwise two headings would read in a row) */
+.ai-block__subtitle {
+  margin: -6px 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ai-muted);
+}
+
 /* ---------- Text ---------- */
 .ai-lead {
   font-size: 0.96rem;
