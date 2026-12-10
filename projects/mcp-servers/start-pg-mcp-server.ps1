@@ -49,5 +49,5 @@ Write-Host "Auth: Bearer (configured via REMOTE_SECRET_KEY)"
 Write-Host "=============================="
 Write-Host ""
 
-node "$PSScriptRoot\pg-mcp-server\server.js"
+node "$PSScriptRoot\pg-mcp-server\server.js" --transport http
 

@@ -9,7 +9,7 @@ set PG_PASSWORD=
 set PG_DATABASE=testPost2
 set REMOTE_SECRET_KEY=
 set PORT=9002
-start /B "" node "%~dp0pg-mcp-server\server.js"
+start /B "" node "%~dp0pg-mcp-server\server.js" --transport http
 timeout /t 3 /nobreak >nul
 echo.
 echo PG MCP on http://localhost:9002/mcp

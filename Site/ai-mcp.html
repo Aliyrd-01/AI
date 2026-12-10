@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-	<title>Собственный MCP-сервер — AI · Александр Сиротенко</title>
+	<title>pg-mcp — read-only MCP-сервер к PostgreSQL · Александр Сиротенко</title>
 
 	<!-- Meta -->
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="PostgreSQL MCP-сервер собственной разработки: 10 инструментов, Streamable HTTP, Bearer-аутентификация. По умолчанию read-only — запись только при READ_ONLY=0.">
+	<meta name="description" content="pg-mcp: MCP-сервер к PostgreSQL для AI-агентов. 10 инструментов, stdio и Streamable HTTP, аудит вызовов. Read-only по умолчанию — запрет на запись держит сама PostgreSQL.">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -32,6 +32,21 @@
 		body { background: #eef1f6; }
 		.main-wrapper { padding-bottom: 0 !important; }
 		.ai-page { padding: 0 0 44px; }
+
+		.ai-figure { margin: 0; }
+		.ai-figure img {
+			display: block;
+			width: 100%;
+			height: auto;
+			border-radius: 12px;
+			border: 1px solid #d7e0ec;
+			background: #fff;
+		}
+		.ai-figure figcaption {
+			margin-top: 10px;
+			font-size: 0.82rem;
+			color: #7c8a9c;
+		}
 
 		@media (max-width: 640px) {
 			.site-nav__brand { min-width: 0; gap: 10px; }
@@ -73,9 +88,9 @@
 
 			<div class="site-nav__controls">
 				<div class="lang-switch">
-					<a href="ai-en.html" class="lang-btn">EN</a>
-					<a href="ai.html"    class="lang-btn active">RU</a>
-					<a href="ai-ua.html" class="lang-btn">UA</a>
+					<a href="ai-mcp-en.html" class="lang-btn">EN</a>
+					<a href="ai-mcp.html"    class="lang-btn active">RU</a>
+					<a href="ai-mcp-ua.html" class="lang-btn">UA</a>
 				</div>
 				<button class="site-nav__burger" aria-label="Открыть меню">
 					<i class="fas fa-bars"></i>
@@ -90,8 +105,8 @@
 			<header class="ai-hero ai-hero--compact">
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · MCP</div>
-					<h1 class="ai-hero__title">Собственный MCP-сервер</h1>
-					<p class="ai-hero__lead">PostgreSQL MCP-сервер собственной разработки: 10 инструментов, Streamable HTTP, Bearer-аутентификация.</p>
+					<h1 class="ai-hero__title">pg-mcp: SQL-доступ для агента, который не может испортить базу</h1>
+					<p class="ai-hero__lead">Read-only MCP-сервер к PostgreSQL на официальном SDK: 10 инструментов, stdio и Streamable HTTP, аудит вызовов. Запрет на запись держит сама PostgreSQL, а не промпт.</p>
 				</div>
 			</header>
 
@@ -109,180 +124,284 @@
 				<a href="ai-testing.html" class="ai-subnav__link">🧪 Тестирование</a>
 			</nav>
 
-<section class="ai-section" id="p-mcp">
-				
+			<section class="ai-section" id="p-mcp">
 
 				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--live">10 инструментов</span>
-					<span class="ai-chip">MCP</span>
-					<span class="ai-chip">Node.js SDK</span>
-					<span class="ai-chip">Streamable HTTP</span>
-					<span class="ai-chip">PostgreSQL</span>
+					<span class="ai-status ai-status--live">npm 0.1.0</span>
+					<span class="ai-chip">MIT</span>
+					<span class="ai-chip">10 инструментов</span>
+					<span class="ai-chip">stdio + HTTP</span>
+					<span class="ai-chip">Node.js ≥ 18</span>
 				</div>
+
 				<div class="ai-block" style="margin-top: 0;">
-					<h3 class="ai-block__title">Архитектура</h3>
-					<div class="ai-mermaid">
-						<pre class="mermaid">
-flowchart LR
-  A["AI Agent / n8n"] --> C["MCP Client"]
-  C --> S["MCP Server (pg)"]
-  S --> D[("PostgreSQL")]
-						</pre>
-					</div>
-					<p class="ai-note" style="margin-top: 10px;">Агент или n8n-воркфлоу общается с MCP-клиентом, клиент — с нашим MCP-сервером по Streamable HTTP, сервер — с PostgreSQL под ролью без прав записи (так настроено в этом примере). Bearer-токен обязателен на каждом вызове.</p>
-				</div>
-
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">PostgreSQL MCP Server</h3>
+					<h3 class="ai-block__title">Что это</h3>
 					<p class="ai-lead">
-						Собственная реализация MCP-сервера на Node.js (официальный SDK): 10 инструментов, ресурсы и промпты,
-						транспорт Streamable HTTP, проверка Bearer-токена на каждом запросе. В режиме по умолчанию (READ_ONLY=1)
-						доступны только чтение и схема, а запись заблокирована на уровне самой БД
-						(<code>default_transaction_read_only=on</code>). Агент работает с базой через стандартный протокол —
-						строит SQL из запроса пользователя и возвращает результат в чат, без SQL в коде воркфлоу.
-						В проде обслуживает создание и обогащение CRM-записей в воркфлоу <strong>Lead Qualification</strong>
-						и инструментарий <strong>Unified Agent</strong>.
+						MCP-сервер — это процесс, который отдаёт AI-клиенту инструменты вместо пароля от базы.
+						Claude Desktop, Cursor, opencode или n8n подключаются к нему по протоколу Model Context Protocol
+						и видят список таблиц, схему и возможность выполнить <code>SELECT</code>. Модель не пишет SQL
+						в код воркфлоу — она вызывает инструмент, а сервер сам проверяет аргументы.
 					</p>
 					<p class="ai-text">
-						Read-only — настройка этого примера, а не свойство протокола: под задачу клиента сервер запускается
-						с записью, а роль в БД выдаётся только на нужные таблицы.
+						В проекте сервер обслуживает <strong>Unified Agent</strong> и воркфлоу
+						<strong>Lead Qualification</strong>: оба ходят в PostgreSQL только через него. Удалённый режим
+						(Streamable HTTP + Bearer-токен) нужен для сети, локальный (stdio) — когда клиент запускает
+						процесс сам, без портов и токенов.
 					</p>
 
 					<div class="ai-metrics">
 						<div class="ai-metric"><div class="ai-metric__label">Инструментов</div><div class="ai-metric__value">10</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Транспорт</div><div class="ai-metric__value" style="font-size: 1.05rem;">Streamable HTTP</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Порт</div><div class="ai-metric__value">9002</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Аутентификация</div><div class="ai-metric__value" style="font-size: 1.15rem;">Bearer</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Транспорта</div><div class="ai-metric__value">2</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Режим по умолчанию</div><div class="ai-metric__value" style="font-size: 1.05rem;">read-only</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Лицензия</div><div class="ai-metric__value" style="font-size: 1.05rem;">MIT</div></div>
 					</div>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Путь запроса</h3>
-					<div class="ai-pipeline">
-						<div class="ai-step"><div class="ai-step__title">AI Agent / n8n</div><div class="ai-step__text">источник запроса</div></div>
-						<div class="ai-step__arrow">→</div>
-						<div class="ai-step"><div class="ai-step__title">MCP Client</div><div class="ai-step__text">нода n8n или SDK</div></div>
-						<div class="ai-step__arrow">→</div>
-						<div class="ai-step ai-step--accent"><div class="ai-step__title">MCP Server (pg)</div><div class="ai-step__text">Streamable HTTP · Bearer · порт 9002</div></div>
-						<div class="ai-step__arrow">→</div>
-						<div class="ai-step ai-step--ok"><div class="ai-step__title">PostgreSQL</div><div class="ai-step__text">роль без записи (в примере)</div></div>
-					</div>
+					<h3 class="ai-block__title">Установка за две минуты</h3>
+					<p class="ai-text">
+						Три шага: создать роль только для чтения, запустить сервер, прописать его в конфиг клиента.
+						Пароль роли — единственное, что нужно от базы.
+					</p>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>1. Роль БД</strong> — скрипт создаёт <code>mcp_ro</code> без <code>SUPERUSER</code> и с <code>default_transaction_read_only=on</code>:</p>
+					<pre class="ai-pre">psql -U postgres -d appdb -f db/roles/01_create_mcp_ro.sql
+psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # ждём 6 x OK</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>2. Запуск</strong> — через <code>npx</code>, без глобальной установки:</p>
+					<pre class="ai-pre">npx -y @aliyrd/pg-mcp --url postgres://mcp_ro:ПАРОЛЬ@localhost:5432/appdb</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>3. Конфиг клиента</strong> — Claude Desktop (<code>%APPDATA%\Claude\claude_desktop_config.json</code>), Cursor (<code>~/.cursor/mcp.json</code>) или opencode:</p>
+					<pre class="ai-pre">{
+  "mcpServers": {
+    "pg-mcp": {
+      "command": "npx",
+      "args": [
+        "-y", "@aliyrd/pg-mcp",
+        "--url", "postgres://mcp_ro:ПАРОЛЬ@localhost:5432/appdb"
+      ]
+    }
+  }
+}</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>Удалённый режим</strong> — тот же сервер, но слушает порт и требует токен:</p>
+					<pre class="ai-pre">pg-mcp --transport http --host 127.0.0.1 --port 9002 \
+       --token "$PG_MCP_TOKEN" --audit ./mcp-audit.jsonl
+
+# MCP:    POST http://127.0.0.1:9002/mcp
+# Health: GET  http://127.0.0.1:9002/health
+# Auth:   Authorization: Bearer &lt;token&gt;</pre>
+					<p class="ai-note" style="margin-top: 10px;">
+						HTTP наружу — только через TLS (Caddy, nginx, туннель). Bearer-токен по открытому HTTP
+						означает токен в открытом виде.
+					</p>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Все 10 инструментов агента</h3>
-					<p class="ai-text" style="font-size: 0.82rem; color: #7c8a9c; margin-bottom: 10px;">В read-only доступны 3, остальные — только при <code>READ_ONLY=0</code>.</p>
+					<h3 class="ai-block__title">Почему это безопасно</h3>
+					<p class="ai-text">
+						Продукт построен на одном допущении: модель может ошибиться или попасть под
+						prompt injection. Поэтому защита не в инструкциях модели, а в трёх независимых слоях.
+					</p>
 					<div class="ai-tablewrap">
 						<table class="ai-table">
 							<thead>
-								<tr><th>Инструмент</th><th>Описание</th><th>Параметры</th></tr>
+								<tr><th>Слой</th><th>Что запрещает</th><th>Где держится</th></tr>
 							</thead>
 							<tbody>
-								<tr><td><code>list_tables</code></td><td>Получение списка всех таблиц в базе данных</td><td>—</td></tr>
-								<tr><td><code>describe_table</code></td><td>Схема и типы колонок целевой таблицы</td><td><code>table</code></td></tr>
-								<tr><td><code>select</code></td><td>Чтение данных (SELECT/WITH); запись и data-modifying CTE запрещены</td><td><code>sql</code></td></tr>
-								<tr><td><code>insert</code></td><td>Создание записей — только при <code>READ_ONLY=0</code></td><td><code>table</code>, <code>data</code></td></tr>
-								<tr><td><code>update</code></td><td>Модификация записей — только при <code>READ_ONLY=0</code></td><td><code>table</code>, <code>set</code>, <code>where</code></td></tr>
-								<tr><td><code>delete_rows</code></td><td>Удаление строк — только при <code>READ_ONLY=0</code></td><td><code>table</code>, <code>where</code></td></tr>
-								<tr><td><code>create_table</code></td><td>DDL: создание таблицы — только при <code>READ_ONLY=0</code></td><td><code>sql</code></td></tr>
-								<tr><td><code>add_column</code></td><td>DDL: добавление колонки — только при <code>READ_ONLY=0</code></td><td><code>table</code>, <code>column_def</code></td></tr>
-								<tr><td><code>create_index</code></td><td>DDL: индекс — только при <code>READ_ONLY=0</code></td><td><code>table</code>, <code>columns</code></td></tr>
-								<tr><td><code>run_sql</code></td><td>Любой SQL — только при <code>READ_ONLY=0</code></td><td><code>sql</code></td></tr>
+								<tr>
+									<td><strong>Роль PostgreSQL</strong></td>
+									<td>Запись, DDL, <code>pg_read_file</code>, <code>pg_shadow</code></td>
+									<td>В самой БД: <code>NOSUPERUSER</code>, <code>default_transaction_read_only=on</code>, только <code>SELECT</code>, <code>CREATE</code> на <code>public</code> отозван</td>
+								</tr>
+								<tr>
+									<td><strong>Политика сервера</strong></td>
+									<td>Write-инструменты и DDL в режиме по умолчанию</td>
+									<td><code>READ_ONLY=1</code>: <code>insert</code>, <code>update</code>, <code>delete_rows</code>, DDL и <code>run_sql</code> возвращают <code>READ_ONLY</code></td>
+								</tr>
+								<tr>
+									<td><strong>Валидация запроса</strong></td>
+									<td>Многострочный SQL, data-modifying CTE, <code>FETCH</code>, опасные функции</td>
+									<td><code>select</code> принимает один <code>SELECT</code>/<code>WITH</code>; <code>WITH x AS (DELETE …) SELECT …</code> отклоняется</td>
+								</tr>
+								<tr>
+									<td><strong>Транспорт</strong></td>
+									<td>Неаутентифицированный доступ по сети</td>
+									<td>HTTP не стартует без Bearer-токена; сравнение постоянного времени; bind на <code>127.0.0.1</code></td>
+								</tr>
 							</tbody>
 						</table>
-						<div class="ai-table__caption">
-							Режим выбирается переменной <code>READ_ONLY</code>: по умолчанию <code>READ_ONLY=1</code> — агент видит только
-							<code>list_tables</code>, <code>describe_table</code>, <code>select</code>; write-инструменты возвращают ошибку READ_ONLY.
-							При <code>READ_ONLY=0</code> доступны все 10.
+					</div>
+					<div class="ai-callout ai-callout--warn" style="margin-top: 14px;">
+						<div class="ai-callout__icon">⚠️</div>
+						<div>
+							<p>Read-only транзакция не мешает <em>чтению</em>. Под ролью <code>postgres</code> (SUPERUSER) через
+							<code>select</code> доступны <code>pg_read_file</code> — любой файл на хосте БД — и <code>pg_shadow</code> — хэши
+							паролей ролей. Поэтому сервер при старте под суперпользователем печатает предупреждение, а роль
+							<code>mcp_ro</code> обязательна.</p>
 						</div>
 					</div>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Ресурсы и промпты: что это и где описано</h3>
+					<h3 class="ai-block__title">Все 10 инструментов</h3>
+					<p class="ai-text" style="font-size: 0.82rem; color: #7c8a9c; margin-bottom: 10px;">В read-only доступны 3, остальные — только при <code>--allow-write</code>.</p>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Инструмент</th><th>Что делает</th><th>Параметры</th><th>Режим</th></tr>
+							</thead>
+							<tbody>
+								<tr><td><code>list_tables</code></td><td>Список таблиц схемы <code>public</code></td><td>—</td><td>чтение</td></tr>
+								<tr><td><code>describe_table</code></td><td>Колонки и типы таблицы</td><td><code>table</code></td><td>чтение</td></tr>
+								<tr><td><code>select</code></td><td>Чтение данных: один <code>SELECT</code>/<code>WITH</code>, с жёстким <code>LIMIT</code></td><td><code>sql</code></td><td>чтение</td></tr>
+								<tr><td><code>insert</code></td><td>Вставка строк</td><td><code>table</code>, <code>data</code></td><td>запись</td></tr>
+								<tr><td><code>update</code></td><td>Обновление строк</td><td><code>table</code>, <code>set</code>, <code>where</code></td><td>запись</td></tr>
+								<tr><td><code>delete_rows</code></td><td>Удаление строк</td><td><code>table</code>, <code>where</code></td><td>запись</td></tr>
+								<tr><td><code>create_table</code></td><td>DDL: создание таблицы</td><td><code>sql</code></td><td>запись</td></tr>
+								<tr><td><code>add_column</code></td><td>DDL: новая колонка</td><td><code>table</code>, <code>column_def</code></td><td>запись</td></tr>
+								<tr><td><code>create_index</code></td><td>DDL: индекс</td><td><code>table</code>, <code>columns</code></td><td>запись</td></tr>
+								<tr><td><code>run_sql</code></td><td>Произвольный SQL (администрирование)</td><td><code>sql</code></td><td>запись</td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							Идентификаторы таблиц и колонок проверяются по шаблону <code>^[A-Za-z_][A-Za-z0-9_]{0,62}$</code>,
+							значения уходят bind-параметрами (<code>$1</code>), а не склейкой строки. Режим записи включается
+							явно — <code>--allow-write</code> или <code>READ_ONLY=0</code>.
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Ресурсы и промпты</h3>
 					<p class="ai-text">
-						Кроме инструментов MCP-сервер отдаёт ещё два типа возможностей. <strong>Ресурсы</strong> — данные
-						по адресу (URI): клиент читает их напрямую, не вызывая инструмент, — удобно, когда агенту нужно
-						просто посмотреть на схему. <strong>Промпты</strong> — готовые шаблоны запросов: клиент просит
-						шаблон по имени, сервер подставляет в него реальную схему таблицы и отдаёт текст для модели.
-					</p>
-					<p class="ai-text">
-						Отдельного хранилища нет: и то и другое объявлено в коде сервера — в обработчиках
-						<code>ListResources</code>/<code>ReadResource</code> и <code>ListPrompts</code>/<code>GetPrompt</code>.
-						Список таблиц и колонки запрашиваются из БД при каждом обращении, поэтому ресурсы всегда
-						соответствуют текущей схеме.
+						Кроме инструментов сервер отдаёт ещё два типа возможностей. <strong>Ресурсы</strong> — данные
+						по адресу (URI): клиент читает их напрямую, не вызывая инструмент. <strong>Промпты</strong> — готовые
+						шаблоны: клиент просит шаблон по имени, сервер подставляет в него реальную схему и отдаёт текст
+						для модели. Отдельного хранилища нет — всё объявлено в обработчиках сервера, схема запрашивается
+						из БД при каждом обращении.
 					</p>
 					<div class="ai-tablewrap">
 						<table class="ai-table">
 							<thead>
-								<tr><th>Что</th><th>Адрес / аргументы</th><th>Что возвращает</th></tr>
+								<tr><th>Тип</th><th>Адрес / аргументы</th><th>Что возвращает</th></tr>
 							</thead>
 							<tbody>
 								<tr><td>Ресурс</td><td><code>postgres://tables</code></td><td>JSON-массив имён таблиц</td></tr>
 								<tr><td>Ресурс</td><td><code>postgres://table/{name}</code></td><td>Колонки, число строк и 5 примеров строк</td></tr>
 								<tr><td>Ресурс</td><td><code>postgres://table/{name}/schema</code></td><td>Только колонки и типы</td></tr>
-								<tr><td>Промпт</td><td><code>explain_table(table, detail?)</code></td><td>Текст «объясни таблицу»: колонки, число строк, при <code>detail=full</code> — 10 примеров строк</td></tr>
-								<tr><td>Промпт</td><td><code>query_data(table, question)</code></td><td>Текст «напиши SQL по вопросу»: список колонок и вопрос пользователя</td></tr>
+								<tr><td>Промпт</td><td><code>explain_table(table, detail?)</code></td><td>«Объясни таблицу»: колонки, число строк, при <code>detail=full</code> — 10 примеров</td></tr>
+								<tr><td>Промпт</td><td><code>query_data(table, question)</code></td><td>«Напиши SQL по вопросу»: колонки и вопрос пользователя</td></tr>
 							</tbody>
 						</table>
 					</div>
-					<p class="ai-note" style="margin-top: 10px;">Вызовы инструментов и промптов пишутся в audit-лог, если задан <code>AUDIT_FILE</code>.</p>
 				</div>
 
 				<div class="ai-split ai-split--even ai-block">
 					<div>
-						<h3 class="ai-block__title">Вызов инструмента select через JSON-RPC</h3>
-						<pre class="ai-pre">// Запрос
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "method": "tools/call",
-  "params": {
-    "name": "select",
-    "arguments": { "sql": "SELECT COUNT(*) FROM leads_leads" }
-  }
-}</pre>
+						<h3 class="ai-block__title">Аудит вызовов</h3>
+						<p class="ai-text">
+							<code>--audit file.jsonl</code> пишет по строке на событие: инструмент, результат, время,
+							размер аргументов. Текст SQL в лог не попадает, пароли — тоже (на это есть тест).
+						</p>
+						<pre class="ai-pre">{"ts":"…","kind":"tool","tool":"select",
+ "ok":true,"ms":12,"args_size":84}
+{"ts":"…","kind":"http","event":"unauthorized",
+ "ip":"127.0.0.1"}</pre>
 					</div>
 					<div>
-						<h3 class="ai-block__title">Ответ (сокращённо)</h3>
-						<pre class="ai-pre">{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "content": [
-      { "type": "text", "text": "[{\"count\": \"142\"}]" }
-    ]
-  }
+						<h3 class="ai-block__title">Health и режим</h3>
+						<p class="ai-text">
+							<code>GET /health</code> отдаёт текущую конфигурацию — удобно для мониторинга и для проверки,
+							что сервер поднялся именно в read-only.
+						</p>
+						<pre class="ai-pre">$ curl -s localhost:9002/health
+{
+  "ok": true,
+  "read_only": true,
+  "auth_required": true
 }</pre>
 					</div>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Свой сервер: зачем он нужен</h3>
-					<p class="ai-lead">
-						Это пример реализации, а не единственный сервер: MCP — протокол, серверов можно поднять
-						сколько нужно, под каждый источник — CRM, файлы, внутренний API. Здесь показан полный цикл
-						на PostgreSQL: данные, права, SQL. Для другого источника меняется только слой инструментов.
-					</p>
+					<h3 class="ai-block__title">Демо: Inspector</h3>
 					<p class="ai-text">
-						Почему для PostgreSQL написан свой: нужен доступ по сети из n8n-воркфлоу и из
-						<strong>Unified Agent</strong>, Bearer-токен на каждом вызове, read-only по умолчанию
-						(запись — только при <code>READ_ONLY=0</code> и отдельной ролью в БД) и свои инструменты
-						вместо одного «выполни SQL» — <code>list_tables</code>, <code>describe_table</code>,
-						<code>insert</code>, <code>update</code>, DDL. Один сервер обслуживает всех потребителей:
-						SQL не размазан по коду воркфлоу.
+						Скриншот из MCP Inspector — официального отладочного клиента. Слева все 10 инструментов,
+						справа результат <code>list_tables</code> по реальной базе. Подключение — один адрес и заголовок
+						<code>Authorization</code>.
 					</p>
+					<figure class="ai-figure" style="margin-top: 12px;">
+						<img src="assets/images/ai/mcp-inspector.png" alt="MCP Inspector: список 10 инструментов и результат вызова list_tables" loading="lazy">
+						<figcaption>MCP Inspector, вкладка Tools: 10 инструментов и ответ <code>list_tables</code> с реальными именами таблиц.</figcaption>
+					</figure>
+					<p class="ai-text" style="margin-top: 14px;">
+						Локальное демо с синтетической базой (300 клиентов, 60 товаров, 1200 заказов) поднимается одной
+						командой — Postgres, сид и сервер в контейнерах:
+					</p>
+					<pre class="ai-pre">cd examples/demo &amp;&amp; docker compose up --build
+# MCP: http://localhost:9002/mcp  ·  Authorization: Bearer demo-token</pre>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Проверки</h3>
+					<p class="ai-text">
+						Два набора тестов: политика и протокол. Первый доказывает, что запись невозможна, второй —
+						что инструменты, ресурсы, промпты и аудит работают.
+					</p>
+					<pre class="ai-pre">npm test                  # 5 проверок read-only + 30 проверок протокола
+PG_WRITE_TEST=1 npm test  # плюс путь записи (нужна роль с правами DDL/DML)</pre>
+					<p class="ai-text">
+						<code>test_readonly.mjs</code> проверяет безопасный дефолт: <code>select</code> разрешён,
+						<code>insert</code> и <code>run_sql</code> отклонены, data-modifying CTE заблокирован.
+						<code>test_server.mjs</code> поднимает свой инстанс на отдельном порту и проверяет 401 без токена,
+						точный набор инструментов, <code>ROW_LIMIT</code>, отказ на не-SELECT, ресурсы, промпты и записи аудита.
+					</p>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Ограничения</h3>
+					<p class="ai-text">Что сервер не делает — чтобы не было сюрпризов:</p>
+					<ul class="ai-list">
+						<li>Нет <code>statement_timeout</code> и лимита стоимости: медленный <code>SELECT</code> всё равно нагрузит CPU. Для недоверенного клиента таймаут задаётся на роли в PostgreSQL.</li>
+						<li><code>ROW_LIMIT</code> (100 по умолчанию) — жёсткий потолок, а не подсказка: явный <code>LIMIT</code> больше лимита переписывается, <code>FETCH</code> отклоняется.</li>
+						<li>Один пул на процесс, без пулера и очереди запросов.</li>
+						<li>Список таблиц и ресурсы — только схема <code>public</code>.</li>
+						<li>Режим записи без предпросмотра и подтверждений: это администраторский режим, а не «безопасная запись».</li>
+						<li>Аудит пишется синхронно; при большом потоке вызовов это узкое место.</li>
+					</ul>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Честное сравнение</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th></th><th>Типичный PG MCP</th><th>pg-mcp</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Запись по умолчанию</td><td>разрешена или «одна кнопка»</td><td>запрещена на уровне БД и сервера</td></tr>
+								<tr><td>Защита от <code>pg_read_file</code></td><td>зависит от того, под кем запущен</td><td>роль без <code>SUPERUSER</code> + фильтр функций</td></tr>
+								<tr><td>Аудит</td><td>обычно нет</td><td>JSONL на каждый вызов</td></tr>
+								<tr><td>Потолок строк</td><td>подсказка в описании</td><td>жёсткий <code>LIMIT</code></td></tr>
+								<tr><td>Универсальность</td><td>любой SQL, любая запись</td><td>узко: чтение; запись — осознанно и отдельно</td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							Если нужен универсальный write-доступ без ограничений — это не тот сервер. Здесь продукт —
+							именно ограничение.
+						</div>
+					</div>
 				</div>
 
 				<div class="ai-block">
 					<h3 class="ai-block__title">Как это выглядит в коде</h3>
 					<p class="ai-text">
-						Три места, которые определяют сервер: объявление инструментов, запись значений параметрами
-						и проверка токена доступа.
+						Два места определяют поведение: объявление инструментов с JSON Schema и валидация перед
+						любым обращением к БД.
 					</p>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>1. Регистрация инструментов</strong> — имя, описание и JSON Schema аргументов:</p>
+					<p class="ai-text" style="margin-top: 14px;"><strong>1. Регистрация инструментов</strong> — имя, описание и схема аргументов:</p>
 					<pre class="ai-pre">mcpServer.setRequestHandler(ListToolsRequestSchema, async () =&gt; ({
   tools: [
     { name: "list_tables", description: "List all tables",
@@ -297,10 +416,10 @@ flowchart LR
   ],
 }));</pre>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>2. Запись значений параметрами</strong> — таблица и колонки проверяются, а данные уходят плейсхолдерами <code>$1</code>, <code>$2</code>, … вместо склейки строки:</p>
+					<p class="ai-text" style="margin-top: 14px;"><strong>2. Валидация, затем проверка режима</strong> — сначала проверяется идентификатор, потом право на запись; значения уходят параметрами <code>$1</code>, <code>$2</code>:</p>
 					<pre class="ai-pre">case "insert": {
+  const table = safeIdent(requireArg(args, "table"), "table name"); // ^[A-Za-z_]…
   assertWritable(name);                    // READ_ONLY=1 → отказ
-  const table = safeIdent(requireArg(args, "table"), "table name");
   const data  = requireArg(args, "data");
   const cols  = Object.keys(data).map((c) =&gt; safeIdent(c, "column"));
   const vals  = Object.values(data);
@@ -310,50 +429,55 @@ flowchart LR
   break;
 }</pre>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>3. Проверка Bearer-токена</strong> — сравнение постоянного времени, без токена сервер не стартует:</p>
-					<pre class="ai-pre">const SECRET_KEY = process.env.REMOTE_SECRET_KEY || "";
+					<p class="ai-text" style="margin-top: 14px;"><strong>3. Токен только там, где есть сеть</strong> — в stdio токен не нужен, в HTTP без него сервер не стартует:</p>
+					<pre class="ai-pre">if (TRANSPORT === "http" &amp;&amp; !SECRET_KEY &amp;&amp; !ALLOW_NO_AUTH) {
+  console.error("FATAL: REMOTE_SECRET_KEY is empty");
+  process.exit(1);
+}
 
 function tokenMatches(header) {
-  if (!SECRET_KEY) return true;            // только при ALLOW_NO_AUTH=1
+  if (!SECRET_KEY) return true;
   if (!header) return false;
   const expected = Buffer.from(`Bearer ${SECRET_KEY}`);
   const actual   = Buffer.from(header);
   return actual.length === expected.length &amp;&amp;
-         crypto.timingSafeEqual(actual, expected);
-}
-
-if (!SECRET_KEY &amp;&amp; !ALLOW_NO_AUTH) {
-  console.error("FATAL: REMOTE_SECRET_KEY is empty");
-  process.exit(1);
+         crypto.timingSafeEqual(actual, expected);   // постоянное время
 }</pre>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Подключение к агенту в n8n</h3>
-					<p class="ai-text">
-						Нода <strong>MCP Client</strong> включается в <strong>AI Agent</strong> как источник инструментов:
-						агент видит все 10 tools, сам решает, к каким обратиться, и по схеме передаёт аргументы.
-						Адрес задаётся переменной <code>MCP_URL</code>, токен сравнивается с <code>SECRET_KEY</code>
-						на каждом запросе — при несовпадении сервер отвечает HTTP 401.
-						Туториал по запуску: <code>projects/mcp-servers/mcp_tutorial.md</code>.
-					</p>
-					<pre class="ai-pre">Name:      PostgreSQL MCP
-Transport: Streamable HTTP
-URL:       POST /mcp
-Headers:   Authorization: Bearer &lt;token&gt;</pre>
+					<h3 class="ai-block__title">Частые вопросы</h3>
+					<p class="ai-text"><strong>Нужно ли писать код, чтобы подключить?</strong><br>
+						Нет. Нужны строка подключения и конфиг клиента из раздела «Установка». Код пишется только если
+						нужны свои инструменты под конкретную схему.</p>
+					<p class="ai-text"><strong>Можно ли включить запись?</strong><br>
+						Да, флагом <code>--allow-write</code> и отдельной ролью в PostgreSQL на нужные таблицы. По умолчанию
+						запись выключена — это осознанный дефолт продукта.</p>
+					<p class="ai-text"><strong>Чем это отличается от официального сервера?</strong><br>
+						Официальная реализация — референс, а не продукт: в ней нет жёсткого read-only, аудита, потолка строк
+						и роли. Здесь всё это есть, плюс два транспорта в одном пакете.</p>
+					<p class="ai-text"><strong>Работает ли с n8n?</strong><br>
+						Да, через ноду MCP Client: адрес <code>POST /mcp</code> и заголовок <code>Authorization</code>.
+						Так сервер и используется в воркфлоу Lead Qualification.</p>
+					<p class="ai-text"><strong>Что с лицензией?</strong><br>
+						MIT: можно использовать в коммерческих проектах, форкать и менять. Уязвимости — через private
+						security advisory, а не публичным issue.</p>
 				</div>
 
 				<div class="ai-block">
-					<div class="ai-callout">
-						<div class="ai-callout__icon">💻</div>
+					<div class="ai-callout ai-callout--ok">
+						<div class="ai-callout__icon">📦</div>
 						<div>
-							<p>Полный код: <code>projects/mcp-servers/pg-mcp-server/server.js</code> — v1.0.4, 534 строки
-							на официальном SDK: 10 инструментов с JSON Schema, параметризованные запросы, проверка
-							Bearer-токена, ресурсы и промпты. Фрагменты выше — из этого файла, из них сокращены только
-							длинные объявления.</p>
+							<p><strong>Пакет:</strong> <code>@aliyrd/pg-mcp</code> 0.1.0 — MIT, Node.js ≥ 18, три зависимости
+							(<code>@modelcontextprotocol/sdk</code>, <code>express</code>, <code>pg</code>). Исходники, README,
+							SECURITY и CHANGELOG — в репозитории:
+							<a class="ai-link" href="https://github.com/Aliyrd-01/AI/tree/main/projects/mcp-servers/pg-mcp-server" target="_blank" rel="noopener">projects/mcp-servers/pg-mcp-server</a>.</p>
+							<p style="margin-top: 8px;">Нужен MCP-сервер под вашу базу, с аудитом и ограничениями доступа —
+							<a class="ai-link" href="ai-contacts.html">разберём задачу</a>.</p>
 						</div>
 					</div>
 				</div>
+
 			</section>
 		</div>
 	</div>

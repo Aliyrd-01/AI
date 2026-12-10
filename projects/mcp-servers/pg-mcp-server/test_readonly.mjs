@@ -14,7 +14,7 @@ process.env.PORT = PORT;
 process.env.REMOTE_SECRET_KEY = process.env.REMOTE_SECRET_KEY || "testtoken123";
 
 let serverErr = "";
-const server = spawn(process.execPath, [path.join(__dirname, "server.js")], {
+const server = spawn(process.execPath, [path.join(__dirname, "server.js"), "--transport", "http"], {
   env: process.env,
   stdio: ["ignore", "pipe", "pipe"],
 });

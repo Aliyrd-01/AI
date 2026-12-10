@@ -1,15 +1,54 @@
 ﻿{
-  "name": "pg-mcp-server",
-  "version": "1.0.4",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "name": "@aliyrd/pg-mcp",
+  "version": "0.1.0",
+  "description": "Read-only PostgreSQL MCP server: safe SQL access for AI assistants, with database-level guardrails and an audit log.",
   "type": "module",
+  "main": "server.js",
+  "bin": {
+    "pg-mcp": "server.js"
+  },
+  "files": [
+    "server.js",
+    "db/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:http": "node server.js --transport http",
+    "test": "node test_readonly.mjs && node test_server.mjs",
+    "test:readonly": "node test_readonly.mjs",
+    "test:e2e": "node test_server.mjs",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "postgres",
+    "postgresql",
+    "sql",
+    "ai",
+    "llm",
+    "read-only",
+    "claude",
+    "cursor"
+  ],
+  "author": "Alexander Syrotenko",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aliyrd-01/AI.git",
+    "directory": "projects/mcp-servers/pg-mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/Aliyrd-01/AI/issues"
+  },
+  "homepage": "https://github.com/Aliyrd-01/AI/tree/main/projects/mcp-servers/pg-mcp-server#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "express": "^5.2.1",

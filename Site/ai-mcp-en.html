@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Custom MCP Server — AI · Alexander Syrotenko</title>
+	<title>pg-mcp — read-only MCP server for PostgreSQL · Alexander Syrotenko</title>
 
 	<!-- Meta -->
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="In-house PostgreSQL MCP server: 10 tools, Streamable HTTP, Bearer authentication. Read-only by default — writes only with READ_ONLY=0.">
+	<meta name="description" content="pg-mcp: an MCP server for PostgreSQL built for AI agents. 10 tools, stdio and Streamable HTTP, call audit. Read-only by default — the write ban is enforced by PostgreSQL itself.">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -33,6 +33,21 @@
 		.main-wrapper { padding-bottom: 0 !important; }
 		.ai-page { padding: 0 0 44px; }
 
+		.ai-figure { margin: 0; }
+		.ai-figure img {
+			display: block;
+			width: 100%;
+			height: auto;
+			border-radius: 12px;
+			border: 1px solid #d7e0ec;
+			background: #fff;
+		}
+		.ai-figure figcaption {
+			margin-top: 10px;
+			font-size: 0.82rem;
+			color: #7c8a9c;
+		}
+
 		@media (max-width: 640px) {
 			.site-nav__brand { min-width: 0; gap: 10px; }
 			.site-nav__brand > div:last-child { min-width: 0; }
@@ -55,29 +70,29 @@
 	     Change the header there once - it updates on every page. -->
 <nav class="site-nav">
 		<div class="site-nav__container">
-			<a href="index-en.html" class="site-nav__brand">
+			<a href="index.html" class="site-nav__brand">
 				<div class="site-nav__badge">AS</div>
 				<div>
 					<div class="site-nav__name">Alexander Syrotenko</div>
-					<div class="site-nav__role">Lead QA &amp; AI Automation</div>
+					<div class="site-nav__role">Lead QA & AI Automation</div>
 				</div>
 			</a>
 
 			<ul class="site-nav__menu">
-				<li><a href="index-en.html" class="site-nav__link">Home</a></li>
+				<li><a href="index-en.html"     class="site-nav__link">Home</a></li>
 				<li><a href="portfolio-en.html" class="site-nav__link">Portfolio</a></li>
-				<li><a href="resume-en.html" class="site-nav__link">Resume</a></li>
-				<li><a href="docs-en.html" class="site-nav__link">Documentation</a></li>
-				<li><a href="ai-en.html"   class="site-nav__link active">AI</a></li>
+				<li><a href="resume-en.html"    class="site-nav__link">Resume</a></li>
+				<li><a href="docs-en.html"      class="site-nav__link">Docs</a></li>
+				<li><a href="ai-en.html"        class="site-nav__link active">AI</a></li>
 			</ul>
 
 			<div class="site-nav__controls">
 				<div class="lang-switch">
 					<a href="ai-mcp-en.html" class="lang-btn active">EN</a>
 					<a href="ai-mcp.html"    class="lang-btn">RU</a>
-					<a href="ai-mcp-ua.html"    class="lang-btn">UA</a>
+					<a href="ai-mcp-ua.html" class="lang-btn">UA</a>
 				</div>
-				<button class="site-nav__burger" aria-label="Toggle menu">
+				<button class="site-nav__burger" aria-label="Open menu">
 					<i class="fas fa-bars"></i>
 				</button>
 			</div>
@@ -90,8 +105,8 @@
 			<header class="ai-hero ai-hero--compact">
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · MCP</div>
-					<h1 class="ai-hero__title">Custom MCP Server</h1>
-					<p class="ai-hero__lead">In-house PostgreSQL MCP server: 10 tools, Streamable HTTP, Bearer authentication.</p>
+					<h1 class="ai-hero__title">pg-mcp: SQL access for an agent that cannot break the database</h1>
+					<p class="ai-hero__lead">A read-only MCP server for PostgreSQL on the official SDK: 10 tools, stdio and Streamable HTTP, call audit. The write ban is enforced by PostgreSQL itself, not by a prompt.</p>
 				</div>
 			</header>
 
@@ -109,180 +124,285 @@
 				<a href="ai-testing-en.html" class="ai-subnav__link">🧪 Testing</a>
 			</nav>
 
-<section class="ai-section" id="p-mcp">
-				
+			<section class="ai-section" id="p-mcp">
 
 				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--live">10 tools</span>
-					<span class="ai-chip">MCP</span>
-					<span class="ai-chip">Node.js SDK</span>
-					<span class="ai-chip">Streamable HTTP</span>
-					<span class="ai-chip">PostgreSQL</span>
+					<span class="ai-status ai-status--live">npm 0.1.0</span>
+					<span class="ai-chip">MIT</span>
+					<span class="ai-chip">10 tools</span>
+					<span class="ai-chip">stdio + HTTP</span>
+					<span class="ai-chip">Node.js ≥ 18</span>
 				</div>
+
 				<div class="ai-block" style="margin-top: 0;">
-					<h3 class="ai-block__title">Architecture</h3>
-					<div class="ai-mermaid">
-						<pre class="mermaid">
-flowchart LR
-  A["AI Agent / n8n"] --> C["MCP Client"]
-  C --> S["MCP Server (pg)"]
-  S --> D[("PostgreSQL")]
-						</pre>
-					</div>
-					<p class="ai-note" style="margin-top: 10px;">The agent or n8n workflow talks to the MCP client, the client to our MCP server over Streamable HTTP, and the server to PostgreSQL under a role without write access (as configured in this example). A Bearer token is required on every call.</p>
-				</div>
-
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">PostgreSQL MCP Server</h3>
+					<h3 class="ai-block__title">What it is</h3>
 					<p class="ai-lead">
-						An in-house MCP server implementation on Node.js (the official SDK): 10 tools, resources and prompts,
-						the Streamable HTTP transport, and Bearer token verification on every request. In the default mode (READ_ONLY=1)
-						only reading and the schema are available, and writes are blocked at the database level
-						(<code>default_transaction_read_only=on</code>). The agent works with the database through the standard protocol —
-						it builds SQL from the user's request and returns the result to the chat, with no SQL in the workflow code.
-						In production it serves CRM record creation and enrichment in the <strong>Lead Qualification</strong> workflow
-						and the <strong>Unified Agent</strong> toolset.
+						An MCP server is a process that gives an AI client tools instead of a database password.
+						Claude Desktop, Cursor, opencode or n8n connect to it over the Model Context Protocol and see
+						the table list, the schema and the ability to run a <code>SELECT</code>. The model does not embed
+						SQL in the workflow code — it calls a tool, and the server validates the arguments itself.
 					</p>
 					<p class="ai-text">
-						Read-only is a setting of this example, not a property of the protocol: for a client's task the server can run
-						with writes enabled, and the database role is granted only on the required tables.
+						In this project the server serves <strong>Unified Agent</strong> and the
+						<strong>Lead Qualification</strong> workflow: both reach PostgreSQL only through it. The remote
+						mode (Streamable HTTP + bearer token) is for network access; the local mode (stdio) is for
+						clients that spawn the process themselves — no ports, no tokens.
 					</p>
 
 					<div class="ai-metrics">
 						<div class="ai-metric"><div class="ai-metric__label">Tools</div><div class="ai-metric__value">10</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Transport</div><div class="ai-metric__value" style="font-size: 1.05rem;">Streamable HTTP</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Port</div><div class="ai-metric__value">9002</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Authentication</div><div class="ai-metric__value" style="font-size: 1.15rem;">Bearer</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Transports</div><div class="ai-metric__value">2</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Default mode</div><div class="ai-metric__value" style="font-size: 1.05rem;">read-only</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">License</div><div class="ai-metric__value" style="font-size: 1.05rem;">MIT</div></div>
 					</div>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Request path</h3>
-					<div class="ai-pipeline">
-						<div class="ai-step"><div class="ai-step__title">AI Agent / n8n</div><div class="ai-step__text">request source</div></div>
-						<div class="ai-step__arrow">→</div>
-						<div class="ai-step"><div class="ai-step__title">MCP Client</div><div class="ai-step__text">n8n node or SDK</div></div>
-						<div class="ai-step__arrow">→</div>
-						<div class="ai-step ai-step--accent"><div class="ai-step__title">MCP Server (pg)</div><div class="ai-step__text">Streamable HTTP · Bearer · port 9002</div></div>
-						<div class="ai-step__arrow">→</div>
-						<div class="ai-step ai-step--ok"><div class="ai-step__title">PostgreSQL</div><div class="ai-step__text">role without writes (in this example)</div></div>
-					</div>
+					<h3 class="ai-block__title">Install in two minutes</h3>
+					<p class="ai-text">
+						Three steps: create a read-only role, start the server, add it to the client config.
+						The role password is the only thing the server needs from the database.
+					</p>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>1. Database role</strong> — the script creates <code>mcp_ro</code> without <code>SUPERUSER</code> and with <code>default_transaction_read_only=on</code>:</p>
+					<pre class="ai-pre">psql -U postgres -d appdb -f db/roles/01_create_mcp_ro.sql
+psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # expect 6 x OK</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>2. Run</strong> — via <code>npx</code>, no global install:</p>
+					<pre class="ai-pre">npx -y @aliyrd/pg-mcp --url postgres://mcp_ro:PASSWORD@localhost:5432/appdb</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>3. Client config</strong> — Claude Desktop (<code>%APPDATA%\Claude\claude_desktop_config.json</code>), Cursor (<code>~/.cursor/mcp.json</code>) or opencode:</p>
+					<pre class="ai-pre">{
+  "mcpServers": {
+    "pg-mcp": {
+      "command": "npx",
+      "args": [
+        "-y", "@aliyrd/pg-mcp",
+        "--url", "postgres://mcp_ro:PASSWORD@localhost:5432/appdb"
+      ]
+    }
+  }
+}</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>Remote mode</strong> — the same server, but it listens on a port and requires a token:</p>
+					<pre class="ai-pre">pg-mcp --transport http --host 127.0.0.1 --port 9002 \
+       --token "$PG_MCP_TOKEN" --audit ./mcp-audit.jsonl
+
+# MCP:    POST http://127.0.0.1:9002/mcp
+# Health: GET  http://127.0.0.1:9002/health
+# Auth:   Authorization: Bearer &lt;token&gt;</pre>
+					<p class="ai-note" style="margin-top: 10px;">
+						Expose HTTP only behind TLS (Caddy, nginx, a tunnel). A bearer token over plain HTTP is a token
+						in the clear.
+					</p>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">All 10 agent tools</h3>
-					<p class="ai-text" style="font-size: 0.82rem; color: #7c8a9c; margin-bottom: 10px;">3 are available in read-only; the rest only with <code>READ_ONLY=0</code>.</p>
+					<h3 class="ai-block__title">Why it is safe</h3>
+					<p class="ai-text">
+						The product is built on one assumption: the model can be wrong or hit by prompt injection.
+						So the protection lives in three independent layers, not in instructions to the model.
+					</p>
 					<div class="ai-tablewrap">
 						<table class="ai-table">
 							<thead>
-								<tr><th>Tool</th><th>Description</th><th>Parameters</th></tr>
+								<tr><th>Layer</th><th>What it forbids</th><th>Where it is enforced</th></tr>
 							</thead>
 							<tbody>
-								<tr><td><code>list_tables</code></td><td>Get the list of all tables in the database</td><td>—</td></tr>
-								<tr><td><code>describe_table</code></td><td>Schema and column types of the target table</td><td><code>table</code></td></tr>
-								<tr><td><code>select</code></td><td>Read data (SELECT/WITH); writes and data-modifying CTEs are forbidden</td><td><code>sql</code></td></tr>
-								<tr><td><code>insert</code></td><td>Create records — only with <code>READ_ONLY=0</code></td><td><code>table</code>, <code>data</code></td></tr>
-								<tr><td><code>update</code></td><td>Modify records — only with <code>READ_ONLY=0</code></td><td><code>table</code>, <code>set</code>, <code>where</code></td></tr>
-								<tr><td><code>delete_rows</code></td><td>Delete rows — only with <code>READ_ONLY=0</code></td><td><code>table</code>, <code>where</code></td></tr>
-								<tr><td><code>create_table</code></td><td>DDL: create a table — only with <code>READ_ONLY=0</code></td><td><code>sql</code></td></tr>
-								<tr><td><code>add_column</code></td><td>DDL: add a column — only with <code>READ_ONLY=0</code></td><td><code>table</code>, <code>column_def</code></td></tr>
-								<tr><td><code>create_index</code></td><td>DDL: index — only with <code>READ_ONLY=0</code></td><td><code>table</code>, <code>columns</code></td></tr>
-								<tr><td><code>run_sql</code></td><td>Any SQL — only with <code>READ_ONLY=0</code></td><td><code>sql</code></td></tr>
+								<tr>
+									<td><strong>PostgreSQL role</strong></td>
+									<td>Writes, DDL, <code>pg_read_file</code>, <code>pg_shadow</code></td>
+									<td>In the database: <code>NOSUPERUSER</code>, <code>default_transaction_read_only=on</code>, <code>SELECT</code> only, <code>CREATE</code> on <code>public</code> revoked</td>
+								</tr>
+								<tr>
+									<td><strong>Server policy</strong></td>
+									<td>Write tools and DDL in the default mode</td>
+									<td><code>READ_ONLY=1</code>: <code>insert</code>, <code>update</code>, <code>delete_rows</code>, DDL and <code>run_sql</code> return <code>READ_ONLY</code></td>
+								</tr>
+								<tr>
+									<td><strong>Query validation</strong></td>
+									<td>Multi-statement SQL, data-modifying CTEs, <code>FETCH</code>, dangerous functions</td>
+									<td><code>select</code> accepts one <code>SELECT</code>/<code>WITH</code>; <code>WITH x AS (DELETE …) SELECT …</code> is rejected</td>
+								</tr>
+								<tr>
+									<td><strong>Transport</strong></td>
+									<td>Unauthenticated network access</td>
+									<td>HTTP will not start without a bearer token; constant-time comparison; bind to <code>127.0.0.1</code></td>
+								</tr>
 							</tbody>
 						</table>
-						<div class="ai-table__caption">
-							The mode is selected by the <code>READ_ONLY</code> variable: by default <code>READ_ONLY=1</code>, so the agent sees only
-							<code>list_tables</code>, <code>describe_table</code>, <code>select</code>; write tools return a READ_ONLY error.
-							With <code>READ_ONLY=0</code> all 10 are available.
+					</div>
+					<div class="ai-callout ai-callout--warn" style="margin-top: 14px;">
+						<div class="ai-callout__icon">⚠️</div>
+						<div>
+							<p>A read-only transaction does not block <em>reads</em>. Under the <code>postgres</code> role (SUPERUSER)
+							<code>select</code> can reach <code>pg_read_file</code> — any file on the database host — and <code>pg_shadow</code>,
+							the password hashes of every role. That is why the server prints a warning when started as a superuser,
+							and why the <code>mcp_ro</code> role is mandatory.</p>
 						</div>
 					</div>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Resources and prompts: what they are and where they live</h3>
+					<h3 class="ai-block__title">All 10 tools</h3>
+					<p class="ai-text" style="font-size: 0.82rem; color: #7c8a9c; margin-bottom: 10px;">3 are available in read-only mode, the rest only with <code>--allow-write</code>.</p>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th>Tool</th><th>What it does</th><th>Arguments</th><th>Mode</th></tr>
+							</thead>
+							<tbody>
+								<tr><td><code>list_tables</code></td><td>Tables in the <code>public</code> schema</td><td>—</td><td>read</td></tr>
+								<tr><td><code>describe_table</code></td><td>Columns and types of a table</td><td><code>table</code></td><td>read</td></tr>
+								<tr><td><code>select</code></td><td>Read data: one <code>SELECT</code>/<code>WITH</code>, with a hard <code>LIMIT</code></td><td><code>sql</code></td><td>read</td></tr>
+								<tr><td><code>insert</code></td><td>Insert rows</td><td><code>table</code>, <code>data</code></td><td>write</td></tr>
+								<tr><td><code>update</code></td><td>Update rows</td><td><code>table</code>, <code>set</code>, <code>where</code></td><td>write</td></tr>
+								<tr><td><code>delete_rows</code></td><td>Delete rows</td><td><code>table</code>, <code>where</code></td><td>write</td></tr>
+								<tr><td><code>create_table</code></td><td>DDL: create a table</td><td><code>sql</code></td><td>write</td></tr>
+								<tr><td><code>add_column</code></td><td>DDL: add a column</td><td><code>table</code>, <code>column_def</code></td><td>write</td></tr>
+								<tr><td><code>create_index</code></td><td>DDL: index</td><td><code>table</code>, <code>columns</code></td><td>write</td></tr>
+								<tr><td><code>run_sql</code></td><td>Arbitrary SQL (administration)</td><td><code>sql</code></td><td>write</td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							Table and column identifiers are validated against <code>^[A-Za-z_][A-Za-z0-9_]{0,62}$</code>,
+							values travel as bind parameters (<code>$1</code>), never as concatenated strings. Write mode is
+							explicit — <code>--allow-write</code> or <code>READ_ONLY=0</code>.
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Resources and prompts</h3>
 					<p class="ai-text">
-						Besides tools, the MCP server exposes two more capability types. <strong>Resources</strong> are data
-						at an address (URI): the client reads them directly without calling a tool — handy when the agent simply needs
-						to look at the schema. <strong>Prompts</strong> are ready-made request templates: the client asks for
-						a template by name, the server inserts the real table schema and returns the text for the model.
-					</p>
-					<p class="ai-text">
-						There is no separate store: both are declared in the server code — in the
-						<code>ListResources</code>/<code>ReadResource</code> and <code>ListPrompts</code>/<code>GetPrompt</code> handlers.
-						The table list and columns are fetched from the database on every call, so resources always
-						match the current schema.
+						Besides tools the server exposes two more capability types. <strong>Resources</strong> are data
+						at an address (URI): the client reads them directly without calling a tool. <strong>Prompts</strong> are
+						ready-made templates: the client asks for one by name and the server fills in the real table schema.
+						There is no separate store — everything is declared in the server handlers, and the schema is
+						queried from the database on every call.
 					</p>
 					<div class="ai-tablewrap">
 						<table class="ai-table">
 							<thead>
-								<tr><th>What</th><th>Address / arguments</th><th>What it returns</th></tr>
+								<tr><th>Type</th><th>Address / arguments</th><th>Returns</th></tr>
 							</thead>
 							<tbody>
 								<tr><td>Resource</td><td><code>postgres://tables</code></td><td>JSON array of table names</td></tr>
 								<tr><td>Resource</td><td><code>postgres://table/{name}</code></td><td>Columns, row count and 5 sample rows</td></tr>
 								<tr><td>Resource</td><td><code>postgres://table/{name}/schema</code></td><td>Columns and types only</td></tr>
-								<tr><td>Prompt</td><td><code>explain_table(table, detail?)</code></td><td>“Explain the table” text: columns, row count, and with <code>detail=full</code> — 10 sample rows</td></tr>
-								<tr><td>Prompt</td><td><code>query_data(table, question)</code></td><td>“Write SQL for the question” text: the column list and the user's question</td></tr>
+								<tr><td>Prompt</td><td><code>explain_table(table, detail?)</code></td><td>"Explain this table": columns, row count, 10 samples with <code>detail=full</code></td></tr>
+								<tr><td>Prompt</td><td><code>query_data(table, question)</code></td><td>"Write SQL for this question": columns and the user question</td></tr>
 							</tbody>
 						</table>
 					</div>
-					<p class="ai-note" style="margin-top: 10px;">Tool and prompt calls are written to the audit log if <code>AUDIT_FILE</code> is set.</p>
 				</div>
 
 				<div class="ai-split ai-split--even ai-block">
 					<div>
-						<h3 class="ai-block__title">Calling the select tool over JSON-RPC</h3>
-						<pre class="ai-pre">// Request
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "method": "tools/call",
-  "params": {
-    "name": "select",
-    "arguments": { "sql": "SELECT COUNT(*) FROM leads_leads" }
-  }
-}</pre>
+						<h3 class="ai-block__title">Call audit</h3>
+						<p class="ai-text">
+							<code>--audit file.jsonl</code> writes one line per event: tool, result, duration, size of the
+							arguments. SQL text never reaches the log, and neither do passwords — there is a test for that.
+						</p>
+						<pre class="ai-pre">{"ts":"…","kind":"tool","tool":"select",
+ "ok":true,"ms":12,"args_size":84}
+{"ts":"…","kind":"http","event":"unauthorized",
+ "ip":"127.0.0.1"}</pre>
 					</div>
 					<div>
-						<h3 class="ai-block__title">Response (shortened)</h3>
-						<pre class="ai-pre">{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "content": [
-      { "type": "text", "text": "[{\"count\": \"142\"}]" }
-    ]
-  }
+						<h3 class="ai-block__title">Health and mode</h3>
+						<p class="ai-text">
+							<code>GET /health</code> reports the current configuration — useful for monitoring and for
+							checking that the server really came up read-only.
+						</p>
+						<pre class="ai-pre">$ curl -s localhost:9002/health
+{
+  "ok": true,
+  "read_only": true,
+  "auth_required": true
 }</pre>
 					</div>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Why a custom server</h3>
-					<p class="ai-lead">
-						This is an implementation example, not the only possible server: MCP is a protocol, and you can run
-						as many servers as you need, one per source — CRM, files, an internal API. Here the full cycle
-						on PostgreSQL is shown: data, permissions, SQL. For another source only the tool layer changes.
-					</p>
+					<h3 class="ai-block__title">Demo: Inspector</h3>
 					<p class="ai-text">
-						Why write a custom one for PostgreSQL: network access is needed from n8n workflows and from the
-						<strong>Unified Agent</strong>, a Bearer token on every call, read-only by default
-						(writes only with <code>READ_ONLY=0</code> and a separate database role) and dedicated tools
-						instead of a single “run SQL” — <code>list_tables</code>, <code>describe_table</code>,
-						<code>insert</code>, <code>update</code>, DDL. One server serves all consumers:
-						SQL is not spread across workflow code.
+						A screenshot from MCP Inspector, the official debugging client. All 10 tools on the left, the
+						<code>list_tables</code> result from a real database on the right. Connecting takes one address
+						and an <code>Authorization</code> header.
+					</p>
+					<figure class="ai-figure" style="margin-top: 12px;">
+						<img src="assets/images/ai/mcp-inspector.png" alt="MCP Inspector: the list of 10 tools and a list_tables call result" loading="lazy">
+						<figcaption>MCP Inspector, Tools tab: 10 tools and the <code>list_tables</code> response with real table names.</figcaption>
+					</figure>
+					<p class="ai-text" style="margin-top: 14px;">
+						A local demo with a synthetic database (300 customers, 60 products, 1200 orders) comes up with one
+						command — Postgres, seed data and the server in containers:
+					</p>
+					<pre class="ai-pre">cd examples/demo &amp;&amp; docker compose up --build
+# MCP: http://localhost:9002/mcp  ·  Authorization: Bearer demo-token</pre>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Tests</h3>
+					<p class="ai-text">
+						Two suites: policy and protocol. The first proves writes are impossible, the second proves that
+						tools, resources, prompts and audit work.
+					</p>
+					<pre class="ai-pre">npm test                  # 5 read-only checks + 30 protocol checks
+PG_WRITE_TEST=1 npm test  # plus the write path (needs a role with DDL/DML)</pre>
+					<p class="ai-text">
+						<code>test_readonly.mjs</code> checks the safe default: <code>select</code> is allowed,
+						<code>insert</code> and <code>run_sql</code> are rejected, a data-modifying CTE is blocked.
+						<code>test_server.mjs</code> boots its own instance on a separate port and checks 401 without a
+						token, the exact tool set, <code>ROW_LIMIT</code>, rejection of non-SELECT statements, resources,
+						prompts and audit entries.
 					</p>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">What it looks like in code</h3>
+					<h3 class="ai-block__title">Limitations</h3>
+					<p class="ai-text">What the server does not do — so there are no surprises:</p>
+					<ul class="ai-list">
+						<li>No <code>statement_timeout</code> and no cost limit: a slow <code>SELECT</code> still burns CPU. For an untrusted client, set the timeout on the PostgreSQL role.</li>
+						<li><code>ROW_LIMIT</code> (100 by default) is a hard cap, not a hint: an explicit <code>LIMIT</code> above it is rewritten, <code>FETCH</code> is rejected.</li>
+						<li>One pool per process, no pooler and no query queue.</li>
+						<li>Table listing and resources cover the <code>public</code> schema only.</li>
+						<li>Write mode has no previews and no confirmations: it is an administration mode, not "safe writes".</li>
+						<li>The audit is written synchronously; under heavy call volume that is the bottleneck.</li>
+					</ul>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">An honest comparison</h3>
+					<div class="ai-tablewrap">
+						<table class="ai-table">
+							<thead>
+								<tr><th></th><th>Typical PG MCP</th><th>pg-mcp</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Writes by default</td><td>allowed, or "one toggle away"</td><td>forbidden by the database and by the server</td></tr>
+								<tr><td>Protection from <code>pg_read_file</code></td><td>depends on the role it runs as</td><td>role without <code>SUPERUSER</code> + function filter</td></tr>
+								<tr><td>Audit</td><td>usually none</td><td>JSONL for every call</td></tr>
+								<tr><td>Row cap</td><td>a hint in the description</td><td>hard <code>LIMIT</code></td></tr>
+								<tr><td>Generality</td><td>any SQL, any write</td><td>narrow: reads; writes only deliberately and separately</td></tr>
+							</tbody>
+						</table>
+						<div class="ai-table__caption">
+							If you need unrestricted write access — this is not that server. Here the restriction
+							is the product.
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">What the code looks like</h3>
 					<p class="ai-text">
-						Three places define the server: the tool declarations, parameterised value writes
-						and the access token check.
+						Two places define the behaviour: the tool declarations with their JSON Schema, and the
+						validation that runs before any database access.
 					</p>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>1. Tool registration</strong> — name, description and JSON Schema of the arguments:</p>
+					<p class="ai-text" style="margin-top: 14px;"><strong>1. Tool registration</strong> — name, description and argument schema:</p>
 					<pre class="ai-pre">mcpServer.setRequestHandler(ListToolsRequestSchema, async () =&gt; ({
   tools: [
     { name: "list_tables", description: "List all tables",
@@ -297,65 +417,72 @@ flowchart LR
   ],
 }));</pre>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>2. Parameterised value writes</strong> — the table and columns are validated, and values go through placeholders <code>$1</code>, <code>$2</code>, … instead of string concatenation:</p>
+					<p class="ai-text" style="margin-top: 14px;"><strong>2. Validation first, then the mode check</strong> — the identifier is checked, then the write permission; values travel as <code>$1</code>, <code>$2</code>:</p>
 					<pre class="ai-pre">case "insert": {
-  assertWritable(name);                    // READ_ONLY=1 → refuse
-  const table = safeIdent(requireArg(args, "table"), "table name");
+  const table = safeIdent(requireArg(args, "table"), "table name"); // ^[A-Za-z_]…
+  assertWritable(name);                    // READ_ONLY=1 → refused
   const data  = requireArg(args, "data");
   const cols  = Object.keys(data).map((c) =&gt; safeIdent(c, "column"));
   const vals  = Object.values(data);
   const ph    = vals.map((_, i) =&gt; `$${i + 1}`).join(",");
   const sql   = `INSERT INTO ${table} (${cols.join(",")}) VALUES (${ph}) RETURNING *`;
-  rows = await runSql(sql, vals);          // values as parameters, not as a string
+  rows = await runSql(sql, vals);          // values as parameters, not strings
   break;
 }</pre>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>3. Bearer token check</strong> — constant-time comparison; without a token the server does not start:</p>
-					<pre class="ai-pre">const SECRET_KEY = process.env.REMOTE_SECRET_KEY || "";
+					<p class="ai-text" style="margin-top: 14px;"><strong>3. A token only where there is a network</strong> — stdio needs none, HTTP refuses to start without one:</p>
+					<pre class="ai-pre">if (TRANSPORT === "http" &amp;&amp; !SECRET_KEY &amp;&amp; !ALLOW_NO_AUTH) {
+  console.error("FATAL: REMOTE_SECRET_KEY is empty");
+  process.exit(1);
+}
 
 function tokenMatches(header) {
-  if (!SECRET_KEY) return true;            // only with ALLOW_NO_AUTH=1
+  if (!SECRET_KEY) return true;
   if (!header) return false;
   const expected = Buffer.from(`Bearer ${SECRET_KEY}`);
   const actual   = Buffer.from(header);
   return actual.length === expected.length &amp;&amp;
-         crypto.timingSafeEqual(actual, expected);
-}
-
-if (!SECRET_KEY &amp;&amp; !ALLOW_NO_AUTH) {
-  console.error("FATAL: REMOTE_SECRET_KEY is empty");
-  process.exit(1);
+         crypto.timingSafeEqual(actual, expected);   // constant time
 }</pre>
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Connecting it to an agent in n8n</h3>
-					<p class="ai-text">
-						The <strong>MCP Client</strong> node is attached to the <strong>AI Agent</strong> as a tool source:
-						the agent sees all 10 tools, decides which to call and passes arguments according to the schema.
-						The address is set by the <code>MCP_URL</code> variable; the token is compared with <code>SECRET_KEY</code>
-						on every request — on mismatch the server responds with HTTP 401.
-						Setup tutorial: <code>projects/mcp-servers/mcp_tutorial.md</code>.
-					</p>
-					<pre class="ai-pre">Name:      PostgreSQL MCP
-Transport: Streamable HTTP
-URL:       POST /mcp
-Headers:   Authorization: Bearer &lt;token&gt;</pre>
+					<h3 class="ai-block__title">FAQ</h3>
+					<p class="ai-text"><strong>Do I need to write code to connect it?</strong><br>
+						No. You need a connection string and the client config from the install section. Code is only
+						needed for custom tools against a specific schema.</p>
+					<p class="ai-text"><strong>Can I enable writes?</strong><br>
+						Yes, with <code>--allow-write</code> and a dedicated PostgreSQL role on the tables you choose.
+						Writes are off by default — that is a deliberate product decision.</p>
+					<p class="ai-text"><strong>How is it different from the official server?</strong><br>
+						The official implementation is a reference, not a product: it has no hard read-only, no audit,
+						no row cap and no role. This one has all of them, plus two transports in one package.</p>
+					<p class="ai-text"><strong>Does it work with n8n?</strong><br>
+						Yes, through the MCP Client node: the <code>POST /mcp</code> address and an <code>Authorization</code>
+						header. That is how it is used in the Lead Qualification workflow.</p>
+					<p class="ai-text"><strong>What about the license?</strong><br>
+						MIT: use it in commercial projects, fork it, change it. Vulnerabilities go through a private
+						security advisory, not a public issue.</p>
 				</div>
 
 				<div class="ai-block">
-					<div class="ai-callout">
-						<div class="ai-callout__icon">💻</div>
+					<div class="ai-callout ai-callout--ok">
+						<div class="ai-callout__icon">📦</div>
 						<div>
-							<p>Full code: <code>projects/mcp-servers/pg-mcp-server/server.js</code> — v1.0.4, 534 lines
-							on the official SDK: 10 tools with JSON Schema, parameterised queries, Bearer token verification,
-							resources and prompts. The fragments above come from this file; only long declarations were shortened.</p>
+							<p><strong>Package:</strong> <code>@aliyrd/pg-mcp</code> 0.1.0 — MIT, Node.js ≥ 18, three dependencies
+							(<code>@modelcontextprotocol/sdk</code>, <code>express</code>, <code>pg</code>). Sources, README,
+							SECURITY and CHANGELOG live in the repository:
+							<a class="ai-link" href="https://github.com/Aliyrd-01/AI/tree/main/projects/mcp-servers/pg-mcp-server" target="_blank" rel="noopener">projects/mcp-servers/pg-mcp-server</a>.</p>
+							<p style="margin-top: 8px;">Need an MCP server for your database, with audit and access limits —
+							<a class="ai-link" href="ai-contacts-en.html">let's talk</a>.</p>
 						</div>
 					</div>
 				</div>
+
 			</section>
 		</div>
 	</div>
+
 <!-- ===== Modern Deep-Slate Footer ===== -->
 	<footer class="site-footer">
 		<div class="site-footer__container">
@@ -363,7 +490,7 @@ Headers:   Authorization: Bearer &lt;token&gt;</pre>
 				<div>
 					<div class="site-footer__brand-title">Alexander Syrotenko</div>
 					<div class="site-footer__brand-subtitle">
-						Lead QA &amp; AI Automation Engineer
+						Lead QA & AI Automation Engineer
 					</div>
 				</div>
 				<div class="site-footer__contacts">
@@ -384,7 +511,7 @@ Headers:   Authorization: Bearer &lt;token&gt;</pre>
 					<li><a href="index-en.html">Home</a></li>
 					<li><a href="portfolio-en.html">Portfolio</a></li>
 					<li><a href="resume-en.html">Resume</a></li>
-					<li><a href="docs-en.html">Documentation</a></li>
+					<li><a href="docs-en.html">Docs</a></li>
 					<li><a href="ai-en.html">AI</a></li>
 				</ul>
 			</div>

@@ -1,6 +1,8 @@
+#!/usr/bin/env node
 import express from "express";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
@@ -13,11 +15,93 @@ import {
 import fs from "fs";
 import crypto from "crypto";
 import path from "path";
+import { fileURLToPath } from "url";
 import pkg from "pg";
 const { Pool } = pkg;
 
-const APP_PORT = parseInt(process.env.PORT || "9002");
-const SECRET_KEY = process.env.REMOTE_SECRET_KEY || "";
+/* ---------------------------------------------------------------------------
+   Configuration: CLI flag > environment variable > default.
+   ------------------------------------------------------------------------- */
+
+function parseArgs(argv) {
+  const out = {};
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (!arg.startsWith("-") || arg === "-") continue;
+    const eq = arg.indexOf("=");
+    const rawName = eq !== -1 ? arg.slice(0, eq) : arg;
+    const name = rawName.replace(/^--?/, "");
+    if (eq !== -1) {
+      out[name] = arg.slice(eq + 1);
+    } else if (argv[i + 1] && !argv[i + 1].startsWith("-")) {
+      out[name] = argv[++i];
+    } else {
+      out[name] = "true";
+    }
+  }
+  return out;
+}
+
+const ARGS = parseArgs(process.argv.slice(2));
+const hasFlag = (name) => ARGS[name] !== undefined && ARGS[name] !== "false";
+
+const SELF_DIR = path.dirname(fileURLToPath(import.meta.url));
+const PKG = JSON.parse(fs.readFileSync(path.join(SELF_DIR, "package.json"), "utf8").replace(/^\uFEFF/, ""));
+
+const HELP = `pg-mcp ${PKG.version} - read-only PostgreSQL MCP server
+
+Usage:
+  pg-mcp [options]                 # stdio (Claude Desktop, Cursor, opencode)
+  pg-mcp --transport http          # Streamable HTTP endpoint
+
+Options:
+  --url <postgres://...>   Database connection string (or PG_* env vars)
+  --transport <stdio|http> Transport to serve (default: stdio)
+  --port <n>               HTTP port (default: 9002)
+  --host <addr>            HTTP bind address (default: 127.0.0.1)
+  --token <token>          Bearer token for HTTP mode (required unless --allow-no-auth)
+  --row-limit <n>          Max rows returned by select (default: 100)
+  --tables <a,b,c>         Allowlist of readable tables (default: all)
+  --audit <file>           Append JSONL audit log to this file
+  --read-only              Read-only mode (default)
+  --allow-write            Enable insert/update/delete/DDL tools
+  --allow-no-auth          HTTP without token - local experiments only
+  -h, --help               Show this help
+  -v, --version            Show version
+
+Env fallbacks: DATABASE_URL, PG_HOST/PG_PORT/PG_USER/PG_PASSWORD/PG_DATABASE,
+MCP_TRANSPORT, PORT, HOST, REMOTE_SECRET_KEY, ROW_LIMIT, ALLOWED_TABLES,
+AUDIT_FILE, READ_ONLY, ALLOW_NO_AUTH.
+
+Examples:
+  pg-mcp --url postgres://mcp_ro:secret@localhost:5432/appdb
+  pg-mcp --transport http --port 9002 --token $TOKEN --audit ./mcp-audit.jsonl
+`;
+
+if (hasFlag("help") || hasFlag("h")) {
+  console.log(HELP);
+  process.exit(0);
+}
+if (hasFlag("version") || hasFlag("v")) {
+  console.log(PKG.version);
+  process.exit(0);
+}
+const pick = (argName, envName, fallback) => {
+  if (ARGS[argName] !== undefined) return ARGS[argName];
+  if (process.env[envName] !== undefined) return process.env[envName];
+  return fallback;
+};
+
+const TRANSPORT = String(pick("transport", "MCP_TRANSPORT", "stdio")).toLowerCase();
+if (TRANSPORT !== "stdio" && TRANSPORT !== "http") {
+  console.error(`FATAL: unknown transport "${TRANSPORT}" (expected "stdio" or "http")`);
+  process.exit(1);
+}
+
+const APP_PORT = parseInt(pick("port", "PORT", "9002"), 10);
+const HOST = pick("host", "HOST", "127.0.0.1");
+const DATABASE_URL = pick("url", "DATABASE_URL", "");
+const SECRET_KEY = pick("token", "REMOTE_SECRET_KEY", "");
 
 function tokenMatches(header) {
   if (!SECRET_KEY) return true;
@@ -26,14 +110,19 @@ function tokenMatches(header) {
   const actual = Buffer.from(header);
   return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
 }
-const READ_ONLY = (process.env.READ_ONLY || "1").toLowerCase() !== "0";
-const ALLOW_NO_AUTH = (process.env.ALLOW_NO_AUTH || "").toLowerCase() === "1";
-const ROW_LIMIT = parseInt(process.env.ROW_LIMIT || "100");
+
+const READ_ONLY = hasFlag("allow-write")
+  ? false
+  : ARGS["read-only"] !== undefined
+    ? ARGS["read-only"] !== "false"
+    : (process.env.READ_ONLY || "1").toLowerCase() !== "0";
+const ALLOW_NO_AUTH = hasFlag("allow-no-auth") || (process.env.ALLOW_NO_AUTH || "").toLowerCase() === "1";
+const ROW_LIMIT = parseInt(pick("row-limit", "ROW_LIMIT", "100"), 10);
 // Optional defense-in-depth: comma-separated table names. Empty = allow any
 // table the DB role can read (the Unified Agent validates tables on its side).
-const ALLOWED_TABLES = (process.env.ALLOWED_TABLES || "")
+const ALLOWED_TABLES = String(pick("tables", "ALLOWED_TABLES", ""))
   .split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
-const AUDIT_FILE = process.env.AUDIT_FILE || "";
+const AUDIT_FILE = pick("audit", "AUDIT_FILE", "");
 
 // Второй эшелон защиты для `select`: функции, которые читают файлы хоста,
 // хэши паролей или управляют другими сессиями. Первый эшелон — роль БД без
@@ -54,19 +143,22 @@ const FORBIDDEN_RE = new RegExp(`\\b(${FORBIDDEN_FUNCTIONS.join("|")})\\b`, "i")
 
 // Fail fast: открытый /mcp в интернет — недопустимый дефолт. Пустой токен
 // разрешён только при явном ALLOW_NO_AUTH=1 (локальные эксперименты).
-if (!SECRET_KEY && !ALLOW_NO_AUTH) {
+// Для stdio токен не нужен: процесс не слушает сеть.
+if (TRANSPORT === "http" && !SECRET_KEY && !ALLOW_NO_AUTH) {
   console.error("FATAL: REMOTE_SECRET_KEY is empty - refusing to start an unauthenticated MCP server.");
   console.error("Set REMOTE_SECRET_KEY=<token>, or ALLOW_NO_AUTH=1 for local-only use.");
   process.exit(1);
 }
 
-const poolConfig = {
-  host: process.env.PG_HOST || "localhost",
-  port: parseInt(process.env.PG_PORT || "5432"),
-  user: process.env.PG_USER || "postgres",
-  password: process.env.PG_PASSWORD,
-  database: process.env.PG_DATABASE || "testPost2",
-};
+const poolConfig = DATABASE_URL
+  ? { connectionString: DATABASE_URL }
+  : {
+      host: process.env.PG_HOST || "localhost",
+      port: parseInt(process.env.PG_PORT || "5432"),
+      user: process.env.PG_USER || "postgres",
+      password: process.env.PG_PASSWORD,
+      database: process.env.PG_DATABASE || "testPost2",
+    };
 // READ_ONLY гарантируется самой БД, а не только проверками в инструментах:
 // data-modifying CTE (WITH x AS (DELETE ...) SELECT ...) иначе проходит.
 if (READ_ONLY) poolConfig.options = "-c default_transaction_read_only=on";
@@ -196,8 +288,8 @@ async function handleToolCall(name, args) {
         break;
       }
       case "insert": {
-        assertWritable(name);
         const table = safeIdent(requireArg(args, "table"), "table name");
+        assertWritable(name);
         const data = requireArg(args, "data");
         const cols = Object.keys(data).map((c) => safeIdent(c, "column"));
         const vals = Object.values(data);
@@ -207,8 +299,8 @@ async function handleToolCall(name, args) {
         break;
       }
       case "update": {
-        assertWritable(name);
         const table = safeIdent(requireArg(args, "table"), "table name");
+        assertWritable(name);
         const setObj = requireArg(args, "set");
         const setCols = Object.keys(setObj).map((c) => safeIdent(c, "column"));
         const vals = Object.values(setObj);
@@ -218,8 +310,8 @@ async function handleToolCall(name, args) {
         break;
       }
       case "delete_rows": {
-        assertWritable(name);
         const table = safeIdent(requireArg(args, "table"), "table name");
+        assertWritable(name);
         const whereClause = validateSafeClause(requireArg(args, "where"), "WHERE condition");
         rows = await runSql(`DELETE FROM ${table} WHERE ${whereClause} RETURNING *`);
         break;
@@ -295,7 +387,7 @@ async function getTableCount(table) {
 
 function createMcpServer() {
   const mcpServer = new Server(
-    { name: "PostgreSQL MCP Server", version: "1.0.4" },
+    { name: "pg-mcp", version: PKG.version },
     { capabilities: { tools: {}, resources: {}, prompts: {} } }
   );
 
@@ -512,23 +604,63 @@ app.delete("/mcp", (_req, res) => {
   res.status(405).json({ jsonrpc: "2.0", error: { code: -32000, message: "No sessions persisted" }, id: null });
 });
 
-const HOST = process.env.HOST || "127.0.0.1";
+/* ---------------------------------------------------------------------------
+   Transports
+   ------------------------------------------------------------------------- */
 
-app.listen(APP_PORT, HOST, () => {
-  console.log(`PostgreSQL MCP Server v2 on port ${APP_PORT}`);
-  console.log(`http://${HOST}:${APP_PORT}/mcp`);
-  console.log(`Health: http://${HOST}:${APP_PORT}/health`);
-  const dbUser = process.env.PG_USER || "postgres";
-  const dbHost = process.env.PG_HOST || "localhost";
-  const dbPort = process.env.PG_PORT || "5432";
-  const dbName = process.env.PG_DATABASE || "testPost2";
-  console.log(`DB role: ${dbUser}@${dbHost}:${dbPort}/${dbName}`);
-  if (READ_ONLY) console.log("READ_ONLY mode is ON (enforced by PostgreSQL: default_transaction_read_only=on)");
-  // Read-only не мешает чтению: под суперпользователем остаются доступны
-  // pg_shadow и pg_read_file, поэтому в read-only режиме роль postgres — ошибка.
-  if (READ_ONLY && dbUser === "postgres") {
-    console.log("WARNING: read-only mode under the 'postgres' superuser role - use 'mcp_ro' (db/roles/01_create_mcp_ro.sql)");
+function dbTarget() {
+  if (DATABASE_URL) {
+    try {
+      const u = new URL(DATABASE_URL);
+      return {
+        user: decodeURIComponent(u.username) || "(default)",
+        host: u.hostname,
+        port: u.port || "5432",
+        database: u.pathname.replace(/^\//, "") || "(default)",
+      };
+    } catch {
+      return { user: "(url)", host: "(url)", port: "", database: "(url)" };
+    }
   }
-  if (!SECRET_KEY) console.log("WARNING: auth disabled by ALLOW_NO_AUTH=1 - do not expose this port publicly");
-  else console.log("Auth: Bearer token required");
-});
+  return {
+    user: poolConfig.user || "postgres",
+    host: poolConfig.host || "localhost",
+    port: poolConfig.port || "5432",
+    database: poolConfig.database || "testPost2",
+  };
+}
+
+function startHttp() {
+  app.listen(APP_PORT, HOST, () => {
+    const db = dbTarget();
+    console.log(`pg-mcp ${PKG.version} (http) on port ${APP_PORT}`);
+    console.log(`http://${HOST}:${APP_PORT}/mcp`);
+    console.log(`Health: http://${HOST}:${APP_PORT}/health`);
+    console.log(`DB role: ${db.user}@${db.host}:${db.port}/${db.database}`);
+    if (READ_ONLY) console.log("READ_ONLY mode is ON (enforced by PostgreSQL: default_transaction_read_only=on)");
+    // Read-only не мешает чтению: под суперпользователем остаются доступны
+    // pg_shadow и pg_read_file, поэтому в read-only режиме роль postgres — ошибка.
+    if (READ_ONLY && db.user === "postgres") {
+      console.log("WARNING: read-only mode under the 'postgres' superuser role - use 'mcp_ro' (db/roles/01_create_mcp_ro.sql)");
+    }
+    if (!SECRET_KEY) console.log("WARNING: auth disabled by ALLOW_NO_AUTH=1 - do not expose this port publicly");
+    else console.log("Auth: Bearer token required");
+  });
+}
+
+async function startStdio() {
+  // stdout is the JSON-RPC channel, so every diagnostic must go to stderr.
+  const transport = new StdioServerTransport();
+  const server = createMcpServer();
+  await server.connect(transport);
+  console.error(`pg-mcp: stdio ready (read_only=${READ_ONLY}, row_limit=${ROW_LIMIT})`);
+}
+
+if (TRANSPORT === "stdio") {
+  startStdio().catch((err) => {
+    console.error("FATAL:", err && err.message ? err.message : err);
+    process.exit(1);
+  });
+} else {
+  startHttp();
+}

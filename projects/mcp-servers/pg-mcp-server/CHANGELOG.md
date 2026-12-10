@@ -1,0 +1,33 @@
+# Changelog
+
+## 0.1.0 - 2026-12-10
+
+First packageable release. The server itself existed before; this version makes
+it installable.
+
+### Added
+
+- `stdio` transport (new default) for Claude Desktop, Cursor, opencode and any
+  client that spawns the process locally. `--transport http` keeps the previous
+  Streamable HTTP mode.
+- CLI flags with environment fallbacks: `--url`, `--transport`, `--port`,
+  `--host`, `--token`, `--row-limit`, `--tables`, `--audit`, `--read-only`,
+  `--allow-write`, `--allow-no-auth`, `--help`, `--version`.
+- `DATABASE_URL` connection string support (`postgres://user:pass@host:port/db`).
+- `pg-mcp` binary (`bin` entry), so the server runs via `npx @aliyrd/pg-mcp`.
+- MIT `LICENSE`, `SECURITY.md`, this changelog.
+- Docker image and a `docker compose` demo with a seeded Postgres database.
+- Tests split by intent: `test_readonly.mjs` (policy) and `test_server.mjs`
+  (protocol, tools, audit); the write path runs only with `PG_WRITE_TEST=1`.
+
+### Changed
+
+- Input validation now runs before the read-only guard, so an invalid table
+  name is reported as such in both modes.
+- `serverInfo` reports the package name and version instead of a hardcoded
+  string.
+- Startup refuses an unauthenticated HTTP listener unless `--allow-no-auth`.
+
+### Fixed
+
+- `--help` no longer starts a server on stdin.

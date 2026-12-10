@@ -1,0 +1,77 @@
+name: pg-mcp
+
+on:
+  push:
+    paths:
+      - "projects/mcp-servers/pg-mcp-server/**"
+      - ".github/workflows/pg-mcp-ci.yml"
+  pull_request:
+    paths:
+      - "projects/mcp-servers/pg-mcp-server/**"
+      - ".github/workflows/pg-mcp-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/mcp-servers/pg-mcp-server
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: testdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: projects/mcp-servers/pg-mcp-server/package-lock.json
+
+      - run: npm ci
+
+      - name: Create read-only role and seed table
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d testdb -f db/roles/01_create_mcp_ro.sql
+          psql -h localhost -U postgres -d testdb <<'SQL'
+            ALTER ROLE mcp_ro PASSWORD 'mcp_ro';
+            ALTER ROLE mcp_ro SET default_transaction_read_only = on;
+            CREATE TABLE ci_items (id serial PRIMARY KEY, name text);
+            INSERT INTO ci_items (name) SELECT 'item ' || g FROM generate_series(1, 20) g;
+          SQL
+
+      - name: Policy tests (read-only)
+        env:
+          PG_HOST: localhost
+          PG_PORT: "5432"
+          PG_USER: mcp_ro
+          PG_PASSWORD: mcp_ro
+          PG_DATABASE: testdb
+        run: node test_readonly.mjs
+
+      - name: Protocol tests
+        env:
+          PG_HOST: localhost
+          PG_PORT: "5432"
+          PG_USER: mcp_ro
+          PG_PASSWORD: mcp_ro
+          PG_DATABASE: testdb
+        run: node test_server.mjs
+
+      - name: Package contents
+        run: npm pack --dry-run

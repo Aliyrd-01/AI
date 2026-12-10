@@ -1,126 +1,217 @@
-# PostgreSQL MCP Server
+# pg-mcp
 
-MCP-сервер к PostgreSQL (`testPost2` на `localhost:5432`) на официальном
-`@modelcontextprotocol/sdk`. Транспорт — Streamable HTTP, точка входа `POST /mcp`.
-По умолчанию работает **в режиме только для чтения**.
+A read-only PostgreSQL MCP server. Gives an AI assistant SQL access that cannot
+damage the database: the restriction is enforced by the PostgreSQL role, not
+just by prompts.
 
-## Запуск
+Built on the official [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk).
+Works over **stdio** (Claude Desktop, Cursor, opencode, VS Code) or
+**Streamable HTTP** (`POST /mcp`, bearer token) for remote use.
 
-```powershell
-# из папки projects/mcp-servers (скрипт сам подставит PG_* и токен)
-.\start-pg-mcp-server.ps1
-
-# или напрямую (переменные окружения уже должны быть выставлены)
-node server.js
+```
+npm install -g @aliyrd/pg-mcp        # or: npx @aliyrd/pg-mcp
 ```
 
-- Порт: **9002** (`PORT`)
-- MCP: `POST http://localhost:9002/mcp`
-- Health: `GET http://localhost:9002/health` → `{ok, read_only, auth_required}`
-- Авторизация: `Authorization: Bearer <token>`, токен = `REMOTE_SECRET_KEY` сервера.
-  Локально он хранится в `%USERPROFILE%\mcp_token.env` (строка `MCP_TOKEN=...`, вне git).
-- Пароль БД роли `mcp_ro` — в `%USERPROFILE%\mcp_db.env` (строка `PG_PASSWORD=...`, вне git).
+## Why another one
 
-Сервер **не стартует** с пустым `REMOTE_SECRET_KEY` (exit 1). Для локальных
-экспериментов без токена есть единственный обход — `ALLOW_NO_AUTH=1`.
+Most PostgreSQL MCP servers let the model write because that is the fastest demo.
+This one starts from the opposite side: the model may only read, and the
+guarantee does not depend on the model behaving.
 
-## Переменные окружения
+| Layer | What it stops |
+|---|---|
+| PostgreSQL role `mcp_ro` (`NOSUPERUSER`, `default_transaction_read_only=on`, `SELECT` only) | Any write, `pg_read_file`, `pg_shadow` - rejected by the database itself |
+| Server policy (`READ_ONLY=1` by default) | All write tools return `READ_ONLY`; `select` accepts one `SELECT`/`WITH` statement |
+| Transport (HTTP) | Refuses to start without a bearer token; constant-time comparison |
 
-| Переменная | По умолчанию | Назначение |
-|---|---|---|
-| `PORT` | `9002` | HTTP-порт |
-| `REMOTE_SECRET_KEY` | — | Bearer-токен; пустой = отказ старта |
-| `ALLOW_NO_AUTH` | `0` | `1` — разрешить старт без токена (локально) |
-| `READ_ONLY` | `1` | `0` — разрешить write-инструменты |
-| `ROW_LIMIT` | `100` | Автоматический `LIMIT` для `select` |
-| `AUDIT_FILE` | — | Путь к JSONL-аудиту вызовов |
-| `PG_HOST` / `PG_PORT` | `localhost` / `5432` | Подключение к PostgreSQL |
-| `PG_USER` / `PG_PASSWORD` / `PG_DATABASE` | `mcp_ro` (в скрипте запуска) / — / `testPost2` | Подключение к PostgreSQL |
+That is the whole product: **an agent that can read your schema and rows but
+cannot `DROP`, `UPDATE` or `COPY ... TO PROGRAM`.**
 
-## Роль БД: только чтение, без SUPERUSER
+## Quick start (stdio, 2 minutes)
 
-Read-only транзакция запрещает запись, но **не чтение**. Пока сервер ходил под
-`postgres` (SUPERUSER), через `select` были доступны `pg_read_file` (любой файл
-на хосте БД) и `pg_shadow` (хэши паролей ролей). Это закрыто двумя слоями:
+The client spawns the process; no ports, no tokens.
 
-1. **Роль `mcp_ro`** — `NOSUPERUSER`, `CONNECT` + `USAGE` на `public` + `SELECT`
-   на существующие и будущие таблицы. Скрипты:
-   `db/roles/01_create_mcp_ro.sql` (создать/выровнять права),
-   `db/roles/02_check_mcp_ro.sql` (доказать, что запись, `pg_shadow` и
-   `pg_read_file` закрыты).
-2. **Фильтр в `select`** — функции, читающие файлы хоста или состояние сессии,
-   отклоняются с `function "<имя>" is not allowed`: `pg_read_file`,
-   `pg_read_binary_file`, `pg_ls_dir`, `pg_ls_waldir`, `pg_ls_logdir`,
-   `pg_ls_tmpdir`, `pg_stat_file`, `lo_import`, `lo_export`, `lo_get`,
-   `dblink*`, `pg_terminate_backend`, `pg_cancel_backend`, `pg_reload_conf`,
-   `set_config`, `pg_sleep`.
+```jsonc
+// Claude Desktop: %APPDATA%\Claude\claude_desktop_config.json
+// Cursor:         ~/.cursor/mcp.json
+{
+  "mcpServers": {
+    "pg-mcp": {
+      "command": "npx",
+      "args": [
+        "-y", "@aliyrd/pg-mcp",
+        "--url", "postgres://mcp_ro:YOUR_PASSWORD@localhost:5432/appdb"
+      ]
+    }
+  }
+}
+```
 
-Первый слой — настоящая граница (её держит PostgreSQL), второй — страховка на
-случай, если сервер снова запустят суперпользователем.
+Or without `npx`:
 
-## Режим только для чтения
+```bash
+npm install -g @aliyrd/pg-mcp
+pg-mcp --url postgres://mcp_ro:secret@localhost:5432/appdb
+```
 
-При `READ_ONLY=1` (по умолчанию):
+Then ask: *"list the tables and show 5 rows from orders"*.
 
-- доступны `list_tables`, `describe_table`, `select`;
-- `insert`, `update`, `delete_rows`, `create_table`, `add_column`,
-  `create_index`, `run_sql` возвращают ошибку `READ_ONLY`;
-- защита продублирована на уровне БД: пул открывается с
-  `options=-c default_transaction_read_only=on`, поэтому write не пройдёт,
-  даже если проверка в коде будет обойдена;
-- `select` принимает только `SELECT`/`WITH`, один запрос, и отклоняет
-  DML/DDL внутри тела (включая `WITH x AS (SELECT 1) DELETE ...`).
+### Create the read-only role first
 
-Write-инструменты включаются только явным `READ_ONLY=0` — это режим
-администрирования, ответственность за SQL лежит на вызывающей стороне.
+```bash
+psql -U postgres -d appdb -f db/roles/01_create_mcp_ro.sql
+psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # expect 6 x OK
+```
 
-## Инструменты
+The scripts create a role with `SELECT` only and prove that writes,
+`pg_shadow` and `pg_read_file` are closed. Starting the server as `postgres`
+(superuser) prints a warning - read-only mode does not protect `pg_shadow`.
 
-| Инструмент | Назначение | Аргументы | Read-only |
+## Remote mode (Streamable HTTP)
+
+```bash
+pg-mcp --transport http --host 127.0.0.1 --port 9002 \
+       --token "$PG_MCP_TOKEN" --audit ./mcp-audit.jsonl
+```
+
+- MCP endpoint: `POST http://127.0.0.1:9002/mcp`
+- Health: `GET http://127.0.0.1:9002/health` -> `{ ok, read_only, auth_required }`
+- Auth: `Authorization: Bearer <token>`
+
+An empty token is a fatal error in HTTP mode, and so is a public bind without
+one. Use `--allow-no-auth` only for loopback experiments - it is logged loudly.
+
+Put it behind TLS (Caddy, nginx, a tunnel). A bearer token over plain HTTP is a
+token in the clear.
+
+## CLI
+
+```
+pg-mcp [options]
+
+--url <postgres://...>   Connection string (or PG_* env vars)
+--transport <stdio|http> Transport to serve (default: stdio)
+--port <n>               HTTP port (default: 9002)
+--host <addr>            HTTP bind address (default: 127.0.0.1)
+--token <token>          Bearer token for HTTP (required unless --allow-no-auth)
+--row-limit <n>          Max rows returned by select (default: 100)
+--tables <a,b,c>         Allowlist of readable tables (default: all)
+--audit <file>           Append JSONL audit log
+--read-only              Read-only mode (default)
+--allow-write            Enable insert/update/delete/DDL tools
+--allow-no-auth          HTTP without token (local experiments only)
+-h, --help               Show help
+-v, --version            Show version
+```
+
+Environment fallbacks: `DATABASE_URL`, `PG_HOST`, `PG_PORT`, `PG_USER`,
+`PG_PASSWORD`, `PG_DATABASE`, `MCP_TRANSPORT`, `PORT`, `HOST`,
+`REMOTE_SECRET_KEY`, `ROW_LIMIT`, `ALLOWED_TABLES`, `AUDIT_FILE`, `READ_ONLY`,
+`ALLOW_NO_AUTH`. Precedence: CLI flag > environment variable > default.
+
+## Docker
+
+```bash
+docker build -t pg-mcp .
+docker run --rm -i -e DATABASE_URL=postgres://mcp_ro:secret@host.docker.internal:5432/appdb pg-mcp
+```
+
+`-i` is required for stdio. For a complete local demo (Postgres + seed data +
+the server) use compose:
+
+```bash
+cd examples/demo && docker compose up --build
+```
+
+## Tools
+
+| Tool | Purpose | Arguments | Read-only |
 |---|---|---|---|
-| `list_tables` | Список таблиц схемы `public` | — | да |
-| `describe_table` | Колонки и типы таблицы | `table` | да |
-| `select` | Чтение данных (`SELECT`/`WITH`) | `sql` | да |
-| `insert` | Вставка строк | `table`, `data` | нет |
-| `update` | Обновление строк | `table`, `set`, `where` | нет |
-| `delete_rows` | Удаление строк | `table`, `where` | нет |
-| `create_table` | DDL: создание таблицы | `sql` | нет |
-| `add_column` | DDL: новая колонка | `table`, `column_def` | нет |
-| `create_index` | DDL: индекс | `table`, `columns` | нет |
-| `run_sql` | Произвольный SQL | `sql` | нет |
+| `list_tables` | Tables in the `public` schema | - | yes |
+| `describe_table` | Columns and types | `table` | yes |
+| `select` | Read data (`SELECT`/`WITH` only) | `sql` | yes |
+| `insert` | Insert rows | `table`, `data` | no |
+| `update` | Update rows | `table`, `set`, `where` | no |
+| `delete_rows` | Delete rows | `table`, `where` | no |
+| `create_table` | DDL: create table | `sql` | no |
+| `add_column` | DDL: add column | `table`, `column_def` | no |
+| `create_index` | DDL: index | `table`, `columns` | no |
+| `run_sql` | Arbitrary SQL | `sql` | no |
 
-Идентификаторы таблиц и колонок проверяются по шаблону `^[A-Za-z_][A-Za-z0-9_]{0,62}$`,
-значения передаются параметрами (`$1`), а не склейкой строки.
+Resources: `postgres://tables`, `postgres://table/{name}`.
+Prompts: `explain_table(table, detail?)`, `query_data(table, question)`.
 
-## Ресурсы и промпты
+Identifiers are validated against `^[A-Za-z_][A-Za-z0-9_]{0,62}$` and values are
+passed as bind parameters (`$1`), never concatenated into SQL.
 
-- Ресурсы: `postgres://tables`, `postgres://table/{name}`
-- Промпты: `explain_table(table, detail?)`, `query_data(table, question)`
+## Write mode
 
-## Проверки
+`--allow-write` (or `READ_ONLY=0`) enables the write tools. This is an
+administration mode, not the default: use a dedicated role without `SUPERUSER`
+and without `CREATE` on schemas you do not own, keep an audit file, and do not
+expose it to an untrusted client. The server does not add previews,
+confirmations or row limits to writes.
 
-```powershell
-node test_server.mjs     # инструменты, ресурсы, промпты + запись на одноразовой таблице
-node test_readonly.mjs   # 5/5: дефолт read-only, health, отказ write, запрет CTE
+## Audit
+
+`--audit ./mcp-audit.jsonl` appends one JSON object per event:
+
+```json
+{"ts":"2026-12-10T12:00:00.000Z","kind":"tool","tool":"select","ok":true,"ms":12,"args_size":84}
+{"ts":"2026-12-10T12:00:01.000Z","kind":"http","event":"unauthorized","ip":"127.0.0.1"}
 ```
 
-`test_server.mjs` поднимает свой инстанс с `READ_ONLY=0` (ему нужен пользователь
-с правами на запись — по умолчанию `postgres`), `test_readonly.mjs` — без
-переменной `READ_ONLY`, чтобы проверять именно безопасный дефолт. Оба работают
-на отдельных портах (`9992`, `9993`) и сами себя останавливают.
+SQL text is not logged; sizes and tool names are. Passwords are never logged -
+there is a test for that.
 
-Проверка роли БД отдельно:
+## Tests
 
-```powershell
-psql -U postgres -d testPost2 -f db\roles\01_create_mcp_ro.sql
-psql -U mcp_ro  -d testPost2 -f db\roles\02_check_mcp_ro.sql   # ждём 6 x OK
+```bash
+npm test                    # protocol + tools + audit, read-only default
+PG_WRITE_TEST=1 npm test    # plus the write path (needs a role with DDL/DML)
 ```
 
-## Ограничения
+`test_readonly.mjs` checks the safe default; `test_server.mjs` boots its own
+instance on port 9992 and exercises tools, resources, prompts and the audit log.
+Both stop their server at the end. Set `PG_*` before running.
 
-- Один общий пул на процесс, без пулера запросов.
-- Аудит (`AUDIT_FILE`) пишется синхронно в JSONL: `ts`, `kind`, `event`, `ok`, `ms`.
-- `select` без `LIMIT` автоматически ограничивается `ROW_LIMIT` строками
-  (по умолчанию 100). Явный `LIMIT` в запросе клиента не переопределяется —
-  это осознанное поведение «дефолт, а не потолок»: жёсткий предел на стороне
-  сервера не реализован.
+## Limitations
+
+- One pool per process, no query queue or pooler.
+- `ROW_LIMIT` is a hard cap: `select` appends `LIMIT n` when the query has none
+  and rewrites a larger explicit `LIMIT` down to the cap. `FETCH FIRST/NEXT` is
+  rejected.
+- No statement timeout or cost limit; a slow `SELECT` can still burn CPU. Set
+  `statement_timeout` on the role for untrusted use.
+- Table listing and resources cover the `public` schema only.
+- Audit writes are synchronous.
+- Write mode (`--allow-write`) has no previews, confirmations or per-row limits.
+
+## Links
+
+- Security model and reporting: [SECURITY.md](SECURITY.md)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- License: MIT
+
+---
+
+## По-русски
+
+`pg-mcp` - MCP-сервер к PostgreSQL для AI-ассистентов, который **не может
+изменить базу**. Ограничение держит сама PostgreSQL: роль `mcp_ro` без
+`SUPERUSER` и с `default_transaction_read_only=on`. Сервер только дублирует
+запрет на уровне кода.
+
+```bash
+# 1. роль только для чтения
+psql -U postgres -d appdb -f db/roles/01_create_mcp_ro.sql
+
+# 2. запуск через stdio (Claude Desktop / Cursor / opencode)
+npx @aliyrd/pg-mcp --url postgres://mcp_ro:пароль@localhost:5432/appdb
+
+# 3. удалённый режим с токеном
+pg-mcp --transport http --port 9002 --token "$PG_MCP_TOKEN" --audit ./audit.jsonl
+```
+
+Запись включается только явно: `--allow-write`. Аудит - `--audit file.jsonl`,
+health - `GET /health`, проверки - `npm test`.

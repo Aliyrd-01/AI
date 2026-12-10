@@ -27,16 +27,16 @@ async function raw(url, method, headers, body) {
 
 process.env.REMOTE_SECRET_KEY = TOKEN;
 process.env.PORT = PORT;
-// Этот набор проверяет инструменты записи на временной таблице, поэтому сервер
-// поднимается в режиме записи. Сервер по умолчанию READ_ONLY=1, и без явного "0"
-// write-инструменты (и проверка идентификаторов внутри них) до кода не доходят.
-// Поведение read-only проверяет отдельный test_readonly.mjs.
-process.env.READ_ONLY = "0";
+// Write tools are exercised only when PG_WRITE_TEST=1 and the DB role can write
+// (default deploy role mcp_ro cannot, by design). Without it the server runs in
+// its default read-only mode and the test asserts that writes are refused.
+const WRITE_TEST = process.env.PG_WRITE_TEST === "1";
+process.env.READ_ONLY = WRITE_TEST ? "0" : "1";
 process.env.ROW_LIMIT = "5";
 process.env.AUDIT_FILE = AUDIT;
 if (fs.existsSync(AUDIT)) fs.unlinkSync(AUDIT);
 
-const server = spawn(process.execPath, [path.join(__dirname, "server.js")], {
+const server = spawn(process.execPath, [path.join(__dirname, "server.js"), "--transport", "http"], {
   env: process.env,
   stdio: ["ignore", "pipe", "pipe"],
 });
@@ -136,22 +136,37 @@ if (anyTable) {
   ok("prompt explain_table", p.messages[0].content.text.includes("Sample rows"));
 }
 
-// Сервер поднят с READ_ONLY=0 (см. env выше), поэтому write-инструменты доступны.
-// Проверяем их на одноразовой таблице _mcp_test_t, которую удаляем в конце.
-const created = await client.callTool({ name: "create_table", arguments: { sql: "CREATE TABLE IF NOT EXISTS _mcp_test_t (id serial PRIMARY KEY, v text)" } });
-ok("create_table allowed in rw", created.isError !== true, JSON.stringify(created).slice(0, 150));
-const ins = await client.callTool({ name: "insert", arguments: { table: "_mcp_test_t", data: { v: "hello" } } });
-ok("insert works", ins.isError !== true && JSON.stringify(ins).includes("hello"));
-const upd = await client.callTool({ name: "update", arguments: { table: "_mcp_test_t", set: { v: "bye" }, where: "v = 'hello'" } });
-ok("update works", upd.isError !== true);
-const del = await client.callTool({ name: "delete_rows", arguments: { table: "_mcp_test_t", where: "v = 'bye'" } });
-ok("delete works", del.isError !== true);
-const col = await client.callTool({ name: "add_column", arguments: { table: "_mcp_test_t", column_def: "note text" } });
-ok("add_column works", col.isError !== true);
-const idx = await client.callTool({ name: "create_index", arguments: { table: "_mcp_test_t", columns: "v" } });
-ok("create_index works", idx.isError !== true);
-const drop = await client.callTool({ name: "run_sql", arguments: { sql: "DROP TABLE _mcp_test_t" } });
-ok("run_sql works", drop.isError !== true);
+// Write path: only with PG_WRITE_TEST=1 (needs a role with DDL/DML rights).
+// The default role (mcp_ro) is read-only, so the same calls must be refused.
+if (WRITE_TEST) {
+  const created = await client.callTool({ name: "create_table", arguments: { sql: "CREATE TABLE IF NOT EXISTS _mcp_test_t (id serial PRIMARY KEY, v text)" } });
+  ok("create_table allowed in rw", created.isError !== true, JSON.stringify(created).slice(0, 150));
+  const ins = await client.callTool({ name: "insert", arguments: { table: "_mcp_test_t", data: { v: "hello" } } });
+  ok("insert works", ins.isError !== true && JSON.stringify(ins).includes("hello"));
+  const upd = await client.callTool({ name: "update", arguments: { table: "_mcp_test_t", set: { v: "bye" }, where: "v = 'hello'" } });
+  ok("update works", upd.isError !== true);
+  const del = await client.callTool({ name: "delete_rows", arguments: { table: "_mcp_test_t", where: "v = 'bye'" } });
+  ok("delete works", del.isError !== true);
+  const col = await client.callTool({ name: "add_column", arguments: { table: "_mcp_test_t", column_def: "note text" } });
+  ok("add_column works", col.isError !== true);
+  const idx = await client.callTool({ name: "create_index", arguments: { table: "_mcp_test_t", columns: "v" } });
+  ok("create_index works", idx.isError !== true);
+  const drop = await client.callTool({ name: "run_sql", arguments: { sql: "DROP TABLE _mcp_test_t" } });
+  ok("run_sql works", drop.isError !== true);
+} else {
+  const denied = [
+    ["create_table", { sql: "CREATE TABLE _mcp_test_t (id int)" }],
+    ["insert", { table: anyTable || "actor", data: { a: 1 } }],
+    ["update", { table: anyTable || "actor", set: { a: 1 }, where: "1 = 2" }],
+    ["delete_rows", { table: anyTable || "actor", where: "1 = 2" }],
+    ["run_sql", { sql: "DROP TABLE _mcp_test_t" }],
+  ];
+  for (const [tool, args] of denied) {
+    const r = await client.callTool({ name: tool, arguments: args });
+    ok(`read-only refuses ${tool}`, r.isError === true && /READ_ONLY/.test(r.content[0].text), r.content?.[0]?.text);
+  }
+  console.log("SKIP  write path (set PG_WRITE_TEST=1 and a writable DB role to run it)");
+}
 
 // second full session on SAME client transport already exercised; now a NEW fresh client to mimic inspector re-connect
 await client.close();

@@ -56,6 +56,9 @@ projects/hallucination-benchmark/results/raw/
 projects/hallucination-benchmark/.test-audit*
 # mcp: runtime audit + local cleaning scripts
 projects/mcp-servers/pg-mcp-server/.test-audit*
+# mcp: build artifacts (npm pack)
+projects/mcp-servers/pg-mcp-server/*.tgz
+projects/mcp-servers/pg-mcp-server/examples/demo/audit.jsonl
 
 .tmp_*
 _*

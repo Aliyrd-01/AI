@@ -1,0 +1,48 @@
+# Local demo: Postgres with synthetic shop data + pg-mcp in HTTP mode.
+#
+#   docker compose up --build
+#   curl http://localhost:9002/health
+#
+# Then connect MCP Inspector or any HTTP MCP client to
+#   http://localhost:9002/mcp   with header  Authorization: Bearer demo-token
+#
+# The database listens on 127.0.0.1:55432 only; nothing here is meant for a
+# public host.
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: demodb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: demopass
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d demodb"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mcp:
+    build:
+      context: ../..
+    environment:
+      DATABASE_URL: postgres://mcp_ro:demo_read_only@db:5432/demodb
+      MCP_TRANSPORT: http
+      HOST: 0.0.0.0
+      PORT: "9002"
+      REMOTE_SECRET_KEY: demo-token
+      AUDIT_FILE: /data/audit.jsonl
+    ports:
+      - "127.0.0.1:9002:9002"
+    volumes:
+      - audit:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  audit:
