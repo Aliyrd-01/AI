@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Résumé pages only: resume.html / resume-en.html / resume-ua.html
+   Colour palette aligned with the rest of the site (Documentation, Portfolio):
+     headings   #0f172a
+     body text  #334155
+     muted      #64748b
+     accent     #2563eb
+     page bg    #f8fafc
+   All résumé colours live here - the HTML files carry no colour values.
+   ========================================================================== */
+
+body {
+  background: #f8fafc;
+  color: #334155;
+}
+
+/* Bootstrap colour utilities used inside the résumé card are re-pointed to the
+   site palette through their CSS variables. Scoped to .resume-wrapper so the
+   shared header and footer keep exactly the same colours as on other pages. */
+.resume-wrapper {
+  --bs-primary-rgb: 37, 99, 235;          /* #2563eb */
+  --bs-link-color-rgb: 37, 99, 235;
+  --bs-link-hover-color-rgb: 29, 78, 216; /* #1d4ed8 */
+  --bs-secondary-color: #64748b;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  color: #334155;
+}
+
+.resume-wrapper h1,
+.resume-wrapper h2,
+.resume-wrapper h3,
+.resume-wrapper h4,
+.resume-wrapper h5,
+.resume-wrapper h6 {
+  color: #0f172a;
+}
+
+.resume-name {
+  color: #0f172a;
+}
+
+/* Section titles: dark heading + light rule instead of the template green */
+.resume-section-heading {
+  color: #0f172a;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.resume-section-heading::before {
+  background: #2563eb;
+}
+
+.resume-wrapper p,
+.resume-wrapper ul,
+.resume-wrapper li,
+.resume-wrapper .item-content {
+  color: #334155;
+}
+
+.resume-wrapper .text-dark {
+  color: #0f172a !important;
+}
+
+.resume-wrapper hr {
+  border-top-color: #e2e8f0;
+  opacity: 1;
+}
+
+/* "Печать в PDF": site accent instead of the template green */
+.resume-wrapper .btn-primary {
+  --bs-btn-bg: #2563eb;
+  --bs-btn-border-color: #2563eb;
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #1d4ed8;
+  --bs-btn-hover-border-color: #1d4ed8;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #1d4ed8;
+  --bs-btn-active-border-color: #1d4ed8;
+  --bs-btn-focus-shadow-rgb: 37, 99, 235;
+}
