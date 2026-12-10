@@ -315,15 +315,15 @@ flowchart TD
 					<h3 class="ai-block__title">Формати роботи</h3>
 					<div class="ai-grid ai-grid--3">
 						<div class="ai-card ai-card--hover">
-							<div class="ai-card__title">Pilot · 1 тиждень</div>
+							<div class="ai-card__title">Pilot</div>
 							<p class="ai-card__text">Один сценарій, 2 інструменти, агент + eval-набір і baseline.</p>
 						</div>
 						<div class="ai-card ai-card--hover">
-							<div class="ai-card__title">Production · 3–4 тижні</div>
+							<div class="ai-card__title">Production</div>
 							<p class="ai-card__text">2–3 інструменти, guardrails, моніторинг, документація і передача команді.</p>
 						</div>
 						<div class="ai-card ai-card--hover">
-							<div class="ai-card__title">Audit · 1 тиждень</div>
+							<div class="ai-card__title">Audit</div>
 							<p class="ai-card__text">Прогін наявного агента за нашою методикою: метрики, вузькі місця, план правок.</p>
 						</div>
 					</div>
@@ -337,7 +337,7 @@ flowchart TD
 					</details>
 					<details class="ai-acc">
 						<summary>А якщо модель помилиться з SQL?</summary>
-						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Запит проходить валідацію: лише читання, білий список таблиць, ліміт рядків. Помилка видна в трейсі, а не в проді.</p></div>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Запит проходить валідацію: лише читання, білий список таблиць, ліміт рядків. Невалідний SQL відхиляється до виконання — агент повідомляє про помилку, а спроба та її причина залишаються в трейсі.</p></div>
 					</details>
 					<details class="ai-acc">
 						<summary>Чи працює on-prem?</summary>
@@ -353,16 +353,6 @@ flowchart TD
 					</details>
 				</div>
 
-				<div class="ai-block">
-					<h3 class="ai-block__title">Дивіться також</h3>
-					<div class="ai-inline-links">
-						<a href="ai-rag-ua.html" class="ai-link">🔎 RAG-система: retrieval, цитати, метрики</a>
-						<a href="ai-mcp-ua.html" class="ai-link">🔌 MCP-сервери: SQL через чат</a>
-						<a href="ai-benchmarks-ua.html" class="ai-link">📊 Виміряні метрики</a>
-						<a href="ai-ua.html#info" class="ai-link">🔐 Безпека: guardrails і приклади</a>
-						<a href="ai-ua.html#info" class="ai-link">🧪 Тестування RAG і агентів</a>
-					</div>
-				</div>
 			</section>
 		</div>
 	</div>

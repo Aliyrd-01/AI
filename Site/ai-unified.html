@@ -315,15 +315,15 @@ flowchart TD
 					<h3 class="ai-block__title">Форматы работы</h3>
 					<div class="ai-grid ai-grid--3">
 						<div class="ai-card ai-card--hover">
-							<div class="ai-card__title">Pilot · 1 неделя</div>
+							<div class="ai-card__title">Pilot</div>
 							<p class="ai-card__text">Один сценарий, 2 инструмента, агент + eval-набор и baseline.</p>
 						</div>
 						<div class="ai-card ai-card--hover">
-							<div class="ai-card__title">Production · 3–4 недели</div>
+							<div class="ai-card__title">Production</div>
 							<p class="ai-card__text">2–3 инструмента, guardrails, мониторинг, документация и передача команде.</p>
 						</div>
 						<div class="ai-card ai-card--hover">
-							<div class="ai-card__title">Audit · 1 неделя</div>
+							<div class="ai-card__title">Audit</div>
 							<p class="ai-card__text">Прогон существующего агента по нашей методике: метрики, узкие места, план правок.</p>
 						</div>
 					</div>
@@ -337,7 +337,7 @@ flowchart TD
 					</details>
 					<details class="ai-acc">
 						<summary>А если модель ошибётся с SQL?</summary>
-						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Запрос проходит валидацию: только чтение, белый список таблиц, лимит строк. Ошибка видна в трейсе, а не в проде.</p></div>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Запрос проходит валидацию: только чтение, белый список таблиц, лимит строк. Невалидный SQL отклоняется до выполнения — агент сообщает об ошибке, а попытка и её причина остаются в трейсе.</p></div>
 					</details>
 					<details class="ai-acc">
 						<summary>Работает on-prem?</summary>
@@ -353,16 +353,6 @@ flowchart TD
 					</details>
 				</div>
 
-				<div class="ai-block">
-					<h3 class="ai-block__title">Смотрите также</h3>
-					<div class="ai-inline-links">
-						<a href="ai-rag.html" class="ai-link">🔎 RAG-система: retrieval, цитаты, метрики</a>
-						<a href="ai-mcp.html" class="ai-link">🔌 MCP-серверы: SQL через чат</a>
-						<a href="ai-benchmarks.html" class="ai-link">📊 Замеренные метрики</a>
-						<a href="ai.html#info" class="ai-link">🔐 Безопасность: guardrails и примеры</a>
-						<a href="ai.html#info" class="ai-link">🧪 Тестирование RAG и агентов</a>
-					</div>
-				</div>
 			</section>
 		</div>
 	</div>
