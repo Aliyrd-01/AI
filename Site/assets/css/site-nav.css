@@ -4,6 +4,9 @@
 
 /* ---------- Fixed Top Navbar ---------- */
 .site-nav {
+  /* One font for the header on every page, whatever the page body uses */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif;
   position: fixed;
   top: 0;
   left: 0;
@@ -313,6 +316,11 @@
     margin: 0 !important;
     padding: 0 !important;
   }
+}
+
+/* Compact header on phones: keep the name, drop the role line */
+@media (max-width: 640px) {
+  .site-nav__role { display: none; }
 }
 
 /* Responsive */
