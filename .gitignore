@@ -70,3 +70,5 @@ Site/.playwright-mcp/
 # telegram bot: runtime state, counters and logs
 projects/telegram-bot/state/
 projects/telegram-bot/logs/
+# The bot entry point starts with __ and must be tracked
+!projects/telegram-bot/bot/__main__.py
