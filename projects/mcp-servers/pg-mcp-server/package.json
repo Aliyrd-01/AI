@@ -1,6 +1,6 @@
 ﻿{
   "name": "@aliyrd/pg-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only PostgreSQL MCP server: safe SQL access for AI assistants, with database-level guardrails and an audit log.",
   "type": "module",
   "main": "server.js",

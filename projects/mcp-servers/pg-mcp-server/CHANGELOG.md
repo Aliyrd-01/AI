@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.1 - 2026-12-11
+
+### Fixed
+
+- `npm test` now stops with exit code 2 and an explicit message when no database
+  is reachable, instead of reporting a false pass for the read-only `select`
+  check.
+
+### Docs
+
+- The README explains that the tests need a live PostgreSQL and gives ready-made
+  commands for the demo database and for a local one.
+
 ## 0.1.0 - 2026-12-11
 
 First published release. The server itself existed before; this version makes
