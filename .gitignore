@@ -66,3 +66,7 @@ _*
 # playwright MCP debug logs
 .playwright-mcp/
 Site/.playwright-mcp/
+
+# telegram bot: runtime state, counters and logs
+projects/telegram-bot/state/
+projects/telegram-bot/logs/
