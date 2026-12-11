@@ -331,16 +331,17 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # ждём 6 x OK</p
 						что инструменты, ресурсы, промпты и аудит работают. Обоим нужна живая база: без неё тесты
 					завершаются с кодом 2 и пишут причину.
 					</p>
-					<pre class="ai-pre">npm test                  # 5 read-only + 7 stdio + 13 CLI + 30 протокола
-PG_WRITE_TEST=1 npm test  # плюс путь записи (нужна роль с правами DDL/DML)</pre>
-					<p class="ai-text">
+					<pre class="ai-pre">npm test                          # 5 read-only + 7 stdio + 13 CLI + 30 протокола
+PG_WRITE_TEST=1 npm test          # плюс путь записи, bash
+$env:PG_WRITE_TEST="1"; npm test  # плюс путь записи, PowerShell</pre>
+					<p class="ai-text" style="margin-top: 14px;">
 						<code>test_readonly.mjs</code> проверяет безопасный дефолт: <code>select</code> разрешён,
 						<code>insert</code> и <code>run_sql</code> отклонены, data-modifying CTE заблокирован.
 						<code>test_stdio.mjs</code> проходит stdio-транспорт целиком: имя и версия сервера,
 						10 инструментов, запрос к базе и запрет записи.
-\t\t\t\t\t\t<code>test_cli.mjs</code> проверяет флаги: <code>--read-only</code>,
-\t\t\t\t\t\t<code>--allow-write</code>, <code>--tables</code>, <code>--row-limit</code>, <code>--url</code>
-\t\t\t\t\t\tи отказ на неизвестный флаг.
+						<code>test_cli.mjs</code> проверяет флаги: <code>--read-only</code>,
+						<code>--allow-write</code>, <code>--tables</code>, <code>--row-limit</code>, <code>--url</code>
+						и отказ на неизвестный флаг.
 						<code>test_server.mjs</code> поднимает свой инстанс на отдельном порту и проверяет 401 без токена,
 						точный набор инструментов, <code>ROW_LIMIT</code>, отказ на не-SELECT, ресурсы, промпты и записи аудита.
 					</p>
