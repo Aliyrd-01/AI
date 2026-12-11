@@ -24,7 +24,7 @@ projects/telegram-bot/
 │   ├── rag_client.py     # клиент RAG API (только stdlib)
 │   ├── telegram_api.py   # клиент Bot API (только stdlib)
 │   └── textfmt.py        # экранирование и нарезка под лимит 4096
-├── test_bot.py           # 26 офлайн-тестов на локальном HTTP-стабе
+├── test_bot.py           # 30 офлайн-тестов на локальном HTTP-стабе
 ├── tg_lightrag_bot.py    # первый прототип (оставлен для истории)
 ├── lead_form.html        # форма квалификации лида
 ├── telegram-lightrag-workflow.json
@@ -50,8 +50,7 @@ $env:RAG_API_URL = "http://127.0.0.1:8000"
 python -m bot
 ```
 
-Без токена бот не стартует: `FATAL: missing required environment: TELEGRAM_BOT_TOKEN`
-и код возврата 2. Если Telegram отвергает токен — `FATAL: ... rejected by Telegram (401)`.
+Без токена бот не стартует: `FATAL: missing required environment: TELEGRAM_BOT_TOKEN` и код возврата 2. Если Telegram отвергает токен — `FATAL: ... rejected by Telegram (401)`.
 
 ## ⚙️ Переменные
 
@@ -59,9 +58,10 @@ python -m bot
 |------------|--------------|-------|
 | `TELEGRAM_BOT_TOKEN` | — (обязательна) | токен бота |
 | `RAG_API_URL` | — (обязательна) | база RAG API, `POST /query`, `GET /health` |
-| `RAG_API_TOKEN` | пусто | Bearer-токен, если API его требует |
+| `RAG_API_TOKEN` | пусто | токен RAG API, если он его требует |
+| `RAG_AUTH_HEADER` | `x-api-key` | `x-api-key` (как в `hub/rag`) или `authorization` для Bearer |
 | `RAG_TOP_K` | 5 | сколько чанков просить |
-| `RAG_STRATEGY` | пусто | стратегия retrieval, если API её знает |
+| `RAG_STRATEGY` | пусто | `dense_only`, `sparse_only`, `hybrid`, `hybrid_rerank`, `hybrid_ce` |
 | `RAG_TIMEOUT` | 60 | таймаут запроса, секунды |
 | `DAILY_LIMIT_PER_USER` | 20 | вопросов в сутки на человека |
 | `DAILY_LIMIT_GLOBAL` | 500 | вопросов в сутки всего |
@@ -70,7 +70,7 @@ python -m bot
 | `LOG_FILE` | `logs/bot.jsonl` | журнал событий |
 | `LOG_QUESTIONS` | `false` | писать ли текст вопросов в лог |
 | `POLL_TIMEOUT` | 30 | long polling, секунды |
-| `MAX_QUESTION_CHARS` | 2000 | предел длины вопроса |
+| `MAX_QUESTION_CHARS` | 1000 | предел длины вопроса (столько же принимает `/query`) |
 | `MAX_ANSWER_CHARS` | 8000 | обрезка ответа |
 | `CHUNK_SIZE` | 3800 | размер сообщения |
 | `MAX_SOURCES` | 3 | сколько источников показывать |
@@ -92,12 +92,12 @@ cd D:\AI\portfolio\projects\telegram-bot
 python -m unittest test_bot -v
 ```
 
-26 проверок без сети и без токена: локальный HTTP-стаб играет и Telegram, и RAG API,
+30 проверок без сети и без токена: локальный HTTP-стаб играет и Telegram, и RAG API,
 поэтому проверяются настоящие `urllib`-запросы, разбор JSON, таймауты и коды ошибок.
 
-Что покрыто: обязательные переменные окружения, лимиты на человека и общий,
+Что покрыто: чтение `.env`, обязательные переменные окружения, заголовок авторизации RAG, лимиты на человека и общий,
 сброс счётчиков по дате, экранирование HTML и нарезка без разрыва сущностей,
-источники и обрезка длинных ответов, ошибки RAG (500, пустой ответ, недоступный хост),
+источники, вырезание inline-ссылок вида `[1](msmarco#12)` и обрезка длинных ответов, ошибки RAG (500, пустой ответ, недоступный хост),
 команды, вопрос-ответ, отказ по лимиту, отказ на длинный вопрос, не-текстовые сообщения,
 эскалация, fallback на текст без разметки при 400, повтор при 429, offset и запуск цикла.
 

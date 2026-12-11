@@ -3,9 +3,18 @@
 
 from __future__ import annotations
 
+import re
+
 from .rag_client import Answer
 
 MAX_TELEGRAM_CHARS = 4096
+
+_CITATION = re.compile(r"\s*\[\d+\]\([^)]*\)")
+
+
+def strip_citations(text: str) -> str:
+    """Drops inline `[1](msmarco#12)` markers: the sources are listed below."""
+    return _CITATION.sub("", text or "").strip()
 
 
 def esc(text: str) -> str:
@@ -48,7 +57,7 @@ def render_answer(answer: Answer, chunk_size: int = 3800, max_chars: int = 8000,
                   max_sources: int = 3, note: str = "", sources_label: str = "Источники",
                   truncated_label: str = "<i>…ответ сокращён</i>") -> list[str]:
     """Turns an Answer into one or more Telegram HTML messages."""
-    body = answer.text.strip()
+    body = strip_citations(answer.text)
     truncated = False
     if len(body) > max_chars:
         body = body[:max_chars].rsplit(" ", 1)[0]

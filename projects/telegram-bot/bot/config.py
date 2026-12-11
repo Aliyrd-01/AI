@@ -9,6 +9,9 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from pathlib import Path
+
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 
 class ConfigError(RuntimeError):
@@ -37,6 +40,7 @@ class Config:
     telegram_token: str
     rag_api_url: str
     rag_api_token: str = ""
+    rag_auth_header: str = "x-api-key"
     top_k: int = 5
     strategy: str = ""
     request_timeout: int = 60
@@ -51,7 +55,7 @@ class Config:
     escalation_webhook_url: str = ""
 
     max_answer_chars: int = 8000
-    max_question_chars: int = 2000
+    max_question_chars: int = 1000
     chunk_size: int = 3800
     max_sources: int = 3
 
@@ -64,9 +68,36 @@ class Config:
         return self.rag_api_url.rstrip("/") + "/query"
 
 
+def read_dotenv(path: Path) -> dict[str, str]:
+    """Minimal .env reader: no dependency, no interpolation, no surprises."""
+    values: dict[str, str] = {}
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return values
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        if key.startswith("export "):
+            key = key[7:].strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        values[key] = value
+    return values
+
+
 def load(env: dict | None = None) -> Config:
-    """Build a Config from os.environ (or the given mapping)."""
-    source = os.environ if env is None else env
+    """Build a Config from the environment, with .env as a fallback."""
+    if env is None:
+        source: dict[str, str] = dict(os.environ)
+        for key, value in read_dotenv(ENV_FILE).items():
+            source.setdefault(key, value)
+    else:
+        source = env
 
     def get(name: str, default: str = "") -> str:
         return (source.get(name) or default).strip()
@@ -88,6 +119,7 @@ def load(env: dict | None = None) -> Config:
         telegram_token=token,
         rag_api_url=api.rstrip("/"),
         rag_api_token=get("RAG_API_TOKEN"),
+        rag_auth_header=get("RAG_AUTH_HEADER", "x-api-key"),
         top_k=_int("RAG_TOP_K", 5),
         strategy=get("RAG_STRATEGY"),
         request_timeout=_int("RAG_TIMEOUT", 60),
@@ -100,7 +132,7 @@ def load(env: dict | None = None) -> Config:
         poll_timeout=_int("POLL_TIMEOUT", 30),
         escalation_webhook_url=get("ESCALATION_WEBHOOK_URL"),
         max_answer_chars=_int("MAX_ANSWER_CHARS", 8000),
-        max_question_chars=_int("MAX_QUESTION_CHARS", 2000),
+        max_question_chars=_int("MAX_QUESTION_CHARS", 1000),
         chunk_size=_int("CHUNK_SIZE", 3800),
         max_sources=_int("MAX_SOURCES", 3),
     )

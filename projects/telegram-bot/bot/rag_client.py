@@ -43,7 +43,7 @@ class Answer:
     latency_ms: float = 0.0
 
 
-def _title_and_url(raw: str) -> Source:
+def _title_and_url(raw: str, ident: str = "") -> Source:
     """`source` is either a URL, a file path, or a short document id."""
     value = (raw or "").strip()
     if value.startswith(("http://", "https://")):
@@ -51,23 +51,36 @@ def _title_and_url(raw: str) -> Source:
         host = value.split("//", 1)[-1].split("/", 1)[0]
         tail = value.rstrip("/").rsplit("/", 1)[-1]
         return Source(title=f"{host}/{tail}" if tail and tail != host else host, url=value)
+    # A plain corpus name repeats for every hit ("msmarco"), so the document id
+    # from the API is what actually tells the passages apart.
+    if not value:
+        return Source(title=ident or "source", url="")
+    if ident and ident != value:
+        title = ident if "#" in ident else f"{value}#{ident}"
+        return Source(title=title, url="")
     return Source(title=value, url="")
 
 
 class RagClient:
     def __init__(self, url: str, token: str = "", top_k: int = 5, strategy: str = "",
-                 timeout: int = 60, max_sources: int = 3):
+                 timeout: int = 60, max_sources: int = 3, auth_header: str = "x-api-key"):
         self.url = url.rstrip("/") + "/query"
         self.token = token
         self.top_k = top_k
         self.strategy = strategy
         self.timeout = timeout
         self.max_sources = max_sources
+        self.auth_header = (auth_header or "x-api-key").strip().lower()
 
     def _headers(self) -> dict:
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
         if self.token:
-            headers["Authorization"] = f"Bearer {self.token}"
+            # hub/rag/module_12_api.py reads X-API-Key; other deployments expect
+            # a Bearer token. The header name is configurable, nothing else differs.
+            if self.auth_header == "authorization":
+                headers["Authorization"] = f"Bearer {self.token}"
+            else:
+                headers["X-API-Key"] = self.token
         return headers
 
     def ask(self, question: str) -> Answer:
@@ -100,7 +113,7 @@ class RagClient:
         sources = []
         for item in (data.get("sources") or [])[: self.max_sources]:
             if isinstance(item, dict):
-                sources.append(_title_and_url(str(item.get("source") or "")))
+                sources.append(_title_and_url(str(item.get("source") or ""), str(item.get("id") or "")))
 
         return Answer(
             text=answer,
