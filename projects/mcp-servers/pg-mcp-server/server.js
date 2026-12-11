@@ -23,6 +23,24 @@ const { Pool } = pkg;
    Configuration: CLI flag > environment variable > default.
    ------------------------------------------------------------------------- */
 
+const KNOWN_FLAGS = new Set([
+  "url",
+  "transport",
+  "port",
+  "host",
+  "token",
+  "row-limit",
+  "tables",
+  "audit",
+  "read-only",
+  "allow-write",
+  "allow-no-auth",
+  "help",
+  "h",
+  "version",
+  "v",
+]);
+
 function parseArgs(argv) {
   const out = {};
   for (let i = 0; i < argv.length; i++) {
@@ -31,6 +49,10 @@ function parseArgs(argv) {
     const eq = arg.indexOf("=");
     const rawName = eq !== -1 ? arg.slice(0, eq) : arg;
     const name = rawName.replace(/^--?/, "");
+    if (!KNOWN_FLAGS.has(name)) {
+      console.error(`FATAL: unknown option "${rawName}". Run "pg-mcp --help" for the list.`);
+      process.exit(2);
+    }
     if (eq !== -1) {
       out[name] = arg.slice(eq + 1);
     } else if (argv[i + 1] && !argv[i + 1].startsWith("-")) {
@@ -240,6 +262,16 @@ function assertTablesAllowed(sql) {
   }
 }
 
+// --tables must also limit direct table access: describe_table, resources,
+// prompts and the write tools take a table name instead of SQL, so the SQL
+// check above never sees them.
+function assertTableReadable(table) {
+  if (!ALLOWED_TABLES.length) return;
+  if (!ALLOWED_TABLES.includes(String(table).toLowerCase())) {
+    throw new Error(`table not allowed: ${table}`);
+  }
+}
+
 function validateSafeClause(clause, name = "clause") {
   if (typeof clause !== "string" || !clause.trim()) throw new Error(`Missing ${name}`);
   if (/;|\/\*|\*\/|--/.test(clause)) {
@@ -258,10 +290,14 @@ async function handleToolCall(name, args) {
         rows = await runSql(
           "SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE' ORDER BY table_name"
         );
+        if (ALLOWED_TABLES.length) {
+          rows = rows.filter((r) => ALLOWED_TABLES.includes(String(r.table_name).toLowerCase()));
+        }
         break;
       }
       case "describe_table": {
         const table = safeIdent(requireArg(args, "table"), "table name");
+        assertTableReadable(table);
         rows = await runSql(
           "SELECT column_name, data_type, is_nullable, column_default FROM information_schema.columns WHERE table_schema='public' AND table_name=$1 ORDER BY ordinal_position",
           [table]
@@ -289,6 +325,7 @@ async function handleToolCall(name, args) {
       }
       case "insert": {
         const table = safeIdent(requireArg(args, "table"), "table name");
+        assertTableReadable(table);
         assertWritable(name);
         const data = requireArg(args, "data");
         const cols = Object.keys(data).map((c) => safeIdent(c, "column"));
@@ -300,6 +337,7 @@ async function handleToolCall(name, args) {
       }
       case "update": {
         const table = safeIdent(requireArg(args, "table"), "table name");
+        assertTableReadable(table);
         assertWritable(name);
         const setObj = requireArg(args, "set");
         const setCols = Object.keys(setObj).map((c) => safeIdent(c, "column"));
@@ -311,6 +349,7 @@ async function handleToolCall(name, args) {
       }
       case "delete_rows": {
         const table = safeIdent(requireArg(args, "table"), "table name");
+        assertTableReadable(table);
         assertWritable(name);
         const whereClause = validateSafeClause(requireArg(args, "where"), "WHERE condition");
         rows = await runSql(`DELETE FROM ${table} WHERE ${whereClause} RETURNING *`);
@@ -325,6 +364,7 @@ async function handleToolCall(name, args) {
       case "add_column": {
         assertWritable(name);
         const table = safeIdent(requireArg(args, "table"), "table name");
+        assertTableReadable(table);
         const columnDef = requireArg(args, "column_def");
         if (typeof columnDef !== "string" || /;/.test(columnDef)) {
           throw new Error("add_column requires a column def like \"name TYPE [constraint]\" and must not contain ';' ");
@@ -336,6 +376,7 @@ async function handleToolCall(name, args) {
       case "create_index": {
         assertWritable(name);
         const table = safeIdent(requireArg(args, "table"), "table name");
+        assertTableReadable(table);
         const columns = String(requireArg(args, "columns"))
           .split(",")
           .map((c) => safeIdent(c.trim(), "column"))
@@ -452,6 +493,7 @@ function createMcpServer() {
         throw new Error(`Invalid table name: ${tableName}`);
       }
       const schemaOnly = Boolean(tableMatch[2]);
+      assertTableReadable(tableName);
       const columns = await getTableColumns(tableName);
       if (schemaOnly) {
         return {
@@ -518,6 +560,7 @@ function createMcpServer() {
     if (name === "explain_table") {
       const table = args?.table;
       if (!table) throw new Error("Missing argument: table");
+      assertTableReadable(table);
       const columns = await getTableColumns(table);
       const count = await getTableCount(table);
       const colDesc = columns.map((c) => `- ${c.column_name} (${c.data_type})${c.is_nullable === "NO" ? " NOT NULL" : ""}${c.column_default ? ` DEFAULT ${c.column_default}` : ""}`).join("\n");
@@ -544,6 +587,7 @@ function createMcpServer() {
       const table = args?.table;
       const question = args?.question;
       if (!table || !question) throw new Error("Missing required arguments");
+      assertTableReadable(table);
       const columns = await getTableColumns(table);
       const colList = columns.map((c) => `${c.column_name} ${c.data_type}`).join(", ");
       audit({ kind: "prompt", prompt: name, ok: true, table });

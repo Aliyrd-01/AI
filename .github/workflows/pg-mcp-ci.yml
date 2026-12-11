@@ -64,6 +64,24 @@ jobs:
           PG_DATABASE: testdb
         run: node test_readonly.mjs
 
+      - name: stdio transport tests
+        env:
+          PG_HOST: localhost
+          PG_PORT: "5432"
+          PG_USER: mcp_ro
+          PG_PASSWORD: mcp_ro
+          PG_DATABASE: testdb
+        run: node test_stdio.mjs
+
+      - name: Command line tests
+        env:
+          PG_HOST: localhost
+          PG_PORT: "5432"
+          PG_USER: mcp_ro
+          PG_PASSWORD: mcp_ro
+          PG_DATABASE: testdb
+        run: node test_cli.mjs
+
       - name: Protocol tests
         env:
           PG_HOST: localhost

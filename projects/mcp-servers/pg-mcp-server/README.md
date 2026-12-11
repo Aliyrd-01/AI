@@ -177,7 +177,7 @@ cp .env.example .env && $EDITOR .env
 cd examples/demo && docker compose up -d db && cd ../..
 export PG_HOST=127.0.0.1 PG_PORT=55432 PG_USER=mcp_ro PG_PASSWORD=demo_read_only PG_DATABASE=demodb
 
-npm test                  # 5 read-only + 7 stdio + 30 HTTP checks
+npm test                  # 5 read-only + 7 stdio + 13 CLI + 30 HTTP checks
 PG_WRITE_TEST=1 npm test  # plus the write path (needs a role with DDL/DML)
 ```
 
@@ -193,9 +193,11 @@ $env:PG_WRITE_TEST="1"; npm test    # plus the write path
 Without a reachable database every file stops with exit code 2 and prints the
 reason and the server's own error; none of them reports a green run for checks
 that needed the database. `test_readonly.mjs` checks the safe default,
-`test_stdio.mjs` drives the default stdio transport end to end, and
-`test_server.mjs` boots its own instance on port 9992 and exercises tools,
-resources, prompts and the audit log. All stop their server at the end.
+`test_stdio.mjs` drives the default stdio transport end to end, `test_cli.mjs`
+covers the flags (`--read-only`, `--allow-write`, `--tables`, `--row-limit`,
+`--url`, unknown option, HTTP without a token), and `test_server.mjs` boots its
+own instance on port 9992 and exercises tools, resources, prompts and the audit
+log. All stop their server at the end.
 
 ## Limitations
 

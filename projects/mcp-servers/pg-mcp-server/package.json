@@ -1,6 +1,6 @@
 {
   "name": "@aliyrd/pg-mcp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Read-only PostgreSQL MCP server: safe SQL access for AI assistants, with database-level guardrails and an audit log.",
   "type": "module",
   "main": "server.js",
@@ -21,9 +21,10 @@
   "scripts": {
     "start": "node server.js",
     "start:http": "node server.js --transport http",
-    "test": "node test_readonly.mjs && node test_stdio.mjs && node test_server.mjs",
+    "test": "node test_readonly.mjs && node test_stdio.mjs && node test_cli.mjs && node test_server.mjs",
     "test:readonly": "node test_readonly.mjs",
     "test:stdio": "node test_stdio.mjs",
+    "test:cli": "node test_cli.mjs",
     "test:e2e": "node test_server.mjs",
     "pack:check": "npm pack --dry-run"
   },

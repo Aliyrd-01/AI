@@ -127,7 +127,7 @@
 			<section class="ai-section" id="p-mcp">
 
 				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--live">npm 0.1.3</span>
+					<span class="ai-status ai-status--live">npm 0.1.4</span>
 					<span class="ai-chip">MIT</span>
 					<span class="ai-chip">10 инструментов</span>
 					<span class="ai-chip">stdio + HTTP</span>
@@ -331,16 +331,16 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # ждём 6 x OK</p
 						что инструменты, ресурсы, промпты и аудит работают. Обоим нужна живая база: без неё тесты
 					завершаются с кодом 2 и пишут причину.
 					</p>
-					<pre class="ai-pre">npm test                  # 5 read-only + 7 stdio + 30 протокола
+					<pre class="ai-pre">npm test                  # 5 read-only + 7 stdio + 13 CLI + 30 протокола
 PG_WRITE_TEST=1 npm test  # плюс путь записи (нужна роль с правами DDL/DML)</pre>
-					<p class="ai-text" style="margin-top: 12px;">
-						В PowerShell то же самое: <code>$env:PG_WRITE_TEST="1"; npm test</code>.
-					</p>
 					<p class="ai-text">
 						<code>test_readonly.mjs</code> проверяет безопасный дефолт: <code>select</code> разрешён,
 						<code>insert</code> и <code>run_sql</code> отклонены, data-modifying CTE заблокирован.
 						<code>test_stdio.mjs</code> проходит stdio-транспорт целиком: имя и версия сервера,
 						10 инструментов, запрос к базе и запрет записи.
+\t\t\t\t\t\t<code>test_cli.mjs</code> проверяет флаги: <code>--read-only</code>,
+\t\t\t\t\t\t<code>--allow-write</code>, <code>--tables</code>, <code>--row-limit</code>, <code>--url</code>
+\t\t\t\t\t\tи отказ на неизвестный флаг.
 						<code>test_server.mjs</code> поднимает свой инстанс на отдельном порту и проверяет 401 без токена,
 						точный набор инструментов, <code>ROW_LIMIT</code>, отказ на не-SELECT, ресурсы, промпты и записи аудита.
 					</p>
@@ -404,7 +404,7 @@ PG_WRITE_TEST=1 npm test  # плюс путь записи (нужна роль 
 					<div class="ai-callout ai-callout--ok">
 						<div class="ai-callout__icon">📦</div>
 						<div>
-							<p><strong>Пакет:</strong> <code>@aliyrd/pg-mcp</code> 0.1.3 — MIT, Node.js ≥ 18, три зависимости
+							<p><strong>Пакет:</strong> <code>@aliyrd/pg-mcp</code> 0.1.4 — MIT, Node.js ≥ 18, три зависимости
 							(<code>@modelcontextprotocol/sdk</code>, <code>express</code>, <code>pg</code>). Исходники, README,
 							SECURITY и CHANGELOG — в репозитории:
 							<a class="ai-link" href="https://github.com/Aliyrd-01/AI/tree/main/projects/mcp-servers/pg-mcp-server" target="_blank" rel="noopener">projects/mcp-servers/pg-mcp-server</a>.</p>

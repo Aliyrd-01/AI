@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.4 - 2026-12-11
+
+### Added
+
+- `test_cli.mjs`: 13 checks for the command line - `--version`, `--help`,
+  `--read-only`, `--allow-write`, `--tables`, `--row-limit`, `--url`, an
+  unknown option, an unreachable database and HTTP without a token.
+
+### Fixed
+
+- An unknown command-line option is now rejected with exit code 2 instead of
+  being silently ignored.
+- `--tables` also limits `describe_table`, `list_tables`, the table resources
+  and the prompts. Before, it only filtered the `select` statement, so a client
+  could still read any table's schema and sample rows.
+
 ## 0.1.3 - 2026-12-11
 
 Everything below is in 0.1.3. The 0.1.2 tarball was packed before these changes.

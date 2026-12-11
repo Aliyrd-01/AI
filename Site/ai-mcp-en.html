@@ -127,7 +127,7 @@
 			<section class="ai-section" id="p-mcp">
 
 				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--live">npm 0.1.3</span>
+					<span class="ai-status ai-status--live">npm 0.1.4</span>
 					<span class="ai-chip">MIT</span>
 					<span class="ai-chip">10 tools</span>
 					<span class="ai-chip">stdio + HTTP</span>
@@ -331,16 +331,16 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # expect 6 x OK</pre
 						tools, resources, prompts and audit work. Both need a live database: without one they exit
 					with code 2 and print the reason.
 					</p>
-					<pre class="ai-pre">npm test                  # 5 read-only + 7 stdio + 30 protocol
+					<pre class="ai-pre">npm test                  # 5 read-only + 7 stdio + 13 CLI + 30 protocol
 PG_WRITE_TEST=1 npm test  # plus the write path (needs a role with DDL/DML)</pre>
-					<p class="ai-text" style="margin-top: 12px;">
-						In PowerShell the same is <code>$env:PG_WRITE_TEST="1"; npm test</code>.
-					</p>
 					<p class="ai-text">
 						<code>test_readonly.mjs</code> checks the safe default: <code>select</code> is allowed,
 						<code>insert</code> and <code>run_sql</code> are rejected, a data-modifying CTE is blocked.
 						<code>test_stdio.mjs</code> drives the stdio transport end to end: server name and version,
 						10 tools, a real query and a refused write.
+\t\t\t\t\t\t<code>test_cli.mjs</code> checks the flags: <code>--read-only</code>,
+\t\t\t\t\t\t<code>--allow-write</code>, <code>--tables</code>, <code>--row-limit</code>, <code>--url</code>
+\t\t\t\t\t\tand the rejection of an unknown flag.
 						<code>test_server.mjs</code> boots its own instance on a separate port and checks 401 without a
 						token, the exact tool set, <code>ROW_LIMIT</code>, rejection of non-SELECT statements, resources,
 						prompts and audit entries.
@@ -405,7 +405,7 @@ PG_WRITE_TEST=1 npm test  # plus the write path (needs a role with DDL/DML)</pre
 					<div class="ai-callout ai-callout--ok">
 						<div class="ai-callout__icon">📦</div>
 						<div>
-							<p><strong>Package:</strong> <code>@aliyrd/pg-mcp</code> 0.1.3 — MIT, Node.js ≥ 18, three dependencies
+							<p><strong>Package:</strong> <code>@aliyrd/pg-mcp</code> 0.1.4 — MIT, Node.js ≥ 18, three dependencies
 							(<code>@modelcontextprotocol/sdk</code>, <code>express</code>, <code>pg</code>). Sources, README,
 							SECURITY and CHANGELOG live in the repository:
 							<a class="ai-link" href="https://github.com/Aliyrd-01/AI/tree/main/projects/mcp-servers/pg-mcp-server" target="_blank" rel="noopener">projects/mcp-servers/pg-mcp-server</a>.</p>
