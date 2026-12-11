@@ -80,13 +80,17 @@ await withClient(["--allow-write"], baseEnv, async (c) => {
 });
 
 await withClient(["--tables", "pg_class"], baseEnv, async (c) => {
+  const text = (r) => (r.content?.[0]?.text || "") + " " + (r.structuredContent ? JSON.stringify(r.structuredContent) : "");
+  // The allowlist check itself is what is under test, so compare the error
+  // text: "table not allowed" must appear for an unlisted table and must not
+  // appear for a listed one, whatever the role can actually read.
   const allowed = await c.callTool({ name: "describe_table", arguments: { table: "pg_class" } });
   const other = await c.callTool({ name: "describe_table", arguments: { table: "pg_database" } });
   const listed = await c.callTool({ name: "list_tables", arguments: {} });
   let names = [];
   try { names = JSON.parse(listed.content[0].text); } catch { /* error text */ }
-  ok("--tables allows the listed table", allowed.isError !== true);
-  ok("--tables blocks other tables", other.isError === true);
+  ok("--tables allows the listed table", !/table not allowed/i.test(text(allowed)), text(allowed).slice(0, 90));
+  ok("--tables blocks other tables", /table not allowed/i.test(text(other)), text(other).slice(0, 90));
   ok(
     "--tables filters list_tables",
     Array.isArray(names) && names.every((r) => r.table_name === "pg_class"),
@@ -95,7 +99,7 @@ await withClient(["--tables", "pg_class"], baseEnv, async (c) => {
 });
 
 await withClient(["--row-limit", "2"], { ...baseEnv, ROW_LIMIT: "100" }, async (c) => {
-  const r = await c.callTool({ name: "select", arguments: { sql: "SELECT 1 AS x FROM pg_class" } });
+  const r = await c.callTool({ name: "select", arguments: { sql: "SELECT g AS x FROM generate_series(1, 50) g" } });
   const rows = JSON.parse(r.content[0].text);
   ok("--row-limit beats ROW_LIMIT", rows.length === 2, `got ${rows.length}`);
 });
