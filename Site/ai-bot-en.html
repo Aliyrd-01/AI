@@ -112,185 +112,72 @@
 
 			<section class="ai-section" id="p-bot">
 
-				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--live">@prod_rag_ai_bot</span>
-					<span class="ai-chip">Python 3.10+</span>
-					<span class="ai-chip">no dependencies</span>
-					<span class="ai-chip">30 tests</span>
+			<div class="ai-chips" style="margin-bottom: 20px;">
+				<span class="ai-status ai-status--live">@prod_rag_ai_bot</span>
+				<span class="ai-chip">Python 3.10+</span>
+				<span class="ai-chip">no dependencies</span>
+				<span class="ai-chip">30 tests</span>
+			</div>
+
+			<div class="ai-block" style="margin-top: 0;">
+				<h3 class="ai-block__title">What it is</h3>
+				<p class="ai-lead">A Telegram bot that answers questions through the RAG API. It cites sources and says honestly when the base has no answer.</p>
+				<p class="ai-text">Built on the Python standard library: the Bot API transport, limits and formatting, without SDKs or frameworks. The demo is public, so 20 questions per user per day, and the limit is charged only for an answer.</p>
+
+				<div class="ai-metrics">
+					<div class="ai-metric"><div class="ai-metric__label">Questions per day</div><div class="ai-metric__value">20</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Tests</div><div class="ai-metric__value">30</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Sources per answer</div><div class="ai-metric__value">3</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Dependencies</div><div class="ai-metric__value">0</div></div>
 				</div>
+			</div>
 
-				<div class="ai-block" style="margin-top: 0;">
-					<h3 class="ai-block__title">What it is</h3>
-					<p class="ai-lead">
-						A Telegram bot that answers questions through a RAG API. It cites sources, says honestly when
-						the knowledge base has no answer, enforces a daily limit and keeps an event log. This is not a
-						wrapper around a library: the Bot API transport, the limits and the formatting are written on
-						the Python standard library.
-					</p>
-					<p class="ai-text">
-						The demo is public, so every question costs money. Hence two ceilings — per user and global —
-						and the limit is charged only for a real answer: a RAG failure does not consume a question. If
-						the base does not answer, the bot says so and keeps the user's quota.
-					</p>
+			<div class="ai-block">
+				<h3 class="ai-block__title">What it does</h3>
+				<ul class="ai-list">
+					<li><strong>Commands.</strong> /start, /help, /stats, /health</li>
+					<li><strong>Limits.</strong> per user and global, reset at 00:00 UTC</li>
+					<li><strong>Log.</strong> one JSON line per event: latency, sources, cache; the question text is not stored</li>
+					<li><strong>Escalation.</strong> an unanswered question goes to an n8n webhook</li>
+					<li><strong>Restarts.</strong> the offset is kept in a file, so messages are neither lost nor repeated</li>
+				</ul>
+			</div>
 
-					<div class="ai-metrics">
-						<div class="ai-metric"><div class="ai-metric__label">Questions per day</div><div class="ai-metric__value">20</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Tests</div><div class="ai-metric__value">30</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Sources per answer</div><div class="ai-metric__value">3</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Dependencies</div><div class="ai-metric__value">0</div></div>
-					</div>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Message path</h3>
-					<div class="ai-mermaid">
-						<pre class="mermaid">
-flowchart LR
-  U[["Telegram"]] --> P["long polling"]
-  P --> L{"Limit"}
-  L -- exhausted --> S["Refusal and reset time"]
-  L -- available --> R["RAG API · /query"]
-  R --> F["Escaping and splitting"]
-  F --> A[["Answer and sources"]]
-  R --> J["JSONL log"]
-  R -- no answer --> E["n8n webhook"]
-						</pre>
-					</div>
-					<p class="ai-note" style="margin-top: 10px;">One process, one loop: the bot fetches updates itself and keeps the offset in a file, so a restart neither loses nor repeats messages.</p>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Commands</h3>
-					<div class="ai-tablewrap">
-						<table class="ai-table">
-							<thead>
-								<tr><th>Command</th><th>What it does</th><th>Data source</th></tr>
-							</thead>
-							<tbody>
-								<tr><td><code>/start</code></td><td>Greeting, demo rules, a hint about the corpus language</td><td>config</td></tr>
-								<tr><td><code>/help</code></td><td>What the bot can do and how to ask</td><td>config</td></tr>
-								<tr><td><code>/stats</code></td><td>Questions used and left today</td><td>limit counter</td></tr>
-								<tr><td><code>/health</code></td><td>Knowledge base status and the limit</td><td>RAG API · /health</td></tr>
-							</tbody>
-						</table>
-						<div class="ai-table__caption">
-							Plain text counts as a question. Stickers, photos and voice messages are politely
-							refused: the demo has no speech or image recognition.
-						</div>
-					</div>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Running it</h3>
-					<p class="ai-text">
-						Two values are required: a token from <code>@BotFather</code> and the RAG API address.
-						Everything else has a working default.
-					</p>
-					<pre class="ai-pre">cd projects/telegram-bot
-Copy-Item .env.example .env      # fill TELEGRAM_BOT_TOKEN and RAG_API_URL
+			<div class="ai-block">
+				<h3 class="ai-block__title">Running it</h3>
+				<p class="ai-text">Two values are required: a token from <code>@BotFather</code> and the RAG API address. Everything else has a working default.</p>
+				<pre class="ai-pre">cd projects/telegram-bot
+Copy-Item .env.example .env      # TELEGRAM_BOT_TOKEN and RAG_API_URL
 python -m bot</pre>
-					<p class="ai-text" style="margin-top: 14px;">The bot reads <code>.env</code> itself and the file never reaches git. Secrets stay out of the log: Bot API errors carry a description, not the URL with the token.</p>
-					<div class="ai-tablewrap">
-						<table class="ai-table">
-							<thead>
-								<tr><th>Variable</th><th>Default</th><th>Why</th></tr>
-							</thead>
-							<tbody>
-								<tr><td><code>TELEGRAM_BOT_TOKEN</code></td><td>—</td><td>bot token, required</td></tr>
-								<tr><td><code>RAG_API_URL</code></td><td>—</td><td>API base, <code>POST /query</code> and <code>GET /health</code></td></tr>
-								<tr><td><code>RAG_AUTH_HEADER</code></td><td><code>x-api-key</code></td><td><code>x-api-key</code> or <code>authorization</code> for Bearer</td></tr>
-								<tr><td><code>DAILY_LIMIT_PER_USER</code></td><td>20</td><td>questions per user per day</td></tr>
-								<tr><td><code>DAILY_LIMIT_GLOBAL</code></td><td>500</td><td>questions per day in total</td></tr>
-								<tr><td><code>LOG_QUESTIONS</code></td><td><code>false</code></td><td>store the question text in the log</td></tr>
-								<tr><td><code>ESCALATION_WEBHOOK_URL</code></td><td>empty</td><td>where an unanswerable question is sent</td></tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
+			</div>
 
-				<div class="ai-split ai-split--even ai-block">
-					<div>
-						<h3 class="ai-block__title">Log</h3>
-						<p class="ai-text">
-							One JSON line per event: start, command, answer, error, limit refusal. It shows latency,
-							the number of sources and whether the cache was hit. The question text is not stored by
-							default.
-						</p>
-						<pre class="ai-pre">{"event":"answer","chars":387,"sources":3,
- "unsupported":false,"cached":false,
- "latency_ms":10181,"chunks":1}
-{"event":"limit_blocked","reason":"user"}</pre>
-					</div>
-					<div>
-						<h3 class="ai-block__title">Privacy</h3>
-						<p class="ai-text">
-							The demo is public, so by default only the fact of a question is kept: length, number of
-							sources, timing. A flag <code>LOG_QUESTIONS=true</code> turns the text on when retrieval
-							quality has to be reviewed.
-						</p>
-						<p class="ai-text">
-							The token is stripped from every field, and so are long digit runs: a string like
-							<code>bot123456:AA…</code> never reaches the log, not even on a network error.
-						</p>
-					</div>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Escalation</h3>
-					<p class="ai-text">
-						When RAG says there is no answer, the bot can call a human: a <code>POST</code> with the
-						question, the chat id and a "not handled" flag goes to an n8n webhook. The workflow then runs:
-						a lead card, an operator alert, a CRM entry. An empty variable turns it off, and the bot just
-						says the base has no answer.
-					</p>
-					<pre class="ai-pre">{
-  "source": "telegram-bot",
-  "user_id": 7835431105,
-  "chat_id": 7835431105,
-  "handled": false
-}</pre>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Checks</h3>
-					<p class="ai-text">
-						The tests are offline: a local HTTP stub plays both Telegram and the RAG API. So real requests,
-						JSON parsing, timeouts and error codes are covered — no token, no network.
-					</p>
-					<pre class="ai-pre">cd projects/telegram-bot
+			<div class="ai-block">
+				<h3 class="ai-block__title">Checks</h3>
+				<p class="ai-text">30 offline checks: a local HTTP stub plays both Telegram and the RAG API, so the tests need no token and no network.</p>
+				<pre class="ai-pre">cd projects/telegram-bot
 python -m unittest test_bot -v   # 30 checks</pre>
-					<p class="ai-text" style="margin-top: 14px;">
-						Covered: <code>.env</code> reading and required variables, the auth header, per-user and
-						global limits, the daily reset, HTML escaping and splitting without breaking entities,
-						sources and truncation of long answers, RAG errors, commands, limit refusal, fallback to plain
-						text on a 400, retry on a 429 and offset persistence.
-					</p>
-				</div>
+			</div>
 
-				<div class="ai-block">
-					<h3 class="ai-block__title">Live demo</h3>
-					<p class="ai-text">
-						The bot is running: <a href="https://t.me/prod_rag_ai_bot" class="ai-link" target="_blank" rel="noopener">@prod_rag_ai_bot</a>.
-						The knowledge base is an English MSMARCO collection, so ask in English:
-						<i>what causes thunder</i>, <i>who invented the telephone</i>.
-					</p>
-					<div class="ai-callout">
-						<div class="ai-callout__icon">ℹ️</div>
-						<div>
-							<p>The demo lives on a home machine: while the process runs, the bot answers. The limit is 20 questions per user per day and the counter resets at 00:00 UTC.</p>
-						</div>
+			<div class="ai-block">
+				<h3 class="ai-block__title">Live demo</h3>
+				<p class="ai-text">The bot is running: <a href="https://t.me/prod_rag_ai_bot" class="ai-link" target="_blank" rel="noopener">@prod_rag_ai_bot</a>. The knowledge base is an English MSMARCO collection, so ask in English: <i>what causes thunder</i>.</p>
+				<div class="ai-callout">
+					<div class="ai-callout__icon">ℹ️</div>
+					<div>
+						<p>The demo lives on a home machine: while the process runs, the bot answers. The counter resets at 00:00 UTC.</p>
 					</div>
 				</div>
+			</div>
 
-				<div class="ai-block">
-					<h3 class="ai-block__title">See also</h3>
-					<div class="ai-inline-links">
-						<a href="ai-rag-en.html" class="ai-link">🔎 RAG system: retrieval and citations</a>
-						<a href="ai-n8n-en.html" class="ai-link">🔗 n8n pipelines</a>
-						<a href="ai-mcp-en.html" class="ai-link">🔌 MCP server: SQL from chat</a>
-						<a href="ai-unified-en.html" class="ai-link">🧭 Unified Agent: RAG + CRM</a>
-					</div>
+			<div class="ai-block">
+				<h3 class="ai-block__title">See also</h3>
+				<div class="ai-inline-links">
+					<a href="ai-rag-en.html" class="ai-link">🔎 RAG system</a>
+					<a href="ai-n8n-en.html" class="ai-link">🔗 n8n pipelines</a>
+					<a href="ai-mcp-en.html" class="ai-link">🔌 MCP server</a>
+					<a href="ai-unified-en.html" class="ai-link">🧭 Unified Agent</a>
 				</div>
+			</div>
 
 			</section>
 		</div>

@@ -112,184 +112,72 @@
 
 			<section class="ai-section" id="p-bot">
 
-				<div class="ai-chips" style="margin-bottom: 20px;">
-					<span class="ai-status ai-status--live">@prod_rag_ai_bot</span>
-					<span class="ai-chip">Python 3.10+</span>
-					<span class="ai-chip">без зависимостей</span>
-					<span class="ai-chip">30 тестов</span>
+			<div class="ai-chips" style="margin-bottom: 20px;">
+				<span class="ai-status ai-status--live">@prod_rag_ai_bot</span>
+				<span class="ai-chip">Python 3.10+</span>
+				<span class="ai-chip">без зависимостей</span>
+				<span class="ai-chip">30 тестов</span>
+			</div>
+
+			<div class="ai-block" style="margin-top: 0;">
+				<h3 class="ai-block__title">Что это</h3>
+				<p class="ai-lead">Telegram-бот, который отвечает на вопросы через RAG API. Приводит источники и честно говорит, когда ответа в базе нет.</p>
+				<p class="ai-text">Написан на стандартной библиотеке Python: транспорт Bot API, лимиты и форматирование — без SDK и фреймворков. Демо публичное, поэтому 20 вопросов в сутки на человека, а лимит списывается только за ответ.</p>
+
+				<div class="ai-metrics">
+					<div class="ai-metric"><div class="ai-metric__label">Вопросов в сутки</div><div class="ai-metric__value">20</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Тестов</div><div class="ai-metric__value">30</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Источников в ответе</div><div class="ai-metric__value">3</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Зависимостей</div><div class="ai-metric__value">0</div></div>
 				</div>
+			</div>
 
-				<div class="ai-block" style="margin-top: 0;">
-					<h3 class="ai-block__title">Что это</h3>
-					<p class="ai-lead">
-						Бот в Telegram, который отвечает на вопросы по базе знаний через RAG API. Приводит источники,
-						честно говорит «в базе нет ответа», держит дневной лимит и пишет журнал событий. Это не
-						обёртка над библиотекой: транспорт Bot API, лимиты и форматирование написаны на стандартной
-						библиотеке Python.
-					</p>
-					<p class="ai-text">
-						Демо публичное, поэтому вопрос стоит денег. Отсюда два потолка — на человека и общий, — а
-						лимит списывается только за настоящий ответ: ошибка RAG вопрос не съедает. Если база не
-						отвечает, бот пишет об этом и сохраняет лимит пользователя.
-					</p>
+			<div class="ai-block">
+				<h3 class="ai-block__title">Что умеет</h3>
+				<ul class="ai-list">
+					<li><strong>Команды.</strong> /start, /help, /stats, /health</li>
+					<li><strong>Лимиты.</strong> на человека и общий, сброс в 00:00 UTC</li>
+					<li><strong>Журнал.</strong> строка JSON на событие: задержка, источники, кэш; текст вопроса не пишется</li>
+					<li><strong>Эскалация.</strong> вопрос без ответа уходит в webhook n8n</li>
+					<li><strong>Перезапуск.</strong> offset хранится в файле, сообщения не теряются и не повторяются</li>
+				</ul>
+			</div>
 
-					<div class="ai-metrics">
-						<div class="ai-metric"><div class="ai-metric__label">Вопросов в сутки</div><div class="ai-metric__value">20</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Тестов</div><div class="ai-metric__value">30</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Источников в ответе</div><div class="ai-metric__value">3</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Зависимостей</div><div class="ai-metric__value">0</div></div>
-					</div>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Путь сообщения</h3>
-					<div class="ai-mermaid">
-						<pre class="mermaid">
-flowchart LR
-  U[["Telegram"]] --> P["long polling"]
-  P --> L{"Лимит"}
-  L -- исчерпан --> S["Отказ и время сброса"]
-  L -- есть --> R["RAG API · /query"]
-  R --> F["Экранирование и нарезка"]
-  F --> A[["Ответ и источники"]]
-  R --> J["Журнал JSONL"]
-  R -- нет ответа --> E["n8n webhook"]
-						</pre>
-					</div>
-					<p class="ai-note" style="margin-top: 10px;">Один процесс, один цикл: бот забирает апдейты сам, offset хранит в файле, поэтому перезапуск не теряет и не повторяет сообщения.</p>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Команды</h3>
-					<div class="ai-tablewrap">
-						<table class="ai-table">
-							<thead>
-								<tr><th>Команда</th><th>Что делает</th><th>Источник данных</th></tr>
-							</thead>
-							<tbody>
-								<tr><td><code>/start</code></td><td>Приветствие, правила демо, подсказка про язык базы</td><td>конфиг</td></tr>
-								<tr><td><code>/help</code></td><td>Что умеет бот и как задавать вопросы</td><td>конфиг</td></tr>
-								<tr><td><code>/stats</code></td><td>Сколько вопросов использовано и осталось</td><td>счётчик лимита</td></tr>
-								<tr><td><code>/health</code></td><td>Состояние базы знаний и лимит</td><td>RAG API · /health</td></tr>
-							</tbody>
-						</table>
-						<div class="ai-table__caption">
-							Обычный текст считается вопросом. Стикеры, фото и голосовые бот вежливо отклоняет:
-							распознавания речи и картинок в демо нет.
-						</div>
-					</div>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Запуск</h3>
-					<p class="ai-text">
-						Нужны две переменные: токен от <code>@BotFather</code> и адрес RAG API. Остальное имеет
-						рабочие значения по умолчанию.
-					</p>
-					<pre class="ai-pre">cd projects/telegram-bot
-Copy-Item .env.example .env      # впишите TELEGRAM_BOT_TOKEN и RAG_API_URL
+			<div class="ai-block">
+				<h3 class="ai-block__title">Запуск</h3>
+				<p class="ai-text">Нужны две переменные — токен от <code>@BotFather</code> и адрес RAG API. Остальное работает по умолчанию.</p>
+				<pre class="ai-pre">cd projects/telegram-bot
+Copy-Item .env.example .env      # TELEGRAM_BOT_TOKEN и RAG_API_URL
 python -m bot</pre>
-					<p class="ai-text" style="margin-top: 14px;">Файл <code>.env</code> читается самим ботом, в git не попадает. Секреты в лог не пишутся: ошибки Bot API содержат описание, а не адрес с токеном.</p>
-					<div class="ai-tablewrap">
-						<table class="ai-table">
-							<thead>
-								<tr><th>Переменная</th><th>По умолчанию</th><th>Зачем</th></tr>
-							</thead>
-							<tbody>
-								<tr><td><code>TELEGRAM_BOT_TOKEN</code></td><td>—</td><td>токен бота, обязателен</td></tr>
-								<tr><td><code>RAG_API_URL</code></td><td>—</td><td>база API, <code>POST /query</code> и <code>GET /health</code></td></tr>
-								<tr><td><code>RAG_AUTH_HEADER</code></td><td><code>x-api-key</code></td><td><code>x-api-key</code> или <code>authorization</code> для Bearer</td></tr>
-								<tr><td><code>DAILY_LIMIT_PER_USER</code></td><td>20</td><td>вопросов в сутки на человека</td></tr>
-								<tr><td><code>DAILY_LIMIT_GLOBAL</code></td><td>500</td><td>вопросов в сутки всего</td></tr>
-								<tr><td><code>LOG_QUESTIONS</code></td><td><code>false</code></td><td>писать ли текст вопросов в журнал</td></tr>
-								<tr><td><code>ESCALATION_WEBHOOK_URL</code></td><td>пусто</td><td>куда уходит вопрос без ответа в базе</td></tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
+			</div>
 
-				<div class="ai-split ai-split--even ai-block">
-					<div>
-						<h3 class="ai-block__title">Журнал</h3>
-						<p class="ai-text">
-							Одна строка JSON на событие: старт, команда, ответ, ошибка, отказ по лимиту. Видно
-							задержку, число источников и попадание в кэш. Текст вопроса по умолчанию не сохраняется.
-						</p>
-						<pre class="ai-pre">{"event":"answer","chars":387,"sources":3,
- "unsupported":false,"cached":false,
- "latency_ms":10181,"chunks":1}
-{"event":"limit_blocked","reason":"user"}</pre>
-					</div>
-					<div>
-						<h3 class="ai-block__title">Приватность</h3>
-						<p class="ai-text">
-							Демо публичное, поэтому по умолчанию хранится только факт вопроса: длина, число
-							источников, время. Включается флагом <code>LOG_QUESTIONS=true</code>, когда это нужно
-							для разбора качества поиска.
-						</p>
-						<p class="ai-text">
-							Токен вырезается из любого поля, длинные цифровые последовательности тоже: строка
-							<code>bot123456:AA…</code> не попадёт в лог даже при ошибке сети.
-						</p>
-					</div>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Эскалация</h3>
-					<p class="ai-text">
-						Если RAG отвечает «нет ответа», бот может позвать человека: <code>POST</code> с вопросом,
-						идентификатором чата и признаком «не обработан» уходит в webhook n8n. Дальше срабатывает
-						воркфлоу: карточка лида, уведомление оператору, отметка в CRM. Отключается пустой
-						переменной — тогда бот просто говорит, что ответа в базе нет.
-					</p>
-					<pre class="ai-pre">{
-  "source": "telegram-bot",
-  "user_id": 7835431105,
-  "chat_id": 7835431105,
-  "handled": false
-}</pre>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Проверки</h3>
-					<p class="ai-text">
-						Тесты офлайн: локальный HTTP-стаб играет и Telegram, и RAG API. Поэтому проверяются
-						настоящие запросы, разбор JSON, таймауты и коды ошибок — без токена и без сети.
-					</p>
-					<pre class="ai-pre">cd projects/telegram-bot
+			<div class="ai-block">
+				<h3 class="ai-block__title">Проверки</h3>
+				<p class="ai-text">30 офлайн-проверок: локальный HTTP-стаб играет Telegram и RAG API, поэтому тесты не требуют токена и сети.</p>
+				<pre class="ai-pre">cd projects/telegram-bot
 python -m unittest test_bot -v   # 30 проверок</pre>
-					<p class="ai-text" style="margin-top: 14px;">
-						Покрыто: чтение <code>.env</code> и обязательные переменные, заголовок авторизации,
-						лимиты на человека и общий, сброс счётчиков по дате, экранирование HTML и нарезка без
-						разрыва сущностей, источники и обрезка длинных ответов, ошибки RAG, команды, отказ по
-						лимиту, fallback на текст без разметки при 400, повтор при 429 и сохранение offset.
-					</p>
-				</div>
+			</div>
 
-				<div class="ai-block">
-					<h3 class="ai-block__title">Живое демо</h3>
-					<p class="ai-text">
-						Бот запущен: <a href="https://t.me/prod_rag_ai_bot" class="ai-link" target="_blank" rel="noopener">@prod_rag_ai_bot</a>.
-						База знаний — англоязычная подборка MSMARCO, поэтому вопросы лучше задавать по-английски:
-						<i>what causes thunder</i>, <i>who invented the telephone</i>.
-					</p>
-					<div class="ai-callout">
-						<div class="ai-callout__icon">ℹ️</div>
-						<div>
-							<p>Демо живёт на домашней машине: пока процесс запущен, бот отвечает. Лимит — 20 вопросов в сутки на человека, счётчик обнуляется в 00:00 UTC.</p>
-						</div>
+			<div class="ai-block">
+				<h3 class="ai-block__title">Живое демо</h3>
+				<p class="ai-text">Бот запущен: <a href="https://t.me/prod_rag_ai_bot" class="ai-link" target="_blank" rel="noopener">@prod_rag_ai_bot</a>. База знаний англоязычная (MSMARCO), поэтому спрашивайте по-английски: <i>what causes thunder</i>.</p>
+				<div class="ai-callout">
+					<div class="ai-callout__icon">ℹ️</div>
+					<div>
+						<p>Демо живёт на домашней машине: пока процесс запущен, бот отвечает. Счётчик обнуляется в 00:00 UTC.</p>
 					</div>
 				</div>
+			</div>
 
-				<div class="ai-block">
-					<h3 class="ai-block__title">Смотрите также</h3>
-					<div class="ai-inline-links">
-						<a href="ai-rag.html" class="ai-link">🔎 RAG-система: retrieval и цитаты</a>
-						<a href="ai-n8n.html" class="ai-link">🔗 n8n-пайплайны</a>
-						<a href="ai-mcp.html" class="ai-link">🔌 MCP-сервер: SQL через чат</a>
-						<a href="ai-unified.html" class="ai-link">🧭 Unified Agent: RAG + CRM</a>
-					</div>
+			<div class="ai-block">
+				<h3 class="ai-block__title">Смотрите также</h3>
+				<div class="ai-inline-links">
+					<a href="ai-rag.html" class="ai-link">🔎 RAG-система</a>
+					<a href="ai-n8n.html" class="ai-link">🔗 n8n-пайплайны</a>
+					<a href="ai-mcp.html" class="ai-link">🔌 MCP-сервер</a>
+					<a href="ai-unified.html" class="ai-link">🧭 Unified Agent</a>
 				</div>
+			</div>
 
 			</section>
 		</div>
