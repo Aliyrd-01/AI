@@ -328,7 +328,8 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # expect 6 x OK</pre
 					<h3 class="ai-block__title">Tests</h3>
 					<p class="ai-text">
 						Two suites: policy and protocol. The first proves writes are impossible, the second proves that
-						tools, resources, prompts and audit work.
+						tools, resources, prompts and audit work. Both need a live database: without one they exit
+					with code 2 and print the reason.
 					</p>
 					<pre class="ai-pre">npm test                  # 5 read-only checks + 30 protocol checks
 PG_WRITE_TEST=1 npm test  # plus the write path (needs a role with DDL/DML)</pre>

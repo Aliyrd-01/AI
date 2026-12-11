@@ -166,14 +166,30 @@ there is a test for that.
 
 ## Tests
 
+The tests talk to a real PostgreSQL: the server's guarantees are enforced by the
+database, so there is nothing to assert without one. Point them at a database first.
+
 ```bash
-npm test                    # protocol + tools + audit, read-only default
-PG_WRITE_TEST=1 npm test    # plus the write path (needs a role with DDL/DML)
+# 1. Simplest: the demo database from examples/demo (Postgres on 127.0.0.1:55432)
+cd examples/demo && docker compose up -d db && cd ../..
+
+export PG_HOST=127.0.0.1 PG_PORT=55432 PG_USER=mcp_ro PG_PASSWORD=demo_read_only PG_DATABASE=demodb
+
+# 2. Or your own database and a role that can read it
+# export PG_HOST=localhost PG_USER=mcp_ro PG_PASSWORD=... PG_DATABASE=appdb
+
+npm test                  # 5 read-only checks + 30 protocol checks
+PG_WRITE_TEST=1 npm test  # plus the write path (needs a role with DDL/DML)
 ```
 
-`test_readonly.mjs` checks the safe default; `test_server.mjs` boots its own
-instance on port 9992 and exercises tools, resources, prompts and the audit log.
-Both stop their server at the end. Set `PG_*` before running.
+On Windows PowerShell the variables are set with `$env:PG_PASSWORD="demo_read_only"`
+(and so on for the rest).
+
+Without a reachable database both files stop with exit code 2 and print the reason
+and the server's own error; they never report a green run for checks that needed
+the database. `test_readonly.mjs` checks the safe default, `test_server.mjs` boots
+its own instance on port 9992 and exercises tools, resources, prompts and the audit
+log. Both stop their server at the end.
 
 ## Limitations
 

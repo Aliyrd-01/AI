@@ -55,9 +55,23 @@ const chk = (n, x) => { x ? (pass++, console.log("PASS  " + n)) : (fail++, conso
 const health = await (await fetch(`http://localhost:${PORT}/health`)).json();
 chk("default mode is read-only", health.read_only === true);
 
+// Без живой БД остальные проверки бессмысленны: «select разрешён политикой»
+// прошёл бы и при недоступной базе. Проверяем подключение и выходим с кодом 2,
+// чтобы CI и человек видели «нет базы», а не зелёный прогон.
+const probe = await c.callTool({ name: "list_tables", arguments: {} });
+let dbOk = false;
+try { dbOk = Array.isArray(JSON.parse(probe.content?.[0]?.text ?? "")); } catch { /* не JSON — ошибка БД */ }
+if (!dbOk) {
+  server.kill();
+  console.log("FAIL  PostgreSQL is not reachable — set PG_PASSWORD (plus PG_HOST/PG_PORT/PG_USER/PG_DATABASE or DATABASE_URL),");
+  console.log("      or start the demo database: cd examples/demo && docker compose up -d db");
+  console.log("      server said: " + String(probe.content?.[0]?.text || "").slice(0, 200));
+  process.exit(2);
+}
+
 const sel = await c.callTool({ name: "select", arguments: { sql: "SELECT 1" } });
-// Без живых учётных данных БД SELECT упадёт на подключении — это не нарушение
-// политики. Важно, что инструмент не отвергнут самим read-only режимом.
+// Политика проверяется отдельно от состояния базы: важно, что инструмент не
+// отвергнут самим read-only режимом.
 const selText = (sel.content?.[0]?.text || "");
 chk(
   "readonly select allowed by policy",
