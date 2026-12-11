@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 - 2026-12-11
+
+The 0.1.1 tarball was packed from the previous state, so the changes below
+exist in the repository and in this release, not in 0.1.1. Use 0.1.2.
+
 ## 0.1.1 - 2026-12-11
 
 ### Fixed
