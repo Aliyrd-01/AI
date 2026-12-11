@@ -120,7 +120,7 @@
 			<div class="ai-block" style="margin-top: 0;">
 				<h3 class="ai-block__title">Що це</h3>
 				<p class="ai-lead">Telegram-бот, який відповідає на питання через RAG API. Наводить джерела й чесно каже, коли відповіді в базі немає.</p>
-				<p class="ai-text">Написаний на стандартній бібліотеці Python: транспорт Bot API, обмеження й форматування — без SDK та фреймворків. Бот публічний, тому 20 питань за добу на людину, а обмеження списується лише за відповідь.</p>
+				<p class="ai-text">Написаний на стандартній бібліотеці Python: транспорт Bot API, обмеження й форматування — без SDK та фреймворків.</p>
 
 				<div class="ai-metrics">
 					<div class="ai-metric"><div class="ai-metric__label">Ліміт на людину</div><div class="ai-metric__value">20</div><div class="ai-metric__hint">питань за добу, скидання о 00:00 UTC</div></div>
@@ -128,13 +128,15 @@
 					<div class="ai-metric"><div class="ai-metric__label">Залежності</div><div class="ai-metric__value">0</div><div class="ai-metric__hint">лише стандартна бібліотека Python</div></div>
 					<div class="ai-metric"><div class="ai-metric__label">Автотести</div><div class="ai-metric__value">30</div><div class="ai-metric__hint">ліміти, форматування, перезапуск</div></div>
 				</div>
+
+				<p class="ai-text" style="margin-top: 14px;">Ліміти — це налаштування саме цього бота, а не обмеження RAG: 20 питань за добу на людину і 500 загалом, щоб відкритий бот не вичерпав спільний ліміт API. Списується лише реальна відповідь: якщо в базі нічого немає, питання не зараховується. Значення змінюються в <code>.env</code>.</p>
 			</div>
 
 			<div class="ai-block">
 				<h3 class="ai-block__title">Що вміє</h3>
 				<ul class="ai-list">
 					<li><strong>Команди.</strong> /start, /help, /stats, /health</li>
-					<li><strong>Обмеження.</strong> на людину й загальне, скидання о 00:00 UTC</li>
+					<li><strong>Обмеження.</strong> 20 за добу на людину і 500 загалом, скидання о 00:00 UTC</li>
 					<li><strong>Журнал.</strong> рядок JSON на подію: затримка, джерела, кеш; текст питання не пишеться</li>
 					<li><strong>Оператор.</strong> питання без відповіді можна передати оператору через n8n</li>
 					<li><strong>Перезапуск.</strong> offset зберігається у файлі, повідомлення не губляться й не повторюються</li>
@@ -159,6 +161,12 @@ python -m unittest test_bot -v   # 30 автотестів</pre>
 			<div class="ai-block">
 				<h3 class="ai-block__title">Бот у Telegram</h3>
 				<p class="ai-text">Бот запущений: <a href="https://t.me/prod_rag_ai_bot" class="ai-link" target="_blank" rel="noopener">@prod_rag_ai_bot</a>. База знань англомовна (MSMARCO), тому питайте англійською: <i>what causes thunder</i>.</p>
+			</div>
+
+			<div class="ai-block">
+				<h3 class="ai-block__title">Один із прикладів</h3>
+				<p class="ai-text">Це приклад Telegram-бота на RAG API, а не єдиний сценарій. Так само збирається бот під ваше завдання: підтримка за вашою документацією, відповіді щодо цін і наявності, внутрішня база знань для команди. Змінюються база знань, тексти й ліміти — механіка та сама.</p>
+				<p class="ai-text">Потрібен бот під інше завдання — <a href="ai-contacts-ua.html" class="ai-link">напишіть</a>.</p>
 			</div>
 
 
