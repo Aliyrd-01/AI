@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 - 2026-12-10
+## 0.1.0 - 2026-12-11
 
-First packageable release. The server itself existed before; this version makes
+First published release. The server itself existed before; this version makes
 it installable.
 
 ### Added
