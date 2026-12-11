@@ -308,7 +308,7 @@ class BotTest(unittest.TestCase):
     def test_start_help_and_unknown_command(self):
         bot = self.make()
         bot.handle_update(self.update("/start"))
-        self.assertIn("Демо-бот", self.texts()[0])
+        self.assertIn("Бот с доступом", self.texts()[0])
         self.assertIn("2 вопросов в сутки", self.texts()[0])
 
         Stub.sent = []
