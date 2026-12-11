@@ -321,6 +321,14 @@
 /* Compact header on phones: keep the name, drop the role line */
 @media (max-width: 640px) {
   .site-nav__role { display: none; }
+  .site-nav__container { padding: 0 16px; }
+}
+
+@media (max-width: 400px) {
+  .site-nav__container { padding: 0 12px; }
+  .site-nav__controls { gap: 8px; }
+  .site-nav__badge { width: 36px; height: 36px; }
+  .lang-btn { padding: 4px 7px; }
 }
 
 /* Responsive */
@@ -334,10 +342,13 @@
     background: #ffffff;
     border-bottom: 1px solid #e9ecef;
     flex-direction: column;
+    align-items: stretch;
     padding: 16px;
     gap: 6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   }
+  .site-nav__menu li { width: 100%; }
+  .site-nav__menu .site-nav__link { padding: 12px 14px; }
   .site-nav__menu.open {
     display: flex;
   }

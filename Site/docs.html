@@ -19,7 +19,7 @@
 	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
 	
 	<!-- Global Navigation CSS -->
-	<link rel="stylesheet" href="assets/css/site-nav.css">
+	<link rel="stylesheet" href="assets/css/site-nav.css?v=3">
 
 	<!-- Shared page hero (same look as ai.html) -->
 	<link rel="stylesheet" href="assets/css/site-hero.css">
@@ -702,6 +702,11 @@
 		.hub-toast.show {
 			opacity: 1;
 			transform: translateY(0);
+		}
+	
+		@media (max-width: 640px) {
+			.tabs-nav-bar { flex-wrap: wrap; }
+			.tab-nav-btn { flex: 1 1 auto; padding: 10px 12px; font-size: 0.85rem; }
 		}
 	</style>
 </head>

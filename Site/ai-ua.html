@@ -20,10 +20,10 @@
 	<link id="theme-style" rel="stylesheet" href="assets/css/devresume.css">
 
 	<!-- Global Navigation CSS -->
-	<link rel="stylesheet" href="assets/css/site-nav.css">
+	<link rel="stylesheet" href="assets/css/site-nav.css?v=3">
 
 	<!-- AI section CSS -->
-	<link rel="stylesheet" href="assets/css/ai-page.css">
+	<link rel="stylesheet" href="assets/css/ai-page.css?v=6">
 
 	<!-- Mermaid (diagrams) -->
 	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
@@ -38,10 +38,8 @@
 			.site-nav__brand > div:last-child { min-width: 0; }
 			.site-nav__name {
 				font-size: 0.92rem;
-				white-space: nowrap;
-				overflow: hidden;
-				text-overflow: ellipsis;
-				max-width: 42vw;
+				line-height: 1.15;
+				max-width: none;
 			}
 			.site-nav__role { display: none; }
 		}
