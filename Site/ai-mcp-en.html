@@ -331,11 +331,13 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # expect 6 x OK</pre
 						tools, resources, prompts and audit work. Both need a live database: without one they exit
 					with code 2 and print the reason.
 					</p>
-					<pre class="ai-pre">npm test                  # 5 read-only checks + 30 protocol checks
+					<pre class="ai-pre">npm test                  # 5 read-only + 7 stdio + 30 protocol
 PG_WRITE_TEST=1 npm test  # plus the write path (needs a role with DDL/DML)</pre>
 					<p class="ai-text">
 						<code>test_readonly.mjs</code> checks the safe default: <code>select</code> is allowed,
 						<code>insert</code> and <code>run_sql</code> are rejected, a data-modifying CTE is blocked.
+						<code>test_stdio.mjs</code> drives the stdio transport end to end: server name and version,
+						10 tools, a real query and a refused write.
 						<code>test_server.mjs</code> boots its own instance on a separate port and checks 401 without a
 						token, the exact tool set, <code>ROW_LIMIT</code>, rejection of non-SELECT statements, resources,
 						prompts and audit entries.

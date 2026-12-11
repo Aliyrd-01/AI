@@ -1,6 +1,7 @@
 // READ_ONLY mode smoke-test: поднимаем сервер БЕЗ READ_ONLY в окружении —
 // проверяем, что режим read-only включён по умолчанию (защита от регресса:
 // если кто-то поменяет дефолт на запись, этот тест покраснеет).
+import "./test_env.mjs"; // PG_* from .env, if present
 import { spawn } from "child_process";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
@@ -11,6 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = "9993";
 delete process.env.READ_ONLY;
 process.env.PORT = PORT;
+process.env.HOST = "127.0.0.1";
 process.env.REMOTE_SECRET_KEY = process.env.REMOTE_SECRET_KEY || "testtoken123";
 
 let serverErr = "";
@@ -36,7 +38,7 @@ async function waitForHealth(url, timeoutMs = 20000) {
   return false;
 }
 
-const ready = await waitForHealth(`http://localhost:${PORT}/health`);
+const ready = await waitForHealth(`http://127.0.0.1:${PORT}/health`);
 if (!ready) {
   server.kill();
   console.log("FAIL  server did not become ready within 20s");
@@ -44,7 +46,7 @@ if (!ready) {
   process.exit(1);
 }
 
-const URL_ = `http://localhost:${PORT}/mcp`;
+const URL_ = `http://127.0.0.1:${PORT}/mcp`;
 const c = new Client({ name: "ro", version: "1" });
 await c.connect(new StreamableHTTPClientTransport(new URL(URL_), { requestInit: { headers: { Authorization: `Bearer ${process.env.REMOTE_SECRET_KEY}` } } }));
 
@@ -52,7 +54,7 @@ let pass = 0, fail = 0;
 const chk = (n, x) => { x ? (pass++, console.log("PASS  " + n)) : (fail++, console.log("FAIL  " + n)); };
 
 // READ_ONLY не задан в окружении — сервер обязан сам объявить read-only.
-const health = await (await fetch(`http://localhost:${PORT}/health`)).json();
+const health = await (await fetch(`http://127.0.0.1:${PORT}/health`)).json();
 chk("default mode is read-only", health.read_only === true);
 
 // Без живой БД остальные проверки бессмысленны: «select разрешён политикой»

@@ -2,21 +2,33 @@
 
 ## 0.1.2 - 2026-12-11
 
-The 0.1.1 tarball was packed from the previous state, so the changes below
-exist in the repository and in this release, not in 0.1.1. Use 0.1.2.
+The 0.1.1 tarball was packed from the previous state, so everything below ships
+in 0.1.2 and not in 0.1.1. Use 0.1.2.
 
-## 0.1.1 - 2026-12-11
+### Added
+
+- `test_stdio.mjs`: the default stdio transport is covered end to end - server
+  name and version, 10 tools, a real query and a refused write.
+- `.env.example`; the tests read `.env` (gitignored) so `npm test` works without
+  exporting `PG_*` by hand.
 
 ### Fixed
 
-- `npm test` now stops with exit code 2 and an explicit message when no database
-  is reachable, instead of reporting a false pass for the read-only `select`
-  check.
+- `npm test` stops with exit code 2 and an explicit message when no database is
+  reachable, instead of reporting a false pass for the read-only `select` check.
+- The tests bind `127.0.0.1` explicitly and no longer depend on how `localhost`
+  resolves, which occasionally made the HTTP client time out on Windows.
+- `package.json` no longer starts with a byte-order mark, so `JSON.parse` works
+  without stripping it.
 
 ### Docs
 
 - The README explains that the tests need a live PostgreSQL and gives ready-made
   commands for the demo database and for a local one.
+
+## 0.1.1 - 2026-12-11
+
+Republished the 0.1.0 contents; superseded by 0.1.2.
 
 ## 0.1.0 - 2026-12-11
 

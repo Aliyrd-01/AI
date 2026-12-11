@@ -1,5 +1,6 @@
 // pg-mcp-server v2 integration tests (self-contained: spawns its own server on TEST_PORT)
 // Run: node test_server.mjs   (env: PG_* from caller, REMOTE_SECRET_KEY, TEST_PORT optional)
+import "./test_env.mjs"; // PG_* from .env, if present
 import { spawn, execSync } from "child_process";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
@@ -10,7 +11,7 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.TEST_PORT || "9992";
 const TOKEN = process.env.REMOTE_SECRET_KEY || "testtoken123";
-const URL_ = `http://localhost:${PORT}/mcp`;
+const URL_ = `http://127.0.0.1:${PORT}/mcp`;
 const AUDIT = path.join(__dirname, ".test-audit.jsonl");
 
 let pass = 0, fail = 0;
@@ -27,6 +28,7 @@ async function raw(url, method, headers, body) {
 
 process.env.REMOTE_SECRET_KEY = TOKEN;
 process.env.PORT = PORT;
+process.env.HOST = "127.0.0.1";
 // Write tools are exercised only when PG_WRITE_TEST=1 and the DB role can write
 // (default deploy role mcp_ro cannot, by design). Without it the server runs in
 // its default read-only mode and the test asserts that writes are refused.

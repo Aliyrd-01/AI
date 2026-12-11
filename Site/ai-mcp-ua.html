@@ -331,11 +331,13 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # чекаємо 6 x
 						що інструменти, ресурси, промпти й аудит працюють. Обидва потребують живу базу: без неї тести
 					завершуються з кодом 2 і пишуть причину.
 					</p>
-					<pre class="ai-pre">npm test                  # 5 перевірок read-only + 30 перевірок протоколу
+					<pre class="ai-pre">npm test                  # 5 read-only + 7 stdio + 30 протоколу
 PG_WRITE_TEST=1 npm test  # плюс шлях запису (потрібна роль з правами DDL/DML)</pre>
 					<p class="ai-text">
 						<code>test_readonly.mjs</code> перевіряє безпечний дефолт: <code>select</code> дозволено,
 						<code>insert</code> і <code>run_sql</code> відхилено, data-modifying CTE заблоковано.
+						<code>test_stdio.mjs</code> проходить stdio-транспорт цілком: ім'я та версія сервера,
+						10 інструментів, запит до бази й заборона запису.
 						<code>test_server.mjs</code> піднімає власний інстанс на окремому порту й перевіряє 401 без токена,
 						точний набір інструментів, <code>ROW_LIMIT</code>, відмову на не-SELECT, ресурси, промпти та записи аудиту.
 					</p>
