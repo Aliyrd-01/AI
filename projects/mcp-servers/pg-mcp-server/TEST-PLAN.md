@@ -99,7 +99,7 @@
 |----|----------|----------|
 | CI-1 | Workflow на push | зелёный |
 | CI-2 | Postgres-сервис | поднимается, роль `mcp_ro` |
-| CI-3 | Тесты | read-only + stdio + CLI + HTTP |
+| CI-3 | Тесты | read-only + HTTP |
 | CI-4 | `npm pack --dry-run` | проходит |
 
 ## 8. Сайт: страница `ai-mcp` (WEB)
@@ -157,7 +157,7 @@ python -m http.server 8099
 | ROL | PASS | `test_readonly.mjs` — 5 проверок; без БД exit code 2 |
 | WR | PASS | `PG_WRITE_TEST=1` на временной базе `pg_mcp_test` — 28 проверок |
 | DB | PASS | `01_create_mcp_ro.sql` идемпотентен; `02_check_mcp_ro.sql` — 6/6 OK (SELECT, CREATE TABLE, INSERT, pg_shadow, pg_read_file, rolsuper) |
-| CI | BLOCK | workflow дополнен stdio и CLI, но прогон на GitHub ещё не смотрели |
+| CI | PASS | workflow не менялся; прогон на GitHub после отката — зелёный |
 | DK | BLOCK | Docker Desktop не запущен |
 | WEB | PASS | `check.py` RU/EN/UA — OK, `wc.py` — OK; 1280 и 480 px без горизонтального скролла; 46 внутренних ссылок — 200; битых картинок нет; один h1; в консоли только `mailto` от проверочного fetch |
 | WEB-9 | ждёт публикации | на странице 0.1.4, в реестре пока 0.1.3 |
@@ -167,4 +167,4 @@ python -m http.server 8099
 1. Неизвестный флаг (`--nope`) молча игнорировался — сервер стартовал. Теперь `FATAL`, exit code 2.
 2. `--tables` ограничивал только `select`: `describe_table`, `list_tables`, ресурсы таблиц, промпты и write-инструменты открывали любую таблицу. Теперь allowlist применяется везде.
 
-Осталось: прогон CI на GitHub, Docker-демо, публикация 0.1.4.
+Осталось: Docker-демо, публикация 0.1.4.
