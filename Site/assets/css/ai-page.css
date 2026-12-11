@@ -219,6 +219,12 @@
 .ai-subnav__link--soon { opacity: 0.55; }
 .ai-subnav__sep { width: 1px; background: var(--ai-line); margin: 4px 4px; flex: 0 0 auto; }
 
+/* 1200px+: eleven items (the Bot tab included) must fit without a hidden scroll. */
+@media (min-width: 1200px) {
+  .ai-subnav { gap: 5px; }
+  .ai-subnav__link { padding: 7px 10px; }
+}
+
 /* ---------- Section shell ---------- */
 .ai-section {
   background: var(--ai-card);
