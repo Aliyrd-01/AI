@@ -333,6 +333,9 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # ждём 6 x OK</p
 					</p>
 					<pre class="ai-pre">npm test                  # 5 read-only + 7 stdio + 30 протокола
 PG_WRITE_TEST=1 npm test  # плюс путь записи (нужна роль с правами DDL/DML)</pre>
+					<p class="ai-text" style="margin-top: 12px;">
+						В PowerShell то же самое: <code>$env:PG_WRITE_TEST="1"; npm test</code>.
+					</p>
 					<p class="ai-text">
 						<code>test_readonly.mjs</code> проверяет безопасный дефолт: <code>select</code> разрешён,
 						<code>insert</code> и <code>run_sql</code> отклонены, data-modifying CTE заблокирован.

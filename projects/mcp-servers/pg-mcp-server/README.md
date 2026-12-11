@@ -182,7 +182,13 @@ PG_WRITE_TEST=1 npm test  # plus the write path (needs a role with DDL/DML)
 ```
 
 `.env` is read by the tests and is gitignored; exported `PG_*` variables win over
-it. On Windows PowerShell use `$env:PG_PASSWORD="demo_read_only"` (and the rest).
+it. On Windows PowerShell the variables and the flag are set like this:
+
+```powershell
+$env:PG_PASSWORD="demo_read_only"   # and PG_HOST / PG_PORT / PG_USER / PG_DATABASE
+npm test
+$env:PG_WRITE_TEST="1"; npm test    # plus the write path
+```
 
 Without a reachable database every file stops with exit code 2 and prints the
 reason and the server's own error; none of them reports a green run for checks
