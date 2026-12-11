@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-	<title>pg-mcp — read-only MCP-сервер к PostgreSQL · Александр Сиротенко</title>
+	<title>pg-mcp — MCP-сервер к PostgreSQL · Александр Сиротенко</title>
 
 	<!-- Meta -->
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="pg-mcp: MCP-сервер к PostgreSQL для AI-агентов. 10 инструментов, stdio и Streamable HTTP, аудит вызовов. Read-only по умолчанию — запрет на запись держит сама PostgreSQL.">
+	<meta name="description" content="pg-mcp: собственный MCP-сервер к PostgreSQL для AI-агентов. 10 инструментов, stdio и Streamable HTTP, аудит вызовов, запись только по флагу.">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -105,8 +105,8 @@
 			<header class="ai-hero ai-hero--compact">
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Products · MCP</div>
-					<h1 class="ai-hero__title">pg-mcp: SQL-доступ для агента, который не может испортить базу</h1>
-					<p class="ai-hero__lead">Read-only MCP-сервер к PostgreSQL на официальном SDK: 10 инструментов, stdio и Streamable HTTP, аудит вызовов. Запрет на запись держит сама PostgreSQL, а не промпт.</p>
+					<h1 class="ai-hero__title">Собственный MCP-сервер</h1>
+					<p class="ai-hero__lead">PostgreSQL MCP-сервер собственной разработки: 10 инструментов, Streamable HTTP, Bearer-аутентификация.</p>
 				</div>
 			</header>
 
@@ -151,9 +151,9 @@
 
 					<div class="ai-metrics">
 						<div class="ai-metric"><div class="ai-metric__label">Инструментов</div><div class="ai-metric__value">10</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Транспорта</div><div class="ai-metric__value">2</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Режим по умолчанию</div><div class="ai-metric__value" style="font-size: 1.05rem;">read-only</div></div>
-						<div class="ai-metric"><div class="ai-metric__label">Лицензия</div><div class="ai-metric__value" style="font-size: 1.05rem;">MIT</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Транспорты</div><div class="ai-metric__value" style="font-size: 1.05rem;">stdio + HTTP</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Порт</div><div class="ai-metric__value">9002</div></div>
+						<div class="ai-metric"><div class="ai-metric__label">Аутентификация</div><div class="ai-metric__value" style="font-size: 1.05rem;">Bearer</div></div>
 					</div>
 				</div>
 
@@ -245,7 +245,7 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # ждём 6 x OK</p
 
 				<div class="ai-block">
 					<h3 class="ai-block__title">Все 10 инструментов</h3>
-					<p class="ai-text" style="font-size: 0.82rem; color: #7c8a9c; margin-bottom: 10px;">В read-only доступны 3, остальные — только при <code>--allow-write</code>.</p>
+					<p class="ai-text" style="font-size: 0.82rem; color: #7c8a9c; margin-bottom: 10px;">По умолчанию доступны 3, остальные — только при <code>--allow-write</code>.</p>
 					<div class="ai-tablewrap">
 						<table class="ai-table">
 							<thead>
@@ -325,25 +325,6 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # ждём 6 x OK</p
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Демо: Inspector</h3>
-					<p class="ai-text">
-						Скриншот из MCP Inspector — официального отладочного клиента. Слева все 10 инструментов,
-						справа результат <code>list_tables</code> по реальной базе. Подключение — один адрес и заголовок
-						<code>Authorization</code>.
-					</p>
-					<figure class="ai-figure" style="margin-top: 12px;">
-						<img src="assets/images/ai/mcp-inspector.png" alt="MCP Inspector: список 10 инструментов и результат вызова list_tables" loading="lazy">
-						<figcaption>MCP Inspector, вкладка Tools: 10 инструментов и ответ <code>list_tables</code> с реальными именами таблиц.</figcaption>
-					</figure>
-					<p class="ai-text" style="margin-top: 14px;">
-						Локальное демо с синтетической базой (300 клиентов, 60 товаров, 1200 заказов) поднимается одной
-						командой — Postgres, сид и сервер в контейнерах:
-					</p>
-					<pre class="ai-pre">cd examples/demo &amp;&amp; docker compose up --build
-# MCP: http://localhost:9002/mcp  ·  Authorization: Bearer demo-token</pre>
-				</div>
-
-				<div class="ai-block">
 					<h3 class="ai-block__title">Проверки</h3>
 					<p class="ai-text">
 						Два набора тестов: политика и протокол. Первый доказывает, что запись невозможна, второй —
@@ -395,57 +376,6 @@ PG_WRITE_TEST=1 npm test  # плюс путь записи (нужна роль 
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Как это выглядит в коде</h3>
-					<p class="ai-text">
-						Два места определяют поведение: объявление инструментов с JSON Schema и валидация перед
-						любым обращением к БД.
-					</p>
-
-					<p class="ai-text" style="margin-top: 14px;"><strong>1. Регистрация инструментов</strong> — имя, описание и схема аргументов:</p>
-					<pre class="ai-pre">mcpServer.setRequestHandler(ListToolsRequestSchema, async () =&gt; ({
-  tools: [
-    { name: "list_tables", description: "List all tables",
-      inputSchema: { type: "object", properties: {}, required: [] } },
-    { name: "select", description: "Run a SELECT query",
-      inputSchema: { type: "object", properties: { sql: { type: "string" } },
-                     required: ["sql"] } },
-    { name: "insert", description: "Insert data into a table",
-      inputSchema: { type: "object", properties: { table: { type: "string" },
-                     data: { type: "object" } }, required: ["table", "data"] } },
-    // ... ещё 7 инструментов
-  ],
-}));</pre>
-
-					<p class="ai-text" style="margin-top: 14px;"><strong>2. Валидация, затем проверка режима</strong> — сначала проверяется идентификатор, потом право на запись; значения уходят параметрами <code>$1</code>, <code>$2</code>:</p>
-					<pre class="ai-pre">case "insert": {
-  const table = safeIdent(requireArg(args, "table"), "table name"); // ^[A-Za-z_]…
-  assertWritable(name);                    // READ_ONLY=1 → отказ
-  const data  = requireArg(args, "data");
-  const cols  = Object.keys(data).map((c) =&gt; safeIdent(c, "column"));
-  const vals  = Object.values(data);
-  const ph    = vals.map((_, i) =&gt; `$${i + 1}`).join(",");
-  const sql   = `INSERT INTO ${table} (${cols.join(",")}) VALUES (${ph}) RETURNING *`;
-  rows = await runSql(sql, vals);          // значения — параметрами, не строкой
-  break;
-}</pre>
-
-					<p class="ai-text" style="margin-top: 14px;"><strong>3. Токен только там, где есть сеть</strong> — в stdio токен не нужен, в HTTP без него сервер не стартует:</p>
-					<pre class="ai-pre">if (TRANSPORT === "http" &amp;&amp; !SECRET_KEY &amp;&amp; !ALLOW_NO_AUTH) {
-  console.error("FATAL: REMOTE_SECRET_KEY is empty");
-  process.exit(1);
-}
-
-function tokenMatches(header) {
-  if (!SECRET_KEY) return true;
-  if (!header) return false;
-  const expected = Buffer.from(`Bearer ${SECRET_KEY}`);
-  const actual   = Buffer.from(header);
-  return actual.length === expected.length &amp;&amp;
-         crypto.timingSafeEqual(actual, expected);   // постоянное время
-}</pre>
-				</div>
-
-				<div class="ai-block">
 					<h3 class="ai-block__title">Частые вопросы</h3>
 					<p class="ai-text"><strong>Нужно ли писать код, чтобы подключить?</strong><br>
 						Нет. Нужны строка подключения и конфиг клиента из раздела «Установка». Код пишется только если
@@ -472,8 +402,6 @@ function tokenMatches(header) {
 							(<code>@modelcontextprotocol/sdk</code>, <code>express</code>, <code>pg</code>). Исходники, README,
 							SECURITY и CHANGELOG — в репозитории:
 							<a class="ai-link" href="https://github.com/Aliyrd-01/AI/tree/main/projects/mcp-servers/pg-mcp-server" target="_blank" rel="noopener">projects/mcp-servers/pg-mcp-server</a>.</p>
-							<p style="margin-top: 8px;">Нужен MCP-сервер под вашу базу, с аудитом и ограничениями доступа —
-							<a class="ai-link" href="ai-contacts.html">разберём задачу</a>.</p>
 						</div>
 					</div>
 				</div>
