@@ -290,8 +290,8 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # expect 6 x OK</pre
 								<tr><td>Resource</td><td><code>postgres://tables</code></td><td>JSON array of table names</td></tr>
 								<tr><td>Resource</td><td><code>postgres://table/{name}</code></td><td>Columns, row count and 5 sample rows</td></tr>
 								<tr><td>Resource</td><td><code>postgres://table/{name}/schema</code></td><td>Columns and types only</td></tr>
-								<tr><td>Prompt</td><td><code>explain_table(table, detail?)</code></td><td>"Explain this table": columns, row count, 10 samples with <code>detail=full</code></td></tr>
-								<tr><td>Prompt</td><td><code>query_data(table, question)</code></td><td>"Write SQL for this question": columns and the user question</td></tr>
+								<tr><td>Prompt</td><td><code>explain_table(table, detail?)</code></td><td>"Explain this table": columns with types and constraints, row count, 10 sample rows with <code>detail=full</code></td></tr>
+								<tr><td>Prompt</td><td><code>query_data(table, question)</code></td><td>"Write SQL": columns with types, the question, and a request to write a PostgreSQL query</td></tr>
 							</tbody>
 						</table>
 					</div>

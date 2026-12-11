@@ -290,8 +290,8 @@ psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # чекаємо 6 x
 								<tr><td>Ресурс</td><td><code>postgres://tables</code></td><td>JSON-масив назв таблиць</td></tr>
 								<tr><td>Ресурс</td><td><code>postgres://table/{name}</code></td><td>Колонки, кількість рядків і 5 прикладів рядків</td></tr>
 								<tr><td>Ресурс</td><td><code>postgres://table/{name}/schema</code></td><td>Лише колонки та типи</td></tr>
-								<tr><td>Промпт</td><td><code>explain_table(table, detail?)</code></td><td>«Поясни таблицю»: колонки, кількість рядків, з <code>detail=full</code> — 10 прикладів</td></tr>
-								<tr><td>Промпт</td><td><code>query_data(table, question)</code></td><td>«Напиши SQL за питанням»: колонки та питання користувача</td></tr>
+								<tr><td>Промпт</td><td><code>explain_table(table, detail?)</code></td><td>«Поясни таблицю»: колонки з типами й обмеженнями, кількість рядків, за <code>detail=full</code> — 10 прикладів рядків</td></tr>
+								<tr><td>Промпт</td><td><code>query_data(table, question)</code></td><td>«Напиши SQL»: колонки з типами, питання й прохання написати PostgreSQL-запит</td></tr>
 							</tbody>
 						</table>
 					</div>
