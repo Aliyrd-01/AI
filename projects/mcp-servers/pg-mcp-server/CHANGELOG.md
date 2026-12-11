@@ -1,9 +1,12 @@
 # Changelog
 
+## 0.1.3 - 2026-12-11
+
+Everything below is in 0.1.3. The 0.1.2 tarball was packed before these changes.
+
 ## 0.1.2 - 2026-12-11
 
-The 0.1.1 tarball was packed from the previous state, so everything below ships
-in 0.1.2 and not in 0.1.1. Use 0.1.2.
+Packed from the previous state; superseded by 0.1.3.
 
 ### Added
 
