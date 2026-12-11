@@ -7,7 +7,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Telegram bot backed by a RAG knowledge base: answers with sources, daily limits, JSONL logs without user questions. 30 offline tests.">
+	<meta name="description" content="Telegram bot backed by a RAG knowledge base: answers with sources, daily limits, JSONL logs without user questions. 30 automated tests.">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -114,7 +114,7 @@
 				<span class="ai-status ai-status--live">@prod_rag_ai_bot</span>
 				<span class="ai-chip">Python 3.10+</span>
 				<span class="ai-chip">no dependencies</span>
-				<span class="ai-chip">30 tests</span>
+				<span class="ai-chip">30 automated tests</span>
 			</div>
 
 			<div class="ai-block" style="margin-top: 0;">
@@ -123,10 +123,10 @@
 				<p class="ai-text">Built on the Python standard library: the Bot API transport, limits and formatting, without SDKs or frameworks. The bot is public, so 20 questions per user per day, and the limit is charged only for an answer.</p>
 
 				<div class="ai-metrics">
-					<div class="ai-metric"><div class="ai-metric__label">Questions per day</div><div class="ai-metric__value">20</div></div>
-					<div class="ai-metric"><div class="ai-metric__label">Tests</div><div class="ai-metric__value">30</div></div>
-					<div class="ai-metric"><div class="ai-metric__label">Sources per answer</div><div class="ai-metric__value">3</div></div>
-					<div class="ai-metric"><div class="ai-metric__label">Dependencies</div><div class="ai-metric__value">0</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Limit per person</div><div class="ai-metric__value">20</div><div class="ai-metric__hint">questions per day, reset at 00:00 UTC</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Sources</div><div class="ai-metric__value">up to 3</div><div class="ai-metric__hint">documents the answer is based on</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Dependencies</div><div class="ai-metric__value">0</div><div class="ai-metric__hint">Python standard library only</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Automated tests</div><div class="ai-metric__value">30</div><div class="ai-metric__hint">limits, formatting, restart</div></div>
 				</div>
 			</div>
 
@@ -151,9 +151,9 @@ python -m bot</pre>
 
 			<div class="ai-block">
 				<h3 class="ai-block__title">Checks</h3>
-				<p class="ai-text">30 offline checks: a local HTTP stub plays both Telegram and the RAG API, so the tests need no token and no network.</p>
+				<p class="ai-text">30 automated tests cover what breaks most often: limits and their reset, answer formatting with sources, command parsing and resuming after a restart.</p>
 				<pre class="ai-pre">cd projects/telegram-bot
-python -m unittest test_bot -v   # 30 checks</pre>
+python -m unittest test_bot -v   # 30 automated tests</pre>
 			</div>
 
 			<div class="ai-block">

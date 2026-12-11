@@ -7,7 +7,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Telegram-бот с доступом к RAG-базе: ответы с источниками, дневные лимиты, JSONL-логи без вопросов пользователей. 30 офлайн-тестов.">
+	<meta name="description" content="Telegram-бот с доступом к RAG-базе: ответы с источниками, дневные лимиты, JSONL-логи без вопросов пользователей. 30 автотестов.">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -114,7 +114,7 @@
 				<span class="ai-status ai-status--live">@prod_rag_ai_bot</span>
 				<span class="ai-chip">Python 3.10+</span>
 				<span class="ai-chip">без зависимостей</span>
-				<span class="ai-chip">30 тестов</span>
+				<span class="ai-chip">30 автотестов</span>
 			</div>
 
 			<div class="ai-block" style="margin-top: 0;">
@@ -123,10 +123,10 @@
 				<p class="ai-text">Написан на стандартной библиотеке Python: транспорт Bot API, лимиты и форматирование — без SDK и фреймворков. Бот публичный, поэтому 20 вопросов в сутки на человека, а лимит списывается только за ответ.</p>
 
 				<div class="ai-metrics">
-					<div class="ai-metric"><div class="ai-metric__label">Вопросов в сутки</div><div class="ai-metric__value">20</div></div>
-					<div class="ai-metric"><div class="ai-metric__label">Тестов</div><div class="ai-metric__value">30</div></div>
-					<div class="ai-metric"><div class="ai-metric__label">Источников в ответе</div><div class="ai-metric__value">3</div></div>
-					<div class="ai-metric"><div class="ai-metric__label">Зависимостей</div><div class="ai-metric__value">0</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Лимит на человека</div><div class="ai-metric__value">20</div><div class="ai-metric__hint">вопросов в сутки, сброс в 00:00 UTC</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Источники</div><div class="ai-metric__value">до 3</div><div class="ai-metric__hint">документы, на которых основан ответ</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Зависимости</div><div class="ai-metric__value">0</div><div class="ai-metric__hint">только стандартная библиотека Python</div></div>
+					<div class="ai-metric"><div class="ai-metric__label">Автотесты</div><div class="ai-metric__value">30</div><div class="ai-metric__hint">лимиты, форматирование, перезапуск</div></div>
 				</div>
 			</div>
 
@@ -151,9 +151,9 @@ python -m bot</pre>
 
 			<div class="ai-block">
 				<h3 class="ai-block__title">Проверки</h3>
-				<p class="ai-text">30 офлайн-проверок: локальный HTTP-стаб играет Telegram и RAG API, поэтому тесты не требуют токена и сети.</p>
+				<p class="ai-text">30 автотестов проверяют то, что легко сломать: лимиты и их сброс, форматирование ответа с источниками, разбор команд и продолжение работы после перезапуска.</p>
 				<pre class="ai-pre">cd projects/telegram-bot
-python -m unittest test_bot -v   # 30 проверок</pre>
+python -m unittest test_bot -v   # 30 автотестов</pre>
 			</div>
 
 			<div class="ai-block">
