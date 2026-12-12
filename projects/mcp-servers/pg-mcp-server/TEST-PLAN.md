@@ -128,13 +128,14 @@
 ## Как прогонять
 
 ```powershell
+# из корня репозитория
 # пакет
-cd D:\AI\portfolio\projects\mcp-servers\pg-mcp-server
+cd projects/mcp-servers/pg-mcp-server
 npm test                      # 5 read-only + 7 stdio + 13 CLI + 30 HTTP
 $env:PG_WRITE_TEST="1"; npm test   # плюс путь записи
 
 # сайт
-cd D:\AI\portfolio\Site
+cd Site
 python check.py ai-mcp.html
 python wc.py ai-mcp.html ai-mcp-en.html ai-mcp-ua.html
 python -m http.server 8099

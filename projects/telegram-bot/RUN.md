@@ -12,7 +12,7 @@ Run.cmd
 
 | Что | Файл | Где |
 |---|---|---|
-| RAG API (порт 8000) | `module_12_api.py` | `D:\AI\portfolio\hub\rag` |
+| RAG API (порт 8000) | `module_12_api.py` | `hub/rag` |
 | Telegram-бот | `python -m bot` | эта папка |
 
 `Run.cmd` вызывает `run-bot.ps1` — его отдельно запускать не нужно.
@@ -25,15 +25,15 @@ Run.cmd
 
 ## Вручную (без скрипта)
 
-Два окна PowerShell, оба не закрывать:
+Два окна PowerShell из корня репозитория, оба не закрывать:
 
 ```powershell
-cd D:\AI\portfolio\hub\rag
+cd hub/rag
 python module_12_api.py --port 8000
 ```
 
 ```powershell
-cd D:\AI\portfolio\projects\telegram-bot
+cd projects/telegram-bot
 python -m bot
 ```
 

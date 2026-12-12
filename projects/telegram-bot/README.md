@@ -37,7 +37,8 @@ projects/telegram-bot/
 Зависимостей у самого бота нет — только стандартная библиотека Python 3.10+.
 
 ```powershell
-cd D:\AI\portfolio\projects\telegram-bot
+# из корня репозитория
+cd projects/telegram-bot
 Copy-Item .env.example .env      # затем впишите токен и адрес RAG API
 python -m bot
 ```
@@ -88,7 +89,8 @@ python -m bot
 ## 🧪 Тесты
 
 ```powershell
-cd D:\AI\portfolio\projects\telegram-bot
+# из корня репозитория
+cd projects/telegram-bot
 python -m unittest test_bot -v
 ```
 
