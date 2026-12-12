@@ -1,12 +1,12 @@
 """
 Production RAG — Streamlit demo.
 
-Стек: Qdrant (hybrid dense+sparse, RRF) + FastEmbed + LLM-пул с цитатами.
-Датасет: rag_v2_q_test (MS MARCO, 310 746 пассажей) — индекс не пересобирается.
+Stack: Qdrant (hybrid dense+sparse, RRF) + FastEmbed + an LLM pool with citations.
+Dataset: rag_v2_q_test (MS MARCO, 310,746 passages) — the index is not rebuilt.
 
-Локально:  streamlit run app.py
-Облако:   share.streamlit.io (секреты — в App Settings → Secrets)
-Docker:   см. Dockerfile / tools/start-rag-public.cmd
+Local:   streamlit run app.py
+Cloud:   share.streamlit.io (secrets live in App Settings → Secrets)
+Docker:  see Dockerfile / tools/start-rag-public.cmd
 """
 
 import json
@@ -23,10 +23,10 @@ st.set_page_config(page_title="Production RAG", page_icon="🔎", layout="center
 
 # ─── Secrets → os.environ ───────────────────────────────────────────────────
 def load_secrets_to_env() -> list:
-    """Секреты из st.secrets -> os.environ (модули читают os.getenv()).
+    """Secrets from st.secrets -> os.environ (the modules read os.getenv()).
 
-    ВАЖНО: обращаться к st.secrets можно только внутри try — у st.secrets нет
-    дешёвого __bool__, проверка вне try роняет скрипт.
+    IMPORTANT: st.secrets must only be touched inside try — it has no
+    cheap __bool__, so a check outside try crashes the script.
     """
     try:
         items = dict(st.secrets)
@@ -143,7 +143,7 @@ st.caption("Hybrid retrieval (dense + sparse, RRF) → LLM answer with citations
            "Qdrant Cloud · FastEmbed · LangChain")
 
 STRATEGIES = {
-    # Первый = дефолт. hybrid влезает в минимальную RAM.
+    # The first one is the default. hybrid fits the smallest RAM.
     "hybrid": "Hybrid — dense + sparse (RRF) + IDF  ← default",
     "hybrid_diverse": "Hybrid + MMR diversity",
     "hybrid_cross_encoder": "Hybrid + CrossEncoder rerank",
@@ -429,10 +429,10 @@ def render_benchmarks():
 
     with st.expander("How to read this"):
         st.markdown(
-            "- **Hit@k** — доля вопросов, где релевантный документ попал в топ-k.\n"
-            "- **MRR@10** — средний обратный ранг первого релевантного документа.\n"
-            "- **NDCG@10** — качество ранжирования целиком.\n"
-            "- **avg / p95 s** — задержка retrieval на одном запросе.")
+            "- **Hit@k** — share of questions where the relevant document made the top-k.\n"
+            "- **MRR@10** — mean reciprocal rank of the first relevant document.\n"
+            "- **NDCG@10** — ranking quality as a whole.\n"
+            "- **avg / p95 s** — retrieval latency for one query.")
 
 
 with tab_bench:

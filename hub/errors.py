@@ -1,4 +1,6 @@
-"""Human-readable error messages for the UI: no tracebacks, no local paths, no raw API dumps."""
+"""Human-readable error messages for the UI: no tracebacks, no local paths, no raw API dumps.
+
+Both dictionaries below are user-facing UI text for the two locales the hub ships."""
 
 import os
 import re

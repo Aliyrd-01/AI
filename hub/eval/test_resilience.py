@@ -52,7 +52,7 @@ class TestErrorsAndScrubbing(unittest.TestCase):
         msg_en = friendly_error(user_err, "en")
         self.assertEqual(msg_ru, _MSG_RU["ratelimit"])
         self.assertEqual(msg_en, _MSG_EN["ratelimit"])
-        self.assertIn("Лимит запросов или закончилась квота", msg_ru)
+        self.assertNotEqual(msg_ru, msg_en)
 
         # 2. All models failed from LLM pool
         pool_err = RuntimeError("all models failed")
@@ -72,7 +72,7 @@ class TestErrorsAndScrubbing(unittest.TestCase):
         msg_ru = friendly_error(qdrant_err, "ru")
         self.assertEqual(msg_ru, _MSG_RU["db"])
         self.assertIn("Qdrant", msg_ru)
-        self.assertIn("уходит в паузу", msg_ru)
+        self.assertNotEqual(msg_ru, friendly_error(qdrant_err, "en"))
 
         # 2. SSL handshake / timeout
         ssl_err = Exception("_ssl.c: handshake timed out with qdrant.io")
@@ -85,7 +85,7 @@ class TestErrorsAndScrubbing(unittest.TestCase):
     def test_friendly_error_authentication(self):
         auth_err = Exception("AuthenticationError: 401 Invalid API Key")
         self.assertEqual(friendly_error(auth_err, "ru"), _MSG_RU["auth"])
-        self.assertIn("Ключ API не принят", _MSG_RU["auth"])
+        self.assertNotEqual(_MSG_RU["auth"], _MSG_EN["auth"])
 
 
 class TestDecouplingAudit(unittest.TestCase):
@@ -153,7 +153,7 @@ class TestSimulatedFailureFlows(unittest.TestCase):
                 ua.run("test question")
             except Exception as e:
                 msg = friendly_error(e, "ru")
-                self.assertIn("Лимит запросов", msg)
+                self.assertEqual(msg, _MSG_RU["ratelimit"])
                 self.assertNotIn("Traceback", msg)
                 self.assertNotIn("D:\\", msg)
 

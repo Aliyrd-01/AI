@@ -1,16 +1,16 @@
 """
-Module 7 — Generation: grounded RAG ответы с цитатами и стримингом.
+Module 7 — Generation: grounded RAG answers with citations and streaming.
 
-Стратегии генерации:
-  1. baseline    — LLM + контекст, свободный ответ
-  2. citations   — обязательные inline-цитаты [n](msmarco#id)
-  3. structured  — Pydantic-карточка (answer, confidence, sources)
+Generation strategies:
+  1. baseline    — LLM + context, free-form answer
+  2. citations   — mandatory inline citations [n](msmarco#id)
+  3. structured  — Pydantic card (answer, confidence, sources)
 
-Бэкенд: Qdrant rag_production (hybrid search из Module 5).
+Backend: Qdrant rag_production (hybrid search from Module 5).
 
-Запуск:
+Run:
   python scripts/module_7_generation.py                # benchmark
-  python scripts/module_7_generation.py --interactive   # интерактив
+  python scripts/module_7_generation.py --interactive   # interactive
 """
 
 import os, sys, time, json, argparse, re
@@ -32,11 +32,11 @@ DATA = os.path.normpath(os.path.join(BASE, "..", "..", "data"))
 COLLECTION = "rag_v2"
 
 BASELINE_PROMPT = ChatPromptTemplate.from_messages([
-    ("system", "Ты — RAG-ассистент. Отвечай на основе предоставленного контекста. "
-     "Если в контексте нет информации — честно скажи, что не можешь ответить. "
-     "Не выдумывай факты. "
-     "СТРОГОЕ ПРАВИЛО ЯЗЫКА: отвечай ТОЛЬКО на языке вопроса."),
-    ("user", "Контекст:\n{context}\n\nВопрос: {question}"),
+    ("system", "You are a RAG assistant. Answer from the provided context. "
+     "If the context has no such information, honestly say you cannot answer. "
+     "Do not invent facts. "
+     "STRICT LANGUAGE RULE: answer ONLY in the language of the question."),
+    ("user", "Context:\n{context}\n\nQuestion: {question}"),
 ])
 
 _ANSWER_LANGUAGE = os.getenv("RAG_ANSWER_LANGUAGE", "English")
@@ -58,22 +58,22 @@ CITATIONS_PROMPT = ChatPromptTemplate.from_messages([
 
 
 class AnswerCard(BaseModel):
-    answer: str = Field(description="краткий ответ на вопрос")
-    confidence: str = Field(description="high / medium / low — уверенность в ответе")
-    sources: list[str] = Field(description="список цитат вида msmarco#id")
+    answer: str = Field(description="short answer to the question")
+    confidence: str = Field(description="high / medium / low — confidence in the answer")
+    sources: list[str] = Field(description="list of citations in the msmarco#id form")
 
 
 STRUCTURED_PROMPT = ChatPromptTemplate.from_messages([
-    ("system", "Извлеки из контекста структурированный ответ. "
-     "Если факта нет — answer='не могу ответить', confidence='low'. "
-     "СТРОГОЕ ПРАВИЛО ЯЗЫКА: отвечай ТОЛЬКО на языке вопроса."),
-    ("user", "Контекст:\n{context}\n\nВопрос: {question}\n\n{format_instructions}"),
+    ("system", "Extract a structured answer from the context. "
+     "If the fact is absent — answer='cannot answer', confidence='low'. "
+     "STRICT LANGUAGE RULE: answer ONLY in the language of the question."),
+    ("user", "Context:\n{context}\n\nQuestion: {question}\n\n{format_instructions}"),
 ])
 
-FAITHFULNESS_TPL = ("Ты — judge. Оцени faithfulness ответа (0.0 - 1.0): "
-                    "насколько ответ опирается на контекст, а не на внутренние знания модели. "
-                    "Верни ТОЛЬКО число от 0.0 до 1.0, ничего больше.\n\n"
-                    "Контекст:\n$CONTEXT$\n\nОтвет:\n$ANSWER$")
+FAITHFULNESS_TPL = ("You are a judge. Score the faithfulness of the answer (0.0 - 1.0): "
+                    "how far the answer relies on the context and not on the model's own knowledge. "
+                    "Return ONLY a number from 0.0 to 1.0, nothing else.\n\n"
+                    "Context:\n$CONTEXT$\n\nAnswer:\n$ANSWER$")
 
 TEST_QUERIES = [
     {"query": "what teas are good for what",            "qids": ["900736"]},
@@ -182,7 +182,7 @@ def verify_grounding(answer, retrieved_ids, num_docs):
 
 
 def _parse_faithfulness(response: str) -> float:
-    """Парсит число из ответа judge, устойчиво к лишнему тексту."""
+    """Parses the number out of the judge answer, robust to extra text."""
     response = response.strip()
     m = re.search(r'([0-9]*\.?[0-9]+)', response)
     if m:
@@ -223,9 +223,9 @@ def interactive():
             break
         if q == "/help":
             print("  <query>       — RAG + citations (default)")
-            print("  /baseline <q> — без цитат")
-            print("  /citations <q> — с цитатами")
-            print("  /structured <q> — Pydantic-карточка")
+            print("  /baseline <q> — no citations")
+            print("  /citations <q> — with citations")
+            print("  /structured <q> — Pydantic card")
             print("  /quit")
             continue
 

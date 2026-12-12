@@ -1,12 +1,12 @@
-"""Считает document frequency по sparse-векторам корпуса.
+"""Computes document frequency over the corpus sparse vectors.
 
-Зачем: коллекция rag_v2_q_test создана без modifier=IDF, поэтому Qdrant считает
-dot product по term-frequency без IDF-взвешивания и без нормализации длины.
-Из-за этого sparse_only даёт Hit@5 0.46 и любое смешивание с dense ухудшает
-результат. Пересоздавать коллекцию не хотим (переиндексация на 310k точек),
-поэтому применяем BM25-веса на клиенте.
+Why: the rag_v2_q_test collection was created without modifier=IDF, so Qdrant computes
+the dot product over term frequency, with no IDF weighting and no length normalisation.
+That makes sparse_only score Hit@5 0.46, and any mix with dense makes it
+worse. The collection is not recreated (re-indexing 310k points),
+so the BM25 weights are applied on the client.
 
-Результат: idf_stats.json = {"n_docs": N, "df": {term_index: doc_count}}.
+Output: idf_stats.json = {"n_docs": N, "df": {term_index: doc_count}}.
 """
 
 import json
@@ -44,8 +44,8 @@ def main():
             if not vec:
                 continue
             indices = vec.indices if hasattr(vec, "indices") else vec["indices"]
-            # один документ = один doc_id; у чанков разные индексы term,
-            # но для DF считаем каждый point как отдельный документ коллекции.
+            # one document = one doc_id; chunks have different term indexes,
+            # but for DF every point counts as a separate collection document.
             for idx in indices:
                 df[int(idx)] = df.get(int(idx), 0) + 1
             n_docs += 1

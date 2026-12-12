@@ -1,12 +1,12 @@
 """
-common.py — единая точка доступа к LLM для всех скриптов.
-Бэкенд: Qubax (основной) + OpenCode Zen + Mistral + OpenRouter.
-Пул моделей: Qubax (qwen3-235b-a22b, minimax-m2.5) -> Zen (big-pickle) -> Mistral.
-При ошибке/лимите одной модели — следующая.
-Судья (get_judge_llm) — отдельная модель Qubax (qwen3-32b), не совпадает с отвечающей.
+common.py — single LLM access point for every script.
+Backends: Qubax (primary) + OpenCode Zen + Mistral + OpenRouter.
+Model pool: Qubax (qwen3-235b-a22b, minimax-m2.5) -> Zen (big-pickle) -> Mistral.
+On a model error or rate limit the next one takes over.
+Judge (get_judge_llm) — a separate Qubax model (qwen3-32b), never the answering one.
 
-ВАЖНО: load_dotenv(override=True) — иначе глобальная переменная Windows
-OPENAI_API_KEY (sk-proj-...) перекрывает .env и скрипты незаметно уходят не туда.
+IMPORTANT: load_dotenv(override=True) — otherwise the global Windows
+OPENAI_API_KEY (sk-proj-...) overrides .env and scripts silently hit the wrong backend.
 """
 
 import os, time, threading
@@ -15,9 +15,9 @@ from langchain_openai import ChatOpenAI
 from langchain_core.runnables import Runnable
 from openai import APIError, RateLimitError, AuthenticationError, InternalServerError, Timeout
 
-# Ограничиваем BLAS/OMP до загрузки onnxruntime. В облаке 1 vCPU + 1 ГБ RAM,
-# а дефолтная арена onnxruntime съедает сотни мегабайт. Побочный эффект положительный:
-# на одном ядре однопоточный режим быстрее и холодный старт короче.
+# Cap BLAS/OMP threads before onnxruntime is imported. The cloud box has 1 vCPU and 1 GB RAM,
+# and the default onnxruntime arena eats hundreds of megabytes. The side effect is positive:
+# on one core the single-threaded mode is faster and the cold start is shorter.
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
            "NUMEXPR_NUM_THREADS", "TOKENIZERS_PARALLELISM"):
     os.environ.setdefault(_v, "false" if _v == "TOKENIZERS_PARALLELISM" else "1")
@@ -77,7 +77,7 @@ def _make(temperature: float, model: str, base: str, key: str) -> ChatOpenAI:
 
 
 def _build_pool(temperature: float):
-    """Список LLM: Qubax -> Zen -> Mistral -> OpenRouter. При лимите/ошибке — следующий."""
+    """LLM list: Qubax -> Zen -> Mistral -> OpenRouter. On an error or rate limit, fall through."""
     _check_api_keys()
     pool = []
     if QUBAX_KEY:
@@ -90,24 +90,24 @@ def _build_pool(temperature: float):
         pool.append(_make(temperature, OR_MODEL, OR_BASE, OR_KEY))
     if not pool:
         raise RuntimeError(
-            "Пул LLM пуст: нет валидных ключей Qubax/Zen/Mistral/OpenRouter"
+            "The LLM pool is empty: no valid Qubax/Zen/Mistral/OpenRouter keys"
         )
     return pool
 
 
 def _is_retryable(err: Exception) -> bool:
-    """Только временные ошибки сети/лимита — переключиться на следующую модель.
-    401/Auth — не retryable (ключ невалиден), иначе пул молча уходит на
-    следующую модель и отвечает неправильным бэкендом."""
+    """Only transient network/rate-limit errors move to the next model.
+    401/Auth is not retryable (the key is invalid); otherwise the pool would silently
+    move to another model and answer through the wrong backend."""
     if isinstance(err, AuthenticationError):
         return False
     return isinstance(err, (RateLimitError, Timeout, InternalServerError, APIError))
 
 
 class _PooledLLM(Runnable):
-    """Пул LLM с invoke + stream + асинхронными версиями.
-    После первого успешного вызова рабочая модель запоминается
-    и используется первой (без повторных фейлов пула)."""
+    """LLM pool with invoke + stream + async variants.
+    After the first successful call the working model is remembered
+    and tried first, so the pool does not fail again."""
 
     def __init__(self, pool):
         self._pool = pool
@@ -203,7 +203,7 @@ class _PooledLLM(Runnable):
         raise RuntimeError("all models failed for astream")
 
     def generate(self, prompts, stop=None, callbacks=None, **kwargs):
-        """RAGAS-совместимый generate: принимает list[str] промптов."""
+        """RAGAS-compatible generate: accepts a list[str] of prompts."""
         results = []
         for p in prompts:
             ai_msg = self.invoke(p)
@@ -212,7 +212,7 @@ class _PooledLLM(Runnable):
 
 
 def get_chat_llm(temperature: float = 0.7):
-    """Основной чат-LLM: пул Zen-моделей + fallback на Mistral/OpenRouter."""
+    """Main chat LLM: the Zen model pool with Mistral/OpenRouter fallback."""
     return _PooledLLM(_build_pool(temperature))
 
 
@@ -232,7 +232,7 @@ def _provider_of(base_url: str) -> str:
 
 
 def describe_llm(llm) -> dict:
-    """Кто реально ответил: провайдер, запрошенная и фактически отдавшая модель."""
+    """Who actually answered: provider, requested model and served model."""
     pool = getattr(llm, "_pool", None) or []
     if not pool:
         return {"provider": "?", "requested": "?", "served": "?", "pool": []}
@@ -272,12 +272,12 @@ def get_struct_llm():
 def get_fallback_struct_llm():
     _check_api_keys()
     if not OR_KEY:
-        raise RuntimeError("OPENROUTER_API_KEY не задан — get_fallback_struct_llm недоступен")
+        raise RuntimeError("OPENROUTER_API_KEY is not set — get_fallback_struct_llm is unavailable")
     return _make(0, OR_MODEL, OR_BASE, OR_KEY)
 
 
 # ---------------------------------------------------------------------------
-# Embeddings: обёртка поверх ollama.Client
+# Embeddings: a wrapper around ollama.Client
 # ---------------------------------------------------------------------------
 _OLLAMA_HOST = os.getenv("OLLAMA_EMBED_HOST", "http://127.0.0.1:11434")
 
@@ -293,7 +293,7 @@ EMBEDDING_MODELS = {
 
 
 def get_embeddings(model: str = "nomic-embed-text"):
-    # Cloud-deploy: dense эмбеддинги берём из FastEmbed (Python, без Ollama).
+    # Cloud deploy: dense embeddings come from FastEmbed (Python, no Ollama).
     from langchain_core.embeddings import Embeddings
 
     class _FastEmbedEmb(Embeddings):
@@ -315,11 +315,11 @@ def get_embeddings(model: str = "nomic-embed-text"):
 
 _FASTEMBED_DENSE_MODEL = os.getenv("FASTEMBED_DENSE_MODEL", "nomic-ai/nomic-embed-text-v1.5")
 _FASTEMBED_SPARSE_MODEL = os.getenv("FASTEMBED_SPARSE_MODEL", "Qdrant/bm25")
-# Лёгкий ONNX-reranker. bge-reranker-base = 1040 MB fp32 + PyTorch-рантайм,
-# вместе с nomic (523 MB) это ~2 ГБ RAM — не влезает в 1 ГБ Streamlit Cloud
-# (контейнер умирает OOM, клиент видит бесконечный лоадер).
-# ms-marco-MiniLM-L-6-v2 = 80 MB, без torch, и обучен на MS MARCO —
-# ровно на тех же qrels, по которым мы измеряем Hit@5.
+# Lightweight ONNX reranker. bge-reranker-base = 1040 MB fp32 plus the PyTorch runtime;
+# together with nomic (523 MB) that is ~2 GB RAM and does not fit into 1 GB of Streamlit Cloud
+# (the container dies on OOM and the client sees an endless loader).
+# ms-marco-MiniLM-L-6-v2 = 80 MB, no torch, and trained on MS MARCO —
+# exactly the qrels we measure Hit@5 on.
 _FASTEMBED_RERANKER_MODEL = os.getenv(
     "FASTEMBED_RERANKER_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2"
 )
@@ -346,11 +346,11 @@ def get_fastembed_sparse():
 
 
 class _FastEmbedCrossEncoder:
-    """Обёртка над fastembed TextCrossEncoder с API sentence_transformers.CrossEncoder.
+    """Wrapper over fastembed TextCrossEncoder with a sentence_transformers.CrossEncoder API.
 
-    ONNX-рантайм без PyTorch. Используем rerank_pairs(): он батчит все пары
-    одним вызовом и возвращает score в исходном порядке. (rerank() в fastembed
-    0.8 отдаёт генератор отсортированных float — порядок там потерян.)
+    ONNX runtime without PyTorch. We use rerank_pairs(): it batches all pairs
+    in one call and returns scores in the original order. (rerank() in fastembed
+    0.8 yields a generator of sorted floats, so the order is lost.)
     """
 
     def __init__(self, model_name: str):

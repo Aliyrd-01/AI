@@ -109,7 +109,7 @@ def main():
         docs = m.search_hybrid(q, args.k)
         raw = max((float(d[2]) for d in docs), default=0.0)
         conf = raw / (raw + _RRF_SAT)
-        # Тот же детерминированный guard, что в API: без ответа и без LLM.
+        # Same deterministic guard as in the API: no answer, no LLM call.
         if looks_like_live_query(q):
             return {
                 "query": q, "kind": kind, "refused": True,
@@ -121,8 +121,8 @@ def main():
         numbering = [(i + 1, str(d[0])) for i, d in enumerate(docs)]
         context = build_context(docs)
         answer = generate_citations(q, context, llm)
-        # Тот же порядок, что в API: сначала чиним цитаты по нумерации контекста,
-        # только потом строгий grounding. Иначе смещённый номер = ложный «отказ».
+        # Same order as in the API: first repair the citations by context numbering,
+        # then run strict grounding. Otherwise a shifted number is a false refusal.
         answer = remap_citation_ids(answer, numbering)
         gate = apply_strict_grounding(answer, [str(d[0]) for d in docs], numbering=numbering)
         signals = []

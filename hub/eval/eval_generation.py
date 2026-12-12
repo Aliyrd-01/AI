@@ -77,12 +77,12 @@ def main():
     for i, it in enumerate(items, 1):
         t0 = time.time()
         docs = retrieve(it["query"], args.k)
-        # Тот же порядок, что уйдёт в промпт: [n] должен указывать на ids[n-1].
+        # Same order as the prompt: [n] must point to ids[n-1].
         docs = reorder_lost_in_middle(docs)
         numbering = [(i + 1, str(d[0])) for i, d in enumerate(docs)]
         context = build_context(docs)
         answer = generate_citations(it["query"], context, llm)
-        # Как в API: сначала чиним цитаты по нумерации, потом проверяем grounding.
+        # As in the API: repair the citations by numbering first, then check grounding.
         answer = remap_citation_ids(answer, numbering)
 
         ids = [str(d[0]) for d in docs]

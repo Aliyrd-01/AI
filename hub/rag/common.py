@@ -370,7 +370,7 @@ class _FastEmbedCrossEncoder:
 
     ONNX runtime without PyTorch. We use rerank_pairs(): it batches all pairs
     in one call and returns scores in the original order. (rerank() in fastembed
-    0.8 отдаёт генератор отсортированных float — порядок там потерян.)
+    0.8 yields a generator of sorted floats, so the order is lost.)
     """
 
     def __init__(self, model_name: str):

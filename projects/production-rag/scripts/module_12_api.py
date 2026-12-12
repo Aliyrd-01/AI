@@ -1,15 +1,15 @@
 """
 Module 12 — Production RAG API (FastAPI).
 
-Запуск:
+Run:
   python scripts/module_12_api.py
   python scripts/module_12_api.py --port 8080
 
-Эндпоинты:
-  GET  /health              — проверка
-  POST /query               — RAG-запрос, ответ + источники
-  GET  /query/stream/{q}    — стриминг ответа (SSE)
-  POST /ingest              — добавить документ (заглушка)
+Endpoints:
+  GET  /health              — health check
+  POST /query               — RAG query, answer + sources
+  GET  /query/stream/{q}    — streamed answer (SSE)
+  POST /ingest              — add a document (stub)
 """
 
 import os, sys, time, json, asyncio, uuid
@@ -48,8 +48,8 @@ except Exception as e:
 if _CallbackHandlerBase is not None:
 
     class FilledUsageCallbackHandler(_CallbackHandlerBase):
-        """CallbackHandler, который подставляет примерный usage (по символам),
-        если провайдер (Zen/OpenRouter) не вернул token usage в ответе."""
+        """CallbackHandler that supplies an approximate usage (by characters),
+        when the provider (Zen/OpenRouter) returns no token usage."""
 
         def on_llm_end(self, response, *, run_id, parent_run_id=None, **kwargs):
             if not self._has_usage(response):
@@ -393,7 +393,7 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
     _check_rate(client_ip)
     t0 = time.time()
 
-    # Единый root span/trace в Langfuse для всего RAG-запроса
+    # One root span/trace in Langfuse for the whole RAG request
     lf_cm = None
     lf_obj = None
     q_config = {}
@@ -434,7 +434,7 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
         "hybrid_rerank": search_hybrid_rerank,
     }[req.strategy]
 
-    # Спан retrieval внутри трейса rag_query
+    # Retrieval span inside the rag_query trace
     retr_cm = None
     if _langfuse_client and lf_obj:
         retr_cm = _langfuse_client.start_as_current_observation(

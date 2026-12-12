@@ -1,11 +1,11 @@
 """
-Smoke-тест app.py без браузера и без фонового сервера (streamlit.testing.AppTest).
+Smoke test for app.py without a browser and without a background server (streamlit.testing.AppTest).
 
-Проверяет то, что ломает облачный деплой:
-  1. скрипт вообще рендерится без исключения;
-  2. вкладки Chat/Benchmarks реально переключаются (а не рисуются всегда);
-  3. дефолтная стратегия отвечает и не падает;
-  4. Benchmarks отдаёт таблицу с метриками.
+It checks what breaks a cloud deploy:
+  1. the script renders at all, without an exception;
+  2. the Chat/Benchmarks tabs really switch (instead of always rendering);
+  3. the default strategy answers and does not crash;
+  4. Benchmarks returns a table with metrics.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,14 +24,14 @@ def check(name, cond, detail=""):
 at = AppTest.from_file("app.py", default_timeout=600)
 at.run()
 
-# 1. Скрипт отрендерился
+# 1. The script rendered
 check("app renders without exception", not at.exception,
       str(at.exception[0].message) if at.exception else "")
 if at.exception:
     print("\nEXCEPTION:\n", "\n".join(str(e.message) for e in at.exception))
     sys.exit(1)
 
-# 2. Стратегии на месте
+# 2. The strategies are present
 sel = at.selectbox
 check("strategy selector present", len(sel) == 1)
 if sel:
@@ -40,14 +40,14 @@ if sel:
     check("default is hybrid (fits 1 GB RAM)",
           sel[0].value == "hybrid", f"default={sel[0].value}")
 
-# 3. Вкладки
+# 3. Tabs
 tabs = at.get("tab")
 check(">= 2 tabs rendered", len(tabs) >= 2, f"{len(tabs)}")
 
-# 4. Вкладки. Streamlit выполняет код ОБЕИХ вкладок на каждом rerun и прячет
-#    неактивную через CSS — поэтому таблица метрик присутствует в дереве всегда.
-#    Проверяем, что контент реально внутри st.tabs (иначе он рендерился бы
-#    под виджетами чата, как было до переделки), а не то, что таблицы нет.
+# 4. Tabs. Streamlit runs the code of BOTH tabs on every rerun and hides
+#    the inactive one with CSS, so the metrics table is always in the tree.
+#    We check that the content really sits inside st.tabs (otherwise it would render
+#    under the chat widgets, as it did before), not that the table is absent.
 check("tabs wrap all panes", len(tabs) >= 2, f"{len(tabs)}")
 check("benchmarks pane renders table", len(at.dataframe) >= 1,
       f"{len(at.dataframe)} dataframes")
@@ -55,7 +55,7 @@ if at.dataframe:
     rows = at.dataframe[0].value
     check("benchmarks table has >=5 strategies", len(rows) >= 5, f"{len(rows)} rows")
 
-# 5. Данные для вкладки Benchmarks валидны
+# 5. The Benchmarks tab data is valid
 try:
     import json
     res_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -73,7 +73,7 @@ try:
 except Exception as e:
     check("benchmarks data readable", False, f"{type(e).__name__}: {e}")
 
-# 6. Чат-вкладка отвечает на вопрос (дефолтная стратегия = hybrid)
+# 6. The chat tab answers a question (default strategy = hybrid)
 at.text_input(key="q").set_value("what color is amber urine")
 at.run()
 ask = [b for b in at.button if "Ask" in (b.label or "")]

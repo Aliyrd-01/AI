@@ -11,19 +11,19 @@ short_description: Hybrid retrieval (dense + sparse RRF), citations, 11 strategi
 
 # Production RAG — Hybrid Retrieval + Citations
 
-Демо RAG-пайплайна с **измеряемым** качеством: гибридный поиск (dense + sparse, RRF),
-реранкинг, цитаты и честный отказ. Векторный индекс живёт в Qdrant Cloud, приложение —
-тонкое (Streamlit + FastEmbed), запускается локально, в Docker или через публичный туннель.
+A RAG pipeline with **measurable** quality: hybrid search (dense + sparse, RRF),
+reranking, citations and an honest refusal. The vector index lives in Qdrant Cloud and the
+app stays thin (Streamlit + FastEmbed); it runs locally, in Docker or behind a public tunnel.
 
-## Быстрый старт
+## Quick start
 
 ```powershell
-# 1) локально
+# 1) locally
 pip install -r requirements.txt
-Copy-Item .env.example .env      # заполнить ключи Qdrant/LLM
+Copy-Item .env.example .env      # fill in the Qdrant/LLM keys
 streamlit run app.py
 
-# 2) публичная ссылка (бесплатно, без аккаунта)
+# 2) public link (free, no account)
 tools\start-rag-public.cmd   # prints a trycloudflare.com URL
 
 # 3) Docker
@@ -31,7 +31,7 @@ docker build -t production-rag .
 docker run -p 7860:7860 --env-file .env production-rag
 ```
 
-## Архитектура
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -48,29 +48,29 @@ flowchart LR
   A --> G[Grounding check + abstention]
 ```
 
-## Слои
+## Layers
 
-| Слой | Реализация |
+| Layer | Implementation |
 |---|---|
-| Векторное хранилище | Qdrant Cloud, `rag_v2_q_test` — 310 746 чанков MS MARCO |
-| Dense | `nomic-ai/nomic-embed-text-v1.5` (768d, COSINE, INT8) через FastEmbed |
-| Sparse | `Qdrant/bm25` + клиентский BM25 IDF (`eval/idf_stats.json`) |
-| Fusion | Reciprocal Rank Fusion (server-side), либо weighted RRF |
-| Rerank | `Xenova/ms-marco-MiniLM-L-6-v2` (ONNX, без PyTorch) или LLM-rerank |
-| Генерация | LLM-пул (Qubax → Zen → Mistral → OpenRouter) с промптом на цитаты `[n](msmarco#id)` |
-| Guardrails | санитизация контекста (prompt-injection) + дельмитеры `<<<CONTEXT>>>` |
-| UI | Streamlit (стриминг, trace, A/B, cost, feedback) |
-| Observability | LangSmith (EU) — опционально, при необходимости: `LANGCHAIN_TRACING_V2=true`, endpoint `https://eu.api.smith.langchain.com` |
+| Vector store | Qdrant Cloud, `rag_v2_q_test` — 310,746 MS MARCO chunks |
+| Dense | `nomic-ai/nomic-embed-text-v1.5` (768d, COSINE, INT8) via FastEmbed |
+| Sparse | `Qdrant/bm25` + client-side BM25 IDF (`eval/idf_stats.json`) |
+| Fusion | Reciprocal Rank Fusion (server-side) or weighted RRF |
+| Rerank | `Xenova/ms-marco-MiniLM-L-6-v2` (ONNX, no PyTorch) or LLM rerank |
+| Generation | LLM pool (Qubax → Zen → Mistral → OpenRouter) with a citation prompt `[n](msmarco#id)` |
+| Guardrails | context sanitising (prompt injection) + `<<<CONTEXT>>>` delimiters |
+| UI | Streamlit (streaming, trace, A/B, cost, feedback) |
+| Observability | LangSmith (EU) — optional: `LANGCHAIN_TRACING_V2=true`, endpoint `https://eu.api.smith.langchain.com` |
 
-## Стратегии retrieval (11)
+## Retrieval strategies (11)
 
-`hybrid` (дефолт) · `hybrid_diverse` (MMR) · `hybrid_cross_encoder` · `hybrid_hyde` ·
-`hybrid_hyde_cross_encoder` · `multi_query` (LLM-перефразы) · `dense_only` · `sparse_only` ·
+`hybrid` (default) · `hybrid_diverse` (MMR) · `hybrid_cross_encoder` · `hybrid_hyde` ·
+`hybrid_hyde_cross_encoder` · `multi_query` (LLM rewrites) · `dense_only` · `sparse_only` ·
 `hybrid_weighted` · `hybrid_llm_rerank` · `dense_hyde`.
 
-## Метрики retrieval (100 вопросов MS MARCO, qrels train.tsv)
+## Retrieval metrics (100 MS MARCO questions, qrels train.tsv)
 
-| Стратегия | Hit@5 | Hit@10 | MRR@10 | NDCG@10 | avg s |
+| Strategy | Hit@5 | Hit@10 | MRR@10 | NDCG@10 | avg s |
 |---|---|---|---|---|---|
 | **hybrid + CrossEncoder** | **0.86** | **0.94** | **0.66** | **0.729** | 3.7 |
 | hybrid + HyDE + CrossEncoder | 0.85 | 0.93 | 0.63 | 0.703 | 3.66 |
@@ -82,67 +82,67 @@ flowchart LR
 | multi-query (LLM rewrites) | 0.80 | 0.87 | 0.58 | 0.654 | 2.94 |
 | sparse only (BM25 + IDF) | 0.54 | 0.69 | 0.36 | 0.435 | 0.16 |
 
-Источник — `eval/results_retrieval.json` (вкладка «Retrieval benchmarks» в UI).
-Ground truth = релевантный `doc_id` присутствует в индексе; документы дедуплицируются по `doc_id`.
+Source — `eval/results_retrieval.json` (the "Retrieval benchmarks" tab in the UI).
+Ground truth = the relevant `doc_id` is present in the index; documents are deduplicated by `doc_id`.
 
-На одних и тех же 30 вопросах: `hybrid` NDCG@10 0.615, **`hybrid_ce` 0.728**, `multi_query` 0.606.
-Основной прирост даёт CrossEncoder; HyDE и multi-query на этом корпусе **не помогают** и только
-добавляют latency — измерение показало, что «сложные» стратегии здесь не оправданы.
+On the same 30 questions: `hybrid` NDCG@10 0.615, **`hybrid_ce` 0.728**, `multi_query` 0.606.
+The gain comes from the CrossEncoder; HyDE and multi-query **do not help** on this corpus and only
+add latency — the measurement showed the "fancy" strategies are not justified here.
 
-Качество **генерации** (LLM-судья: faithfulness / answer relevancy / валидность цитат) —
-`eval/eval_generation.py` → `eval/results_generation.json` (вкладка «Generation benchmarks»).
-Прогон на 30 вопросах: faithfulness **0.965**, answer relevancy **0.917**, валидность цитат **1.000**
-(расширяется `--limit N`).
+**Generation** quality (LLM judge: faithfulness / answer relevancy / citation validity) —
+`eval/eval_generation.py` → `eval/results_generation.json` (the "Generation benchmarks" tab).
+A run over 30 questions: faithfulness **0.965**, answer relevancy **0.917**, citation validity **1.000**
+(extendable with `--limit N`).
 
-## Стоимость и латентность
+## Cost and latency
 
-| Компонент | Стоимость |
+| Component | Cost |
 |---|---|
-| Embeddings / retrieval / rerank | **$0** (всё локально, FastEmbed) |
-| Генерация (Qubax qwen3-235b) | ~$0.00002–0.00003 за запрос |
-| Хостинг (локально + Cloudflare tunnel) | **$0** |
+| Embeddings / retrieval / rerank | **$0** (all local, FastEmbed) |
+| Generation (Qubax qwen3-235b) | ~$0.00002–0.00003 per request |
+| Hosting (local + Cloudflare tunnel) | **$0** |
 | Qdrant Cloud | free tier |
 
-## Оценка (reproducible)
+## Evaluation (reproducible)
 
 ```powershell
 python eval/eval_retrieval.py  --strategies hybrid,hybrid_ce,hybrid_hyde   # retrieval
 python eval/eval_generation.py --strategy hybrid --limit 30                # generation
-python eval/smoke_app.py                                                   # UI/регресс-смок
+python eval/smoke_app.py                                                   # UI / regression smoke
 ```
 
-## Деплой
+## Deployment
 
-| Хост | RAM | Статус |
+| Host | RAM | Status |
 |---|---|---|
-| Docker (VPS / Oracle Always Free / локально) | 2–24 GB | работает всегда, максимальный контроль |
-| Google Cloud Run | до 8 GB | free tier, scale-to-zero, нужен GCP-проект |
-| Streamlit Community Cloud | ~2.7 GB | бесплатно; билд из `requirements.txt` (`.python-version` = 3.12) |
-| Hugging Face Spaces (Docker SDK) | 16 GB | **нужен PRO** — с 2026 бесплатны только Static Spaces |
+| Docker (VPS / Oracle Always Free / local) | 2–24 GB | always on, full control |
+| Google Cloud Run | up to 8 GB | free tier, scale-to-zero, needs a GCP project |
+| Streamlit Community Cloud | ~2.7 GB | free; builds from `requirements.txt` (`.python-version` = 3.12) |
+| Hugging Face Spaces (Docker SDK) | 16 GB | **PRO required** — since 2026 only Static Spaces are free |
 
-Кэш моделей FastEmbed — `FASTEMBED_CACHE_PATH` (по умолчанию `./fastembed_cache` рядом с проектом),
-чтобы не перекачивать ~600 МБ и не хранить на C:.
+The FastEmbed model cache lives in `FASTEMBED_CACHE_PATH` (default `./fastembed_cache` next to the
+project) so ~600 MB is not downloaded again and not stored on the system drive.
 
-## Limitations & Next steps
+## Limitations & next steps
 
-- **Mojibake в корпусе** (`Colorâ€"` вместо `Color—`): чиним **на чтении** (`_fix_mojibake`),
-  полноценно лечится только переиндексацией (отложено, требует согласия). Источник — битая
-  кодировка при индексации MS MARCO.
-- **Покрытие корпуса**: проиндексировано 310 746 чанков (подмножество 8.84M строк MS MARCO).
-- **Score-порог отказа** задаётся вручную (разные шкалы у RRF/CE/cosine).
-- **Router** (авто-выбор стратегии по типу вопроса) — не реализован.
-- Дальше: multi-query в UI по умолчанию, RAGAS как второй судья, semantic cache.
+- **Mojibake in the corpus** (`Colorâ€"` instead of `Color—`): fixed **on read** (`_fix_mojibake`);
+  a real cure needs re-indexing (postponed, needs approval). The cause is a broken encoding during
+  the MS MARCO indexing.
+- **Corpus coverage**: 310,746 chunks are indexed (a subset of the 8.84M MS MARCO rows).
+- **Refusal score threshold** is set by hand (RRF/CE/cosine use different scales).
+- **Router** (automatic strategy choice by question type) is not implemented.
+- Next: multi-query as the UI default, RAGAS as a second judge, semantic cache.
 
-## Файлы
+## Files
 
 ```
-app.py                          Streamlit UI (стриминг, trace, A/B, cost, feedback)
-scripts/common.py               LLM-пул + FastEmbed-обёртки
-scripts/module_5_retrieval.py   Qdrant hybrid search, HyDE, multi-query, rerank, mojibake-fix
-scripts/module_7_generation.py  цитаты, стриминг, grounding, санитизация контекста
-eval/eval_retrieval.py          метрики retrieval (Hit/MRR/NDCG)
-eval/eval_generation.py         метрики генерации (LLM-судья)
-eval/smoke_app.py               регресс-смок UI
-tools/                          локальный публичный запуск (start-rag-public.cmd + cloudflared)
-Dockerfile                      детерминированный контейнер
+app.py                          Streamlit UI (streaming, trace, A/B, cost, feedback)
+scripts/common.py               LLM pool + FastEmbed wrappers
+scripts/module_5_retrieval.py   Qdrant hybrid search, HyDE, multi-query, rerank, mojibake fix
+scripts/module_7_generation.py  citations, streaming, grounding, context sanitising
+eval/eval_retrieval.py          retrieval metrics (Hit/MRR/NDCG)
+eval/eval_generation.py         generation metrics (LLM judge)
+eval/smoke_app.py               UI regression smoke
+tools/                          local public run (start-rag-public.cmd + cloudflared)
+Dockerfile                      deterministic container
 ```

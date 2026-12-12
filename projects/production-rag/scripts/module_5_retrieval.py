@@ -1,17 +1,17 @@
 """
 Module 5 — Retrieval: Qdrant Hybrid Search + Reranking.
 
-Стратегии:
+Strategies:
   1. dense_only  — nomic-embed-text (768d) via FastEmbed
   2. sparse_only — Qdrant/bm25 via FastEmbed
   3. hybrid      — dense + sparse → Qdrant RRF fusion
   4. hybrid_rerank — hybrid → CrossEncoder (bge-reranker)
 
-Benchmark: 10 вопросов из MS MARCO, R@5, R@10, MRR, latency.
+Benchmark: 10 MS MARCO questions, R@5, R@10, MRR, latency.
 
-Запуск:
+Run:
   python scripts/module_5_retrieval.py                    # benchmark
-  python scripts/module_5_retrieval.py --interactive      # интерактив
+  python scripts/module_5_retrieval.py --interactive      # interactive
 """
 
 import math
@@ -20,7 +20,7 @@ from functools import lru_cache
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
-    pass  # под Streamlit stdout — обёртка, reconfigure может отсутствовать
+    pass  # under Streamlit stdout is a wrapper; reconfigure may be missing
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from dotenv import load_dotenv
@@ -91,11 +91,11 @@ _IDF_CACHE = {}
 
 
 def _load_idf():
-    """BM25 IDF-статистика, посчитанная по корпусу (eval/build_idf.py).
+    """BM25 IDF statistics computed over the corpus (eval/build_idf.py).
 
-    Коллекция создана без modifier=IDF, поэтому Qdrant не применяет IDF сам.
-    Без него sparse-вектор — это term-frequency: частые слова вроде "what" весят
-    столько же, сколько редкие термины, и sparse-поиск деградирует (Hit@5 0.46).
+    The collection was created without modifier=IDF, so Qdrant does not apply IDF.
+    Without it a sparse vector is term frequency: frequent words like "what" weigh
+    as much as rare terms, and sparse search degrades (Hit@5 0.46).
     """
     if _IDF_CACHE:
         return _IDF_CACHE
@@ -117,11 +117,11 @@ def _load_idf():
 
 
 def apply_bm25_idf(svec, k1: float = 1.2, b: float = 0.75):
-    """Перевзвешивает sparse-вектор запроса формулой BM25 (idf + длина запроса).
+    """Reweights the query sparse vector with BM25 (idf + query length).
 
-    svec — результат Qdrant/bm25 из fastembed (уже с tf-saturation).
-    Домножаем на idf и нормируем по длине запроса, чтобы короткие запросы
-    не получали систематически больший вес.
+    svec is the Qdrant/bm25 result from fastembed (tf saturation already applied).
+    Each term is multiplied by idf and normalised by query length so short queries
+    do not get a systematically larger weight.
     """
     stats = _load_idf()
     if not stats:
@@ -281,7 +281,7 @@ def search_hybrid(query: str, k: int = 10, filters: dict | None = None):
 
 
 def _rrf_merge(rank_lists, k: int = 10, k_rrf: int = 60):
-    """Reciprocal Rank Fusion для нескольких списков документов."""
+    """Reciprocal Rank Fusion over several document lists."""
     scores, docs = {}, {}
     for rl in rank_lists:
         for rank, d in enumerate(rl):
@@ -306,7 +306,7 @@ _HYDE_PROMPT = (
 
 
 def make_hypothetical_answer(query: str, llm=None) -> str:
-    """HyDE: LLM пишет гипотетический ответ, чтобы он векторизовался ближе к реальному."""
+    """HyDE: the LLM writes a hypothetical answer so it vectorises closer to a real one."""
     from common import get_chat_llm
     llm = llm or get_chat_llm(temperature=0)
     try:
@@ -420,7 +420,7 @@ def _weighted_merge(lists, k=10, k_rrf=60):
 
 def search_hybrid_weighted(query: str, k: int = 10, filters: dict | None = None,
                            w_dense: float = 1.0, w_sparse: float = 1.0, pool: int = 40):
-    """RRF fusion с весами: чем ниже w_sparse, тем меньше шума от BM25."""
+    """Weighted RRF fusion: the lower w_sparse, the less BM25 noise."""
     client = get_client()
     qfilter = _to_filter(filters)
     lists = []
@@ -450,7 +450,7 @@ def search_hybrid_weighted(query: str, k: int = 10, filters: dict | None = None,
 
 
 def search_dense_hyde(query: str, k: int = 10, filters: dict | None = None, llm=None):
-    """Dense по исходному вопросу + dense по гипотетическому ответу, слитые RRF."""
+    """Dense on the original question + dense on the hypothetical answer, fused with RRF."""
     hypo = make_hypothetical_answer(query, llm=llm)
     if not hypo:
         return search_dense(query, k=k, filters=filters)
