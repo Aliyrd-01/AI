@@ -159,18 +159,23 @@
 				<div class="ai-block">
 					<h3 class="ai-block__title">Install in two minutes</h3>
 					<p class="ai-text">
-						Three steps: create a read-only role, start the server, add it to the client config.
+						Four steps: install the package, create a read-only role, start the server, add it to the client config.
 						The role password is the only thing the server needs from the database.
 					</p>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>1. Database role</strong> — the script creates <code>mcp_ro</code> without <code>SUPERUSER</code> and with <code>default_transaction_read_only=on</code>:</p>
-					<pre class="ai-pre">psql -U postgres -d appdb -f db/roles/01_create_mcp_ro.sql
-psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # expect 6 x OK</pre>
+					<p class="ai-text" style="margin-top: 14px;"><strong>1. Package</strong> — <a href="https://www.npmjs.com/package/@aliyrd/pg-mcp" class="ai-link" target="_blank" rel="noopener">npmjs.com/package/@aliyrd/pg-mcp</a>. Install it globally so the <code>pg-mcp</code> command exists:</p>
+					<pre class="ai-pre">npm install -g @aliyrd/pg-mcp</pre>
+					<p class="ai-note" style="margin-top: 8px;">Without installing: <code>npx -y @aliyrd/pg-mcp --help</code> lists the same options.</p>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>2. Run</strong> — via <code>npx</code>, no global install:</p>
-					<pre class="ai-pre">npx -y @aliyrd/pg-mcp --url postgres://mcp_ro:PASSWORD@localhost:5432/appdb</pre>
+					<p class="ai-text" style="margin-top: 14px;"><strong>2. Database role</strong> — the SQL scripts ship inside the package. The role <code>mcp_ro</code> is created without <code>SUPERUSER</code> and with <code>default_transaction_read_only=on</code>:</p>
+					<pre class="ai-pre">psql -U postgres -d appdb -f "$(npm root -g)/@aliyrd/pg-mcp/db/roles/01_create_mcp_ro.sql"
+psql -U postgres -d appdb -f "$(npm root -g)/@aliyrd/pg-mcp/db/roles/02_check_mcp_ro.sql"   # expect 6 x OK
+psql -U postgres -d appdb -c "\password mcp_ro"                                              # set the role password</pre>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>3. Client config</strong> — Claude Desktop (<code>%APPDATA%\Claude\claude_desktop_config.json</code>), Cursor (<code>~/.cursor/mcp.json</code>) or opencode:</p>
+					<p class="ai-text" style="margin-top: 14px;"><strong>3. Run</strong> — the server speaks stdio while its client keeps it open; to check by hand:</p>
+					<pre class="ai-pre">pg-mcp --url postgres://mcp_ro:PASSWORD@localhost:5432/appdb</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>4. Client config</strong> — Claude Desktop (<code>%APPDATA%\Claude\claude_desktop_config.json</code>), Cursor (<code>~/.cursor/mcp.json</code>) or opencode:</p>
 					<pre class="ai-pre">{
   "mcpServers": {
     "pg-mcp": {

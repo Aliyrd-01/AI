@@ -130,6 +130,7 @@
 				</div>
 
 				<p class="ai-text" style="margin-top: 14px;">The limits are a setting of this particular bot, not a RAG limitation: 20 questions per day per person and 500 in total, so an open bot does not exhaust the shared API quota. Only a real answer is charged: if the base finds nothing, the question is not counted. The numbers live in <code>.env</code>.</p>
+				<p class="ai-note" style="margin-top: 8px;">The source lives in the portfolio repository: <a href="https://github.com/Aliyrd-01/AI/tree/main/projects/telegram-bot" class="ai-link" target="_blank" rel="noopener">projects/telegram-bot</a>.</p>
 			</div>
 
 			<div class="ai-block">
@@ -141,21 +142,6 @@
 					<li><strong>Operator.</strong> an unanswered question can be handed off to an operator through n8n</li>
 					<li><strong>Restarts.</strong> the offset is kept in a file, so messages are neither lost nor repeated</li>
 				</ul>
-			</div>
-
-			<div class="ai-block">
-				<h3 class="ai-block__title">Running it</h3>
-				<p class="ai-text">Two values are required: a token from <code>@BotFather</code> and the RAG API address. Everything else has a working default.</p>
-				<pre class="ai-pre">cd projects/telegram-bot
-Copy-Item .env.example .env      # TELEGRAM_BOT_TOKEN and RAG_API_URL
-python -m bot</pre>
-			</div>
-
-			<div class="ai-block">
-				<h3 class="ai-block__title">Checks</h3>
-				<p class="ai-text">30 automated tests cover what breaks most often: limits and their reset, answer formatting with sources, command parsing and resuming after a restart.</p>
-				<pre class="ai-pre">cd projects/telegram-bot
-python -m unittest test_bot -v   # 30 automated tests</pre>
 			</div>
 
 			<div class="ai-block">

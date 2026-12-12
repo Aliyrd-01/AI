@@ -159,18 +159,23 @@
 				<div class="ai-block">
 					<h3 class="ai-block__title">Встановлення за дві хвилини</h3>
 					<p class="ai-text">
-						Три кроки: створити роль лише для читання, запустити сервер, прописати його в конфіг клієнта.
+						Чотири кроки: поставити пакет, створити роль лише для читання, запустити сервер, прописати його в конфіг клієнта.
 						Пароль ролі — єдине, що потрібно від бази.
 					</p>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>1. Роль БД</strong> — скрипт створює <code>mcp_ro</code> без <code>SUPERUSER</code> і з <code>default_transaction_read_only=on</code>:</p>
-					<pre class="ai-pre">psql -U postgres -d appdb -f db/roles/01_create_mcp_ro.sql
-psql -U postgres -d appdb -f db/roles/02_check_mcp_ro.sql   # чекаємо 6 x OK</pre>
+					<p class="ai-text" style="margin-top: 14px;"><strong>1. Пакет</strong> — <a href="https://www.npmjs.com/package/@aliyrd/pg-mcp" class="ai-link" target="_blank" rel="noopener">npmjs.com/package/@aliyrd/pg-mcp</a>. Ставимо глобально, щоб з’явилася команда <code>pg-mcp</code>:</p>
+					<pre class="ai-pre">npm install -g @aliyrd/pg-mcp</pre>
+					<p class="ai-note" style="margin-top: 8px;">Без встановлення: <code>npx -y @aliyrd/pg-mcp --help</code> покаже ті самі ключі.</p>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>2. Запуск</strong> — через <code>npx</code>, без глобального встановлення:</p>
-					<pre class="ai-pre">npx -y @aliyrd/pg-mcp --url postgres://mcp_ro:ПАРОЛЬ@localhost:5432/appdb</pre>
+					<p class="ai-text" style="margin-top: 14px;"><strong>2. Роль БД</strong> — SQL-скрипти лежать усередині пакета. Роль <code>mcp_ro</code> створюється без <code>SUPERUSER</code> і з <code>default_transaction_read_only=on</code>:</p>
+					<pre class="ai-pre">psql -U postgres -d appdb -f "$(npm root -g)/@aliyrd/pg-mcp/db/roles/01_create_mcp_ro.sql"
+psql -U postgres -d appdb -f "$(npm root -g)/@aliyrd/pg-mcp/db/roles/02_check_mcp_ro.sql"   # чекаємо 6 x OK
+psql -U postgres -d appdb -c "\password mcp_ro"                                              # задати пароль ролі</pre>
 
-					<p class="ai-text" style="margin-top: 14px;"><strong>3. Конфіг клієнта</strong> — Claude Desktop (<code>%APPDATA%\Claude\claude_desktop_config.json</code>), Cursor (<code>~/.cursor/mcp.json</code>) або opencode:</p>
+					<p class="ai-text" style="margin-top: 14px;"><strong>3. Запуск</strong> — сервер працює через stdio, поки його тримає клієнт; перевірити вручну:</p>
+					<pre class="ai-pre">pg-mcp --url postgres://mcp_ro:ПАРОЛЬ@localhost:5432/appdb</pre>
+
+					<p class="ai-text" style="margin-top: 14px;"><strong>4. Конфіг клієнта</strong> — Claude Desktop (<code>%APPDATA%\Claude\claude_desktop_config.json</code>), Cursor (<code>~/.cursor/mcp.json</code>) або opencode:</p>
 					<pre class="ai-pre">{
   "mcpServers": {
     "pg-mcp": {
