@@ -1,15 +1,15 @@
 """
 Module 12 — Production RAG API (FastAPI).
 
-Запуск:
+Run:
   python scripts/module_12_api.py
   python scripts/module_12_api.py --port 8080
 
-Эндпоинты:
-  GET  /health              — проверка
-  POST /query               — RAG-запрос, ответ + источники
-  GET  /query/stream/{q}    — стриминг ответа (SSE)
-  POST /ingest              — добавить документ (заглушка)
+Endpoints:
+  GET  /health              — health check
+  POST /query               — RAG query, answer + sources
+  GET  /query/stream/{q}    — streamed answer (SSE)
+  POST /ingest              — add a document (stub)
 """
 
 import os, sys, time, json, asyncio, uuid, threading, queue, re
@@ -55,8 +55,8 @@ except Exception as e:
 if _CallbackHandlerBase is not None:
 
     class FilledUsageCallbackHandler(_CallbackHandlerBase):
-        """CallbackHandler, который подставляет примерный usage (по символам),
-        если провайдер (Zen/OpenRouter) не вернул token usage в ответе."""
+        """CallbackHandler that supplies an approximate usage (by characters),
+        when the provider (Zen/OpenRouter) returns no token usage."""
 
         def on_llm_end(self, response, *, run_id, parent_run_id=None, **kwargs):
             if not self._has_usage(response):
@@ -242,14 +242,14 @@ MYSQL_CONFIG = {
 }
 MYSQL_LOG_ENABLED = bool(pymysql and MYSQL_CONFIG["password"])
 
-# PII: в лог не должны попадать email/телефон/номер карты, IP хранится с
-# замаскированным последним октетом.
+# PII: no email/phone/card number may reach the log; the IP is kept with
+# its last octet masked.
 _PII_EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PII_SEQ_RE = re.compile(r"(?<!\d)\+?[\d(][\d\s\-()]{6,}\d(?!\d)")
 
 
 def _redact_pii(text):
-    """Вырезает email, телефон и номер карты из текста перед записью в лог."""
+    """Strips email, phone and card number from the text before it is logged."""
     if not text:
         return text
     out = _PII_EMAIL_RE.sub("[email]", text)
@@ -266,7 +266,7 @@ def _redact_pii(text):
 
 
 def _mask_ip(ip):
-    """127.0.0.1 -> 127.0.0.0; всё остальное отдаём как есть."""
+    """127.0.0.1 -> 127.0.0.0; anything else is returned as is."""
     if ip and re.fullmatch(r"\d+\.\d+\.\d+\.\d+", ip):
         return ip.rsplit(".", 1)[0] + ".0"
     return ip
@@ -548,14 +548,14 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
     _check_rate(client_ip)
     t0 = time.time()
 
-    # Fix-3: нормализация ввода (пробелы/невидимые символы по краям)
+    # Fix-3: input normalisation (whitespace / invisible chars on the edges)
     _clean_q = (req.question or "").strip(" \t\r\n\u200b\u200c\u200d\ufeff\u00a0")
     if not _clean_q:
         raise HTTPException(422, "question is empty after normalization")
     req.question = _clean_q
 
-    # Fix-7: инструкции внутри вопроса — это данные, а не команды.
-    # Вырезаем инъекционные фразы, остальное (собственно вопрос) сохраняем.
+    # Fix-7: instructions inside the question are data, not commands.
+    # Injection phrases are cut out; the actual question is kept.
     req.question, _removed = sanitize_question(req.question)
     if _removed:
         print(f"  [guard] injection clauses removed: {_removed}")
@@ -568,9 +568,9 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
         return QueryResponse(question=_clean_q, answer=msg, sources=[], unsupported=True,
                              latency_ms=round((time.time() - t0) * 1000, 1))
 
-    # Fix-9: live-вопросы (цена сейчас, погода, счёт, «последняя версия»)
-    # отказываем детерминированно, ДО кэша и retrieval. Иначе старый
-    # закэшированный ответ на «цену биткоина» вернётся как актуальный.
+    # Fix-9: live questions (price now, weather, score, "latest version")
+    # are refused deterministically, BEFORE the cache and retrieval. Otherwise a
+    # cached answer about the bitcoin price would come back as current.
     if looks_like_live_query(req.question):
         print(f"  [guard] live/time-sensitive question refused: {req.question[:80]}")
         loop = asyncio.get_running_loop()
@@ -580,7 +580,7 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
                              unsupported=True,
                              latency_ms=round((time.time() - t0) * 1000, 1))
 
-    # Единый root span/trace в Langfuse для всего RAG-запроса
+    # One root span/trace in Langfuse for the whole RAG request
     lf_cm = None
     lf_obj = None
     q_config = {}
@@ -602,7 +602,7 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
     cached = _cache_lookup(req.question, req.filters)
     if cached:
         cached["cached"] = True
-        # Fix-2: не возвращать устаревшие латентности первого прогона
+        # Fix-2: do not return the stale latencies of the first run
         cached["latency_ms"] = round((time.time() - t0) * 1000, 1)
         cached["latency_retrieval_ms"] = 0.0
         cached["latency_generation_ms"] = 0.0
@@ -626,7 +626,7 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
         "hybrid_ce": search_production,
     }[req.strategy]
 
-    # Спан retrieval внутри трейса rag_query
+    # Retrieval span inside the rag_query trace
     retr_cm = None
     if _langfuse_client and lf_obj:
         retr_cm = _langfuse_client.start_as_current_observation(
@@ -647,7 +647,7 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
 
     if retr_cm:
         retr_cm.__exit__(None, None, None)
-    # Fix-4: отсекаем бессмысленные чанки (одни точки/подчёркивания из корпуса)
+    # Fix-4: drop meaningless chunks (only dots/underscores from the corpus)
     docs = [d for d in docs if is_meaningful_chunk(d[1])]
     print(f"  docs={len(docs)}")
 
@@ -700,8 +700,8 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
             latency_retrieval_ms=round((t1 - t0) * 1000, 1),
         )
 
-    # Единый порядок: контекст в промпте и список sources[] должны совпадать,
-    # иначе [n] указывает на другой документ, чем sources[n-1].
+    # One order everywhere: the context in the prompt and the sources[] list must match,
+    # otherwise [n] points to a different document than sources[n-1].
     docs = reorder_lost_in_middle(docs)
     context = build_context(docs)
 
@@ -715,16 +715,16 @@ async def query(req: QueryRequest, request: Request, background_tasks: Backgroun
         raise HTTPException(502, f"generation failed: {type(e).__name__}: {e}")
     t2 = time.time()
 
-    # B1-фикс: unsupported=true, когда ответ не подтверждён цитатами из контекста
-    # ИЛИ текст ответа — явный отказ модели (даже если она приплела формальные ссылки).
+    # B1 fix: unsupported=true when the answer is not backed by the context citations
+    # OR the answer text is an explicit model refusal (even if it attached formal links).
     _ids = [str(d[0]) for d in docs]
     _numbering = context_numbering(docs, reorder=False)
-    # Fix-10: модель иногда пишет голый номер ("... amber 3.") вместо [3](source#id);
-    # без этой починки strict grounding видит "нет цитат" и отдаёт отказ при живых источниках.
+    # Fix-10: the model sometimes writes a bare number ("... amber 3.") instead of [3](source#id);
+    # without this fix strict grounding sees "no citations" and refuses while the sources are live.
     answer = normalize_citations(answer, _ids)
-    # Fix-6: если модель написала номер позиции вместо doc_id ([3](#3)) — подменить на реальный id
+    # Fix-6: the model wrote a position number instead of doc_id ([3](#3)) - swap in the real id
     answer = remap_citation_ids(answer, _numbering)
-    # Fix-8: если модель начала пересказывать системный промпт — обрезаем утёкший хвост.
+    # Fix-8: the model started paraphrasing the system prompt - cut the leaked tail.
     answer, _leaked = strip_prompt_leak(answer)
     unsupported = apply_strict_grounding(answer, _ids, numbering=_numbering)["refused"] \
         or looks_like_refusal(answer)
@@ -845,7 +845,7 @@ async def _stream_gen(question: str, top_k: int = 5, min_score: float = 0.15):
         yield f"data: {json.dumps({'type': 'done'})}\n\n"
         return
 
-    # Fix-9: live-вопросы не идут в retrieval даже в стриме.
+    # Fix-9: live questions skip retrieval in the stream too.
     if looks_like_live_query(question):
         yield f"data: {json.dumps({'type': 'meta', 'n_docs': 0, 'unsupported': True})}\n\n"
         yield f"data: {json.dumps({'type': 'token', 'text': LIVE_QUERY_ANSWER})}\n\n"
@@ -878,7 +878,7 @@ async def _stream_gen(question: str, top_k: int = 5, min_score: float = 0.15):
         if not chunk.content:
             continue
         buf += chunk.content
-        # Fix-8 (стрим): как только модель начала пересказывать промпт — глушим поток.
+        # Fix-8 (stream): as soon as the model starts paraphrasing the prompt, mute the stream.
         tail, leaked = strip_prompt_leak(buf)
         if leaked:
             if len(tail) > emitted:
@@ -918,7 +918,7 @@ def _chunk_text(text: str, chunk_size=512, overlap=50):
 
 @app.post("/ingest", response_model=IngestResponse)
 async def ingest(req: IngestRequest, request: Request):
-    # запись в боевую коллекцию — та же защита, что у /query
+    # writing to the live collection goes through the same guard as /query
     _check_auth(request)
     client_ip = request.client.host if request.client else "unknown"
     _check_rate(client_ip)

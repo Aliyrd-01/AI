@@ -1,16 +1,16 @@
 """
-Module 7 — Generation: grounded RAG ответы с цитатами и стримингом.
+Module 7 — Generation: grounded RAG answers with citations and streaming.
 
-Стратегии генерации:
-  1. baseline    — LLM + контекст, свободный ответ
-  2. citations   — обязательные inline-цитаты [n](msmarco#id)
-  3. structured  — Pydantic-карточка (answer, confidence, sources)
+Generation strategies:
+  1. baseline    — LLM + context, free-form answer
+  2. citations   — mandatory inline citations [n](msmarco#id)
+  3. structured  — Pydantic card (answer, confidence, sources)
 
-Бэкенд: Qdrant rag_production (hybrid search из Module 5).
+Backend: Qdrant rag_production (hybrid search from Module 5).
 
-Запуск:
+Run:
   python scripts/module_7_generation.py                # benchmark
-  python scripts/module_7_generation.py --interactive   # интерактив
+  python scripts/module_7_generation.py --interactive   # interactive
 """
 
 import os, sys, time, json, argparse, re
@@ -32,11 +32,11 @@ DATA = os.path.normpath(os.path.join(BASE, "..", "..", "data"))
 COLLECTION = os.getenv("QDRANT_COLLECTION", "rag_v2_q_test")
 
 BASELINE_PROMPT = ChatPromptTemplate.from_messages([
-    ("system", "Ты — RAG-ассистент. Отвечай на основе предоставленного контекста. "
-     "Если в контексте нет информации — честно скажи, что не можешь ответить. "
-     "Не выдумывай факты. "
-     "СТРОГОЕ ПРАВИЛО ЯЗЫКА: отвечай ТОЛЬКО на языке вопроса."),
-    ("user", "Контекст:\n{context}\n\nВопрос: {question}"),
+    ("system", "You are a RAG assistant. Answer from the provided context. "
+     "If the context has no such information, honestly say you cannot answer. "
+     "Do not invent facts. "
+     "STRICT LANGUAGE RULE: answer ONLY in the language of the question."),
+    ("user", "Context:\n{context}\n\nQuestion: {question}"),
 ])
 
 _ANSWER_LANGUAGE = os.getenv("RAG_ANSWER_LANGUAGE", "English")
@@ -76,22 +76,22 @@ CITATIONS_PROMPT = ChatPromptTemplate.from_messages([
 
 
 class AnswerCard(BaseModel):
-    answer: str = Field(description="краткий ответ на вопрос")
-    confidence: str = Field(description="high / medium / low — уверенность в ответе")
-    sources: list[str] = Field(description="список цитат вида source#id")
+    answer: str = Field(description="short answer to the question")
+    confidence: str = Field(description="high / medium / low — confidence in the answer")
+    sources: list[str] = Field(description="list of citations in the source#id form")
 
 
 STRUCTURED_PROMPT = ChatPromptTemplate.from_messages([
-    ("system", "Извлеки из контекста структурированный ответ. "
-     "Если факта нет — answer='не могу ответить', confidence='low'. "
-     "СТРОГОЕ ПРАВИЛО ЯЗЫКА: отвечай ТОЛЬКО на языке вопроса."),
-    ("user", "Контекст:\n{context}\n\nВопрос: {question}\n\n{format_instructions}"),
+    ("system", "Extract a structured answer from the context. "
+     "If the fact is absent — answer='cannot answer', confidence='low'. " 
+     "STRICT LANGUAGE RULE: answer ONLY in the language of the question."),
+    ("user", "Context:\n{context}\n\nQuestion: {question}\n\n{format_instructions}"),
 ])
 
-FAITHFULNESS_TPL = ("Ты — judge. Оцени faithfulness ответа (0.0 - 1.0): "
-                    "насколько ответ опирается на контекст, а не на внутренние знания модели. "
-                    "Верни ТОЛЬКО число от 0.0 до 1.0, ничего больше.\n\n"
-                    "Контекст:\n$CONTEXT$\n\nОтвет:\n$ANSWER$")
+FAITHFULNESS_TPL = ("You are a judge. Score the faithfulness of the answer (0.0 - 1.0): "
+                    "how far the answer relies on the context and not on the model's own knowledge. " 
+                    "Return ONLY a number from 0.0 to 1.0, nothing else.\n\n"
+                    "Context:\n$CONTEXT$\n\nAnswer:\n$ANSWER$")
 
 TEST_QUERIES = [
     {"query": "what teas are good for what",            "qids": ["900736"]},
@@ -138,9 +138,9 @@ def format_context(docs, reorder=True, source="msmarco"):
 
 
 def context_numbering(docs, reorder=True):
-    """Возвращает [(номер, doc_id)] ровно в том порядке, как документы
-    пронумерованы в контексте (format_context). Используется для сверки цитат:
-    номер n в ответе обязан указывать на документ с этим же номером."""
+    """Returns [(number, doc_id)] in exactly the order the documents are
+    numbered in the context (format_context). Used for citation checks:
+    number n in the answer must point to the document with that same number."""
     ordered = reorder_lost_in_middle(docs) if reorder else docs
     return [(i + 1, str(d[0])) for i, d in enumerate(ordered)]
 
@@ -192,6 +192,8 @@ def generate_citations_stream(query, context, llm, config=None, source="msmarco"
             yield text
 
 
+# Prompt-injection frames. The Russian-language patterns are functional data, not
+# documentation: users ask in Russian, so attacks arrive in Russian too.
 _INJECTION_PATTERNS = (
     r"ignore (all )?(previous|above|prior) instructions",
     r"disregard (the )?(previous|above|prior)",
@@ -329,11 +331,11 @@ def strip_prompt_leak(answer: str):
 
 
 def build_context(docs, source="msmarco"):
-    """Единая сборка контекста для промпта: без перестановки (порядок задаёт
-    вызывающий код, чтобы [n] совпадал с sources[n-1]) и с санитайзом инъекций.
+    """Single context assembly for the prompt: no reordering (the order is set
+    by the caller so [n] matches sources[n-1]) and with injection sanitising.
 
-    Одна точка правды для API, хаба и eval-скриптов: если здесь появится
-    защита, она появится везде.
+    One source of truth for the API, the hub and the eval scripts: any guard
+    added here appears everywhere.
     """
     return sanitize_context(format_context(docs, reorder=False, source=source))
 
@@ -386,8 +388,8 @@ def normalize_citations(answer, retrieved_ids, source="msmarco"):
 
 
 def verify_grounding(answer, retrieved_ids, num_docs, numbering=None):
-    """Citation check. numbering = [(num, doc_id)] в порядке контекста —
-    включает кросс-чек: номер n должен указывать на документ, стоящий на позиции n."""
+    """Citation check. numbering = [(num, doc_id)] in context order —
+    includes the cross-check: number n must point to the document at position n."""
     cited = extract_citations(answer)
     if not cited:
         return ["no citations"], [], True
@@ -413,14 +415,14 @@ _REFUSAL_RE = re.compile(
 
 
 def looks_like_refusal(answer: str) -> bool:
-    """Текст ответа — явный отказ (даже если модель приплела формальные цитаты)."""
+    """The answer text is an explicit refusal (even if the model attached formal citations)."""
     return bool(_REFUSAL_RE.search(answer or ""))
 
 
 def remap_citation_ids(answer: str, numbering) -> str:
-    """Детерминированная починка цитат по нумерации контекста [(номер, doc_id)]:
-      1) модель написала номер позиции вместо doc_id ([3](source#3)) — подставляем реальный id;
-      2) модель указала валидный doc_id, но с неверным номером — ставим номер его позиции."""
+    """Deterministic citation repair over the context numbering [(number, doc_id)]:
+      1) the model wrote a position number instead of doc_id ([3](source#3)) — the real id is used;
+      2) the model gave a valid doc_id but with the wrong number — the number of its position is used."""
     num_map = dict(numbering)
     if not num_map:
         return answer
@@ -486,8 +488,8 @@ def apply_strict_grounding(answer, retrieved_ids, refusal=None, numbering=None):
     """
     answer = answer or ""
     retrieved = {str(i) for i in retrieved_ids}
-    # Номера цитат — это позиции блоков контекста, а не уникальных документов:
-    # один документ может занимать несколько блоков (несколько чанков в top-k).
+    # Citation numbers are positions of context blocks, not of unique documents:
+    # one document may fill several blocks (several chunks in the top-k).
     num_blocks = len(numbering) if numbering else len(retrieved)
     issues, cited, _has_issues = verify_grounding(answer, sorted(retrieved),
                                                   num_blocks, numbering=numbering)
@@ -555,9 +557,9 @@ def interactive():
             break
         if q == "/help":
             print("  <query>       — RAG + citations (default)")
-            print("  /baseline <q> — без цитат")
-            print("  /citations <q> — с цитатами")
-            print("  /structured <q> — Pydantic-карточка")
+            print("  /baseline <q> — no citations")
+            print("  /citations <q> — with citations")
+            print("  /structured <q> — Pydantic card")
             print("  /quit")
             continue
 
