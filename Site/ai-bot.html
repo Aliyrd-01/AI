@@ -23,7 +23,7 @@
 	<link rel="stylesheet" href="assets/css/site-nav.css?v=3">
 
 	<!-- AI section CSS -->
-	<link rel="stylesheet" href="assets/css/ai-page.css?v=6">
+	<link rel="stylesheet" href="assets/css/ai-page.css?v=7">
 
 	<!-- Mermaid (diagrams) -->
 	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
@@ -134,6 +134,31 @@
 			</div>
 
 			<div class="ai-block">
+				<h3 class="ai-block__title">Как это работает</h3>
+				<div class="ai-mermaid ai-mermaid--wide">
+					<pre class="mermaid">
+flowchart LR
+  T([Telegram]) --> B["Бот: python -m bot"]
+  B -->|"POST /query"| A["RAG API: FastAPI"]
+  A --> Q[("Qdrant: индекс MSMARCO")]
+  A --> L["LLM: ответ с цитатами"]
+  A -->|"ответ и источники"| B
+  B --> T
+					</pre>
+				</div>
+				<div class="ai-mermaid ai-mermaid--narrow">
+					<pre class="mermaid">
+flowchart TB
+  T([Telegram]) --> B["Бот: python -m bot"]
+  B -->|"POST /query"| A["RAG API: FastAPI"]
+  A --> Q[("Qdrant: индекс MSMARCO")]
+  A --> L["LLM: ответ с цитатами"]
+					</pre>
+				</div>
+				<p class="ai-note" style="margin-top: 10px;">Своей базы у бота нет: он отправляет вопрос в RAG API и получает обратно готовый ответ и до трёх источников. Корпус и модели живут в RAG-сервисе, поэтому бот остаётся тонким клиентом.</p>
+			</div>
+
+			<div class="ai-block">
 				<h3 class="ai-block__title">Что умеет</h3>
 				<ul class="ai-list">
 					<li><strong>Команды.</strong> /start, /help, /stats, /health</li>
@@ -150,6 +175,20 @@
 				<p class="ai-text" style="margin-top: 14px;">Это пример Telegram-бота на RAG API, а не единственный сценарий. Так же собирается бот под вашу задачу: поддержка по вашей документации, ответы по прайсам и наличию, внутренняя база знаний для сотрудников. Меняются база знаний, тексты и лимиты — механика остаётся.</p>
 			</div>
 
+			<div class="ai-block">
+				<h3 class="ai-block__title">Запуск</h3>
+				<p class="ai-text">Нужен Python 3.10+ и запущенный RAG API на порту 8000. Бот сам API не поднимает — на Windows это делает <code>Run.cmd</code>.</p>
+				<ol class="ai-steps" style="margin-top: 12px;">
+					<li><strong>Настройки.</strong> Скопировать <code>.env.example</code> в <code>.env</code> и вписать <code>TELEGRAM_BOT_TOKEN</code> и <code>RAG_API_URL</code>.</li>
+					<li><strong>Windows.</strong> Двойной клик по <code>projects\telegram-bot\Run.cmd</code>: поднимает RAG API и бота, ждёт порт 8000 до 3 минут.</li>
+					<li><strong>Вручную.</strong> Из папки <code>projects/telegram-bot</code> выполнить <code>python -m bot</code>.</li>
+				</ol>
+				<pre class="ai-pre"># из корня репозитория — папки, где лежат Site и projects
+cd projects/telegram-bot
+Copy-Item .env.example .env      # затем вписать токен и адрес RAG API
+python -m bot</pre>
+				<p class="ai-note" style="margin-top: 8px;">Команды нужно выполнять из корня репозитория. Из другой папки путь не найдётся — это самая частая ошибка.</p>
+			</div>
 
 			</section>
 		</div>

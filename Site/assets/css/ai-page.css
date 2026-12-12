@@ -1397,6 +1397,13 @@ a.ai-chip:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 
 .ai-mermaid svg { max-width: 100%; height: auto; }
 
+.ai-mermaid--narrow { display: none; }
+
+@media (max-width: 760px) {
+  .ai-mermaid--wide { display: none; }
+  .ai-mermaid--narrow { display: block; }
+}
+
 .ai-mermaid--fallback { color: var(--ai-muted); font-size: 0.82rem; }
 
 /* ---------- Workflow graph (real n8n nodes) ---------- */
