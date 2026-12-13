@@ -406,21 +406,22 @@ $env:PG_WRITE_TEST="1"; npm test  # plus the write path, PowerShell</pre>
 
 				<div class="ai-block">
 					<h3 class="ai-block__title">FAQ</h3>
-					<p class="ai-text"><strong>Do I need to write code to connect it?</strong><br>
-						No. You need a connection string and the client config from the install section. Code is only
-						needed for custom tools against a specific schema.</p>
-					<p class="ai-text"><strong>Can I enable writes?</strong><br>
-						Yes, with <code>--allow-write</code> and a dedicated PostgreSQL role on the tables you choose.
-						Writes are off by default — that is a deliberate product decision.</p>
-					<p class="ai-text"><strong>How is it different from the official server?</strong><br>
-						The official implementation is a reference, not a product: it has no hard read-only, no audit,
-						no row cap and no role. This one has all of them, plus two transports in one package.</p>
-					<p class="ai-text"><strong>Does it work with n8n?</strong><br>
-						Yes, through the MCP Client node: the <code>POST /mcp</code> address and an <code>Authorization</code>
-						header. That is how it is used in the Lead Qualification workflow.</p>
-					<p class="ai-text"><strong>What about the license?</strong><br>
-						MIT: use it in commercial projects, fork it, change it. Vulnerabilities go through a private
-						security advisory, not a public issue.</p>
+					<details class="ai-acc">
+						<summary>Do I need to write code to connect it?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">No. You need a connection string and the client config from the install section. Code is only needed for custom tools against a specific schema.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>Can I enable writes?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Yes, with <code>--allow-write</code> and a dedicated PostgreSQL role on the tables you choose. Writes are off by default — that is a deliberate product decision.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>How is it different from the official server?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">The official implementation is a reference, not a product: it has no hard read-only, no audit, no row cap and no role. This one has all of them, plus two transports in one package.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>Does it work with n8n?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Yes, through the MCP Client node: the <code>POST /mcp</code> address and an <code>Authorization</code> header. That is how it is used in the Lead Qualification workflow.</p></div>
+					</details>
 				</div>
 
 				<div class="ai-block">

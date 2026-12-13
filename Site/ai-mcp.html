@@ -405,21 +405,22 @@ $env:PG_WRITE_TEST="1"; npm test  # плюс путь записи, PowerShell</
 
 				<div class="ai-block">
 					<h3 class="ai-block__title">Частые вопросы</h3>
-					<p class="ai-text"><strong>Нужно ли писать код, чтобы подключить?</strong><br>
-						Нет. Нужны строка подключения и конфиг клиента из раздела «Установка». Код пишется только если
-						нужны свои инструменты под конкретную схему.</p>
-					<p class="ai-text"><strong>Можно ли включить запись?</strong><br>
-						Да, флагом <code>--allow-write</code> и отдельной ролью в PostgreSQL на нужные таблицы. По умолчанию
-						запись выключена — это осознанный дефолт продукта.</p>
-					<p class="ai-text"><strong>Чем это отличается от официального сервера?</strong><br>
-						Официальная реализация — референс, а не продукт: в ней нет жёсткого read-only, аудита, потолка строк
-						и роли. Здесь всё это есть, плюс два транспорта в одном пакете.</p>
-					<p class="ai-text"><strong>Работает ли с n8n?</strong><br>
-						Да, через ноду MCP Client: адрес <code>POST /mcp</code> и заголовок <code>Authorization</code>.
-						Так сервер и используется в воркфлоу Lead Qualification.</p>
-					<p class="ai-text"><strong>Что с лицензией?</strong><br>
-						MIT: можно использовать в коммерческих проектах, форкать и менять. Уязвимости — через private
-						security advisory, а не публичным issue.</p>
+					<details class="ai-acc">
+						<summary>Нужно ли писать код, чтобы подключить?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Нет. Нужны строка подключения и конфиг клиента из раздела «Установка». Код пишется только если нужны свои инструменты под конкретную схему.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>Можно ли включить запись?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Да, флагом <code>--allow-write</code> и отдельной ролью в PostgreSQL на нужные таблицы. По умолчанию запись выключена — это осознанный дефолт продукта.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>Чем это отличается от официального сервера?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Официальная реализация — референс, а не продукт: в ней нет жёсткого read-only, аудита, потолка строк и роли. Здесь всё это есть, плюс два транспорта в одном пакете.</p></div>
+					</details>
+					<details class="ai-acc">
+						<summary>Работает ли с n8n?</summary>
+						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Да, через ноду MCP Client: адрес <code>POST /mcp</code> и заголовок <code>Authorization</code>. Так сервер и используется в воркфлоу Lead Qualification.</p></div>
+					</details>
 				</div>
 
 				<div class="ai-block">
