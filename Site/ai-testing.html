@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-	<title>Тестирование RAG и Agents — AI · Александр Сиротенко</title>
+	<title>Тестирование AI-систем — AI · Александр Сиротенко</title>
 
 	<!-- Meta -->
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Измеряем качество RAG-систем и агентов: метрики, баз-линия, отчёт с приоритетами. Подключается до внедрения, после доработок и на каждом релизе.">
+	<meta name="description" content="Проверяем качество AI-систем целиком: RAG, агенты, интеграции и промпты. Метрики, базовая линия, отчёт с приоритетами. До внедрения, после доработок и на каждом релизе.">
 	<link rel="shortcut icon" href="favicon.ico">
 
 	<!-- Google Fonts -->
@@ -88,8 +88,8 @@
 			<header class="ai-hero ai-hero--compact">
 				<div class="ai-hero__inner">
 					<div class="ai-hero__eyebrow"><span class="ai-hero__dot"></span>AI · Информационные разделы</div>
-					<h1 class="ai-hero__title">Тестирование RAG и Agents</h1>
-					<p class="ai-hero__lead">Измеряем качество RAG-систем и агентов: метрики, баз-линия, отчёт с приоритетами. Подключается до внедрения, после доработок и на каждом релизе.</p>
+					<h1 class="ai-hero__title">Тестирование AI-систем</h1>
+					<p class="ai-hero__lead">Проверяем не только RAG: качество AI-приложения целиком — поиск и генерация, агенты и вызовы инструментов, интеграции, промпты, устойчивость, стоимость и латентность. Метрики, базовая линия и отчёт с приоритетами — до внедрения, после доработок и на каждом релизе.</p>
 				</div>
 			</header>
 
@@ -111,14 +111,14 @@
 				<div class="ai-chips" style="margin-bottom: 20px;">
 					<span class="ai-status ai-status--live">методика и результаты замеров</span>
 					<span class="ai-chip">LLM-судья</span>
-					<span class="ai-chip">Hit@K · MRR · NDCG</span>
+					<span class="ai-chip">RAG · агенты · приложения</span>
 					<span class="ai-chip">CI quality gate</span>
 				</div>
 
 				<div class="ai-block" style="margin-top: 0;">
 					<div class="ai-panel">
 						<h3 class="ai-block__title" style="margin-top: 0;">Что вы получаете</h3>
-						<p class="ai-text">1) Набор тестов на ваши данные: вопросы с эталонными ответами или сценарии для агентов. 2) Метрики качества с прозрачной методикой: retrieval (Hit@K, MRR, NDCG), генерация (faithfulness, answer relevancy, валидность цитат), агенты (правильность вызовов инструментов, завершение задачи, лимиты шагов). 3) Зафиксированную баз-линию — чтобы любая деградация после правок была видна сразу. 4) Отчёт: где падает, почему, что чинить в первую очередь.</p>
+						<p class="ai-text">1) Набор тестов на ваши данные — для RAG, агентов или приложения целиком: вопросы с эталонными ответами или сценарии. 2) Метрики качества с прозрачной методикой: retrieval (Hit@K, MRR, NDCG), генерация (faithfulness, answer relevancy, валидность цитат), агенты (правильность вызовов инструментов, завершение задачи, лимиты шагов). 3) Зафиксированную баз-линию — чтобы любая деградация после правок была видна сразу. 4) Отчёт: где падает, почему, что чинить в первую очередь.</p>
 						<div class="ai-callout ai-callout--info" style="margin-top: 14px;">
 							<div class="ai-callout__icon">🧪</div>
 							<div>
@@ -138,6 +138,14 @@
 						<div class="ai-card">
 							<div class="ai-card__title">AI-агенты</div>
 							<p class="ai-card__text">Правильность выбора и аргументов инструментов, завершение задачи на сценариях, устойчивость к битым входам, лимиты шагов и петель, стоимость и латентность на задачу, поведение при отказе инструмента.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">AI-приложения целиком</div>
+							<p class="ai-card__text">Интеграции и доступы (API, MCP, БД), обработка ошибок и деградация внешних сервисов, PII и утечки в ответы и трейсы, лимиты и таймауты, стоимость и латентность на задачу.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Промпты и модели</div>
+							<p class="ai-card__text">Регресс промптов и системных инструкций, сравнение моделей на вашем наборе, стабильность ответов при temperature &gt; 0, поведение на неоднозначных и враждебных входах (prompt injection).</p>
 						</div>
 					</div>
 				</div>
@@ -165,26 +173,8 @@
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Форматы работы</h3>
-					<div class="ai-grid ai-grid--3">
-						<div class="ai-card ai-card--hover">
-							<div class="ai-card__title">Оценка до внедрения</div>
-							<p class="ai-card__text">Разовый прогон по методике: баз-линия и отчёт с приоритетами. Около недели.</p>
-						</div>
-						<div class="ai-card ai-card--hover">
-							<div class="ai-card__title">Регресс после доработок</div>
-							<p class="ai-card__text">Тот же набор после правок: дельта к баз-линии и список сломанного. Один день.</p>
-						</div>
-						<div class="ai-card ai-card--hover">
-							<div class="ai-card__title">Quality gate в CI</div>
-							<p class="ai-card__text">Автопрогон на каждый релиз: падение метрик блокирует merge. Настройка 2–3 дня.</p>
-						</div>
-					</div>
-				</div>
-
-				<div class="ai-block">
-					<h3 class="ai-block__title">Наши собственные измерения</h3>
-					<p class="ai-text">Retrieval-бенчмарки на MS MARCO (Hit@K / MRR / NDCG: dense / sparse / hybrid, HyDE, CrossEncoder-rerank, multi-query), оценка генерации LLM-судьёй (кросс-модельная) и замер честности — refusal rate на OOD-вопросах (страница Benchmarks). Отдельный проект — сравнение 8 LLM на MMLU / TruthfulQA / GSM8K / BBH / HumanEval. Всё открыто и воспроизводится скриптами.</p>
+					<h3 class="ai-block__title">Пример: наш retrieval-прогон</h3>
+					<p class="ai-text">Один из наших прогонов на MS MARCO (Hit@K / MRR / NDCG: dense / sparse / hybrid, HyDE, CrossEncoder-rerank, multi-query), оценка генерации LLM-судьёй и замер честности — refusal rate на OOD-вопросах. Так выглядит отчёт по retrieval; для агентов и приложений структура та же — метрики, примеры падений, приоритеты.</p>
 
 					<h4 class="ai-block__title" style="font-size: 0.86rem;">Пример отчёта</h4>
 					<div class="ai-tablewrap">
@@ -206,27 +196,21 @@
 				</div>
 
 				<div class="ai-block">
-					<h3 class="ai-block__title">Частые вопросы</h3>
-					<details class="ai-acc">
-						<summary>Сколько данных нужно для старта?</summary>
-						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Хватит 30–50 вопросов с эталонными ответами. Собираем вместе: по вашей документации, тикетам и логам реальных запросов.</p></div>
-					</details>
-					<details class="ai-acc">
-						<summary>Нужен ли доступ к прод-данным?</summary>
-						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Нет. Достаточно репрезентативной выборки корпуса и доступа к API тестируемой системы; секреты и PII нам не передаются.</p></div>
-					</details>
-					<details class="ai-acc">
-						<summary>Чем это отличается от «прогнать RAGAS»?</summary>
-						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">RAGAS — только часть пайплайна. Главное — golden-набор на вашем домене, воспроизводимый харнесс и баз-линия, встроенная в CI.</p></div>
-					</details>
-					<details class="ai-acc">
-						<summary>Сколько это занимает?</summary>
-						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">Первая оценка — около недели. Регресс после доработок — день. Quality gate в CI — настройка 2–3 дня.</p></div>
-					</details>
-					<details class="ai-acc">
-						<summary>Насколько объективен судья?</summary>
-						<div class="ai-acc__body"><p class="ai-text" style="margin: 0;">LLM-судья — не та модель, которая отвечает, плюс структурные проверки (цитаты, вызовы инструментов), которые от судьи не зависят.</p></div>
-					</details>
+					<h3 class="ai-block__title">Форматы работы</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card ai-card--hover">
+							<div class="ai-card__title">Оценка до внедрения</div>
+							<p class="ai-card__text">Разовый прогон по методике: баз-линия и отчёт с приоритетами. Около недели.</p>
+						</div>
+						<div class="ai-card ai-card--hover">
+							<div class="ai-card__title">Регресс после доработок</div>
+							<p class="ai-card__text">Тот же набор после правок: дельта к баз-линии и список сломанного. Один день.</p>
+						</div>
+						<div class="ai-card ai-card--hover">
+							<div class="ai-card__title">Quality gate в CI</div>
+							<p class="ai-card__text">Автопрогон на каждый релиз: падение метрик блокирует merge.</p>
+						</div>
+					</div>
 				</div>
 
 			</section>
