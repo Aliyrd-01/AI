@@ -221,8 +221,9 @@
 
 /* 1200px+: eleven items (the Bot tab included) must fit without a hidden scroll. */
 @media (min-width: 1200px) {
-  .ai-subnav { gap: 4px; }
+  .ai-subnav { gap: 4px; justify-content: space-between; }
   .ai-subnav__link { padding: 7px 8px; }
+  .ai-subnav__sep { display: none; }
 }
 
 /* Below 1200px the bar wraps into rows instead of hiding tabs behind a scroll. */

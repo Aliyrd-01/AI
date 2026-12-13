@@ -42,7 +42,6 @@
         ["ai-unified", "🧭 Unified Agent"],
         [null, null],
         ["ai-integrations", "🔌 Интеграции"],
-        ["ai-security", "🔐 Безопасность"],
         ["ai-testing", "🧪 Тестирование"]
       ]
     },
@@ -70,7 +69,6 @@
         ["ai-unified", "🧭 Unified Agent"],
         [null, null],
         ["ai-integrations", "🔌 Integrations"],
-        ["ai-security", "🔐 Security"],
         ["ai-testing", "🧪 Testing"]
       ]
     },
@@ -98,7 +96,6 @@
         ["ai-unified", "🧭 Unified Agent"],
         [null, null],
         ["ai-integrations", "🔌 Інтеграції"],
-        ["ai-security", "🔐 Безпека"],
         ["ai-testing", "🧪 Тестування"]
       ]
     }

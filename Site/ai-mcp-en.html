@@ -23,7 +23,7 @@
 	<link rel="stylesheet" href="assets/css/site-nav.css?v=3">
 
 	<!-- AI section CSS -->
-	<link rel="stylesheet" href="assets/css/ai-page.css?v=6">
+	<link rel="stylesheet" href="assets/css/ai-page.css?v=8">
 
 	<!-- Mermaid (diagrams) -->
 	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
@@ -119,7 +119,6 @@
 				<a href="ai-unified-en.html" class="ai-subnav__link">🧭 Unified Agent</a>
 				<span class="ai-subnav__sep" aria-hidden="true"></span>
 				<a href="ai-integrations-en.html" class="ai-subnav__link">🔌 Integrations</a>
-				<a href="ai-security-en.html" class="ai-subnav__link">🔐 Security</a>
 				<a href="ai-testing-en.html" class="ai-subnav__link">🧪 Testing</a>
 			</nav>
 
@@ -243,6 +242,24 @@ psql -U postgres -d appdb -c "\password mcp_ro"                                 
 							<code>select</code> can reach <code>pg_read_file</code> — any file on the database host — and <code>pg_shadow</code>,
 							the password hashes of every role. That is why the server prints a warning when started as a superuser,
 							and why the <code>mcp_ro</code> role is mandatory.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Secrets and access</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card">
+							<div class="ai-card__title">Secrets only in .env</div>
+							<p class="ai-card__text">Model and database keys are in <code>.gitignore</code>; there are no keys in the public repository; tokens in examples are replaced.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Test database is synthetic</div>
+							<p class="ai-card__text">The CRM is filled with test data; real records are not passed into the public contour.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Access by agreement</div>
+							<p class="ai-card__text">Passwords and keys are not sent in chat: we use a secure channel for access.</p>
 						</div>
 					</div>
 				</div>
@@ -466,6 +483,6 @@ $env:PG_WRITE_TEST="1"; npm test  # plus the write path, PowerShell</pre>
 	</script>
 	<script src="assets/js/ai-demo.js" defer></script>
 	<!-- Shared header: nav + AI subnav (single source of truth) -->
-	<script defer src="assets/js/site-chrome.js?v=2"></script>
+	<script defer src="assets/js/site-chrome.js?v=3"></script>
 </body>
 </html>

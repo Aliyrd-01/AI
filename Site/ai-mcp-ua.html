@@ -23,7 +23,7 @@
 	<link rel="stylesheet" href="assets/css/site-nav.css?v=3">
 
 	<!-- AI section CSS -->
-	<link rel="stylesheet" href="assets/css/ai-page.css?v=6">
+	<link rel="stylesheet" href="assets/css/ai-page.css?v=8">
 
 	<!-- Mermaid (diagrams) -->
 	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
@@ -119,7 +119,6 @@
 				<a href="ai-unified-ua.html" class="ai-subnav__link">🧭 Unified Agent</a>
 				<span class="ai-subnav__sep" aria-hidden="true"></span>
 				<a href="ai-integrations-ua.html" class="ai-subnav__link">🔌 Інтеграції</a>
-				<a href="ai-security-ua.html" class="ai-subnav__link">🔐 Безпека</a>
 				<a href="ai-testing-ua.html" class="ai-subnav__link">🧪 Тестування</a>
 			</nav>
 
@@ -243,6 +242,24 @@ psql -U postgres -d appdb -c "\password mcp_ro"                                 
 							<code>select</code> доступні <code>pg_read_file</code> — будь-який файл на хості БД — і <code>pg_shadow</code> — хеші
 							паролів ролей. Тому сервер під час старту під суперкористувачем друкує попередження, а роль
 							<code>mcp_ro</code> обовʼязкова.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="ai-block">
+					<h3 class="ai-block__title">Секрети й доступи</h3>
+					<div class="ai-grid ai-grid--3">
+						<div class="ai-card">
+							<div class="ai-card__title">Секрети — лише в .env</div>
+							<p class="ai-card__text">Ключі моделей і БД у <code>.gitignore</code>; у публічному репозиторії ключів немає; у прикладах токени замінені.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Тестова база — синтетична</div>
+							<p class="ai-card__text">CRM наповнена тестовими даними; реальні записи в публічний контур не передаються.</p>
+						</div>
+						<div class="ai-card">
+							<div class="ai-card__title">Доступи — за погодженням</div>
+							<p class="ai-card__text">Паролі й ключі не надсилаються в листуванні: для доступів використовуємо захищений канал.</p>
 						</div>
 					</div>
 				</div>
@@ -465,6 +482,6 @@ $env:PG_WRITE_TEST="1"; npm test  # плюс шлях запису, PowerShell</
 	</script>
 	<script src="assets/js/ai-demo.js" defer></script>
 	<!-- Shared header: nav + AI subnav (single source of truth) -->
-	<script defer src="assets/js/site-chrome.js?v=2"></script>
+	<script defer src="assets/js/site-chrome.js?v=3"></script>
 </body>
 </html>
