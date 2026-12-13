@@ -140,8 +140,10 @@
 flowchart LR
   T([Telegram]) --> B["Bot: python -m bot"]
   B -->|"POST /query"| A["RAG API: FastAPI"]
-  A --> Q[("Qdrant: MSMARCO index")]
-  A --> L["LLM: answer with citations"]
+  A -->|"search"| Q[("Qdrant: MSMARCO index")]
+  Q -->|"chunks"| A
+  A -->|"prompt"| L["LLM: answer with citations"]
+  L -->|"answer"| A
   A -->|"answer and sources"| B
   B --> T
 					</pre>
@@ -152,7 +154,9 @@ flowchart TB
   T([Telegram]) --> B["Bot: python -m bot"]
   B -->|"POST /query"| A["RAG API: FastAPI"]
   A --> Q[("Qdrant: MSMARCO index")]
+  Q --> A
   A --> L["LLM: answer with citations"]
+  L --> A
 					</pre>
 				</div>
 				<p class="ai-note" style="margin-top: 10px;">The bot keeps no knowledge base of its own: it sends the question to the RAG API and gets back a finished answer plus up to three sources. The corpus and the models live in the RAG service, so the bot stays a thin client.</p>

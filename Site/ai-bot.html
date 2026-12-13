@@ -140,8 +140,10 @@
 flowchart LR
   T([Telegram]) --> B["Бот: python -m bot"]
   B -->|"POST /query"| A["RAG API: FastAPI"]
-  A --> Q[("Qdrant: индекс MSMARCO")]
-  A --> L["LLM: ответ с цитатами"]
+  A -->|"поиск"| Q[("Qdrant: индекс MSMARCO")]
+  Q -->|"чанки"| A
+  A -->|"промпт"| L["LLM: ответ с цитатами"]
+  L -->|"ответ"| A
   A -->|"ответ и источники"| B
   B --> T
 					</pre>
@@ -152,7 +154,9 @@ flowchart TB
   T([Telegram]) --> B["Бот: python -m bot"]
   B -->|"POST /query"| A["RAG API: FastAPI"]
   A --> Q[("Qdrant: индекс MSMARCO")]
+  Q --> A
   A --> L["LLM: ответ с цитатами"]
+  L --> A
 					</pre>
 				</div>
 				<p class="ai-note" style="margin-top: 10px;">Своей базы у бота нет: он отправляет вопрос в RAG API и получает обратно готовый ответ и до трёх источников. Корпус и модели живут в RAG-сервисе, поэтому бот остаётся тонким клиентом.</p>
