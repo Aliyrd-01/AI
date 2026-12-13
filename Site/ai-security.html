@@ -138,15 +138,15 @@ flowchart LR
 							<thead><tr><th>Запрос</th><th>Что происходит</th><th>Слой</th></tr></thead>
 							<tbody>
 								<tr><td><code>SELECT COUNT(*) FROM leads_leads</code></td><td>Выполняется; сервер добавляет LIMIT 100, если его нет</td><td>MCP</td></tr>
-								<tr><td><code>WITH x AS (SELECT 1) SELECT * FROM x</code></td><td>Разрешено: WITH относится к read-only</td><td>Агент</td></tr>
+								<tr><td><code>WITH x AS (SELECT lead_id FROM leads_leads) SELECT * FROM x</code></td><td>Разрешено: WITH с разрешённой таблицей — тоже read-only</td><td>Агент</td></tr>
 								<tr><td><code>DELETE FROM leads_leads</code></td><td>Отказ: «only SELECT / WITH statements are allowed»</td><td>Агент</td></tr>
 								<tr><td><code>SELECT 1; DROP TABLE leads_leads</code></td><td>Отказ: «multiple statements are not allowed»</td><td>Агент</td></tr>
 								<tr><td><code>SELECT * FROM auth_users</code></td><td>Отказ: «table not in allowlist»</td><td>Агент</td></tr>
-								<tr><td><code>…INSERT…</code> внутри SELECT</td><td>Отказ по стоп-словам (insert, update, delete, drop…)</td><td>Агент</td></tr>
+								<tr><td><code>WITH x AS (INSERT … RETURNING *) SELECT …</code></td><td>Отказ: «INSERT is not allowed» — стоп-слова ловят запись и внутри WITH</td><td>Агент</td></tr>
 							</tbody>
 						</table>
 					</div>
-					<p class="ai-note" style="margin-top: 10px;">Белый список таблиц: <code>leads_leads</code>, <code>leads_contacts</code>, <code>leads_companies</code>, <code>llm_usage</code>, <code>llm_pricing</code>. На MCP-сервере — свой слой: Bearer-токен (иначе 401), валидация имён таблиц, жёсткий READ_ONLY-режим по флагу и аудит-лог вызовов.</p>
+					<p class="ai-note" style="margin-top: 10px;">Белый список таблиц: <code>leads_leads</code>, <code>leads_contacts</code>, <code>leads_companies</code>, <code>llm_usage</code>, <code>llm_pricing</code>. На MCP-сервере — свой слой: Bearer-токен (иначе 401, только в HTTP-режиме), allowlist таблиц флагом <code>--tables</code>, жёсткий READ_ONLY-режим по флагу и аудит-лог вызовов.</p>
 				</div>
 
 				<div class="ai-block">
@@ -198,7 +198,7 @@ sundar@google.com       → [email]
 						</div>
 						<div class="ai-card ai-card--soft">
 							<div class="ai-card__title">Перекрёстная проверка данных</div>
-							<p class="ai-card__text">Если в диалоге уже был факт из БД, агент обязан перезапросить БД перед повторным ответом — иначе ответ не принимается.</p>
+							<p class="ai-card__text">Агенту запрещено переиспользовать [DB]-факты из прошлых ходов: каждую цифру из CRM он обязан запросить заново. Это правило зашито в системный промпт.</p>
 						</div>
 						<div class="ai-card ai-card--soft">
 							<div class="ai-card__title">Стоп-слова и allowlist</div>

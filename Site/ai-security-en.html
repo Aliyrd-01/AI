@@ -138,15 +138,15 @@ flowchart LR
 							<thead><tr><th>Query</th><th>What happens</th><th>Layer</th></tr></thead>
 							<tbody>
 								<tr><td><code>SELECT COUNT(*) FROM leads_leads</code></td><td>Executes; the server adds LIMIT 100 if it is missing</td><td>MCP</td></tr>
-								<tr><td><code>WITH x AS (SELECT 1) SELECT * FROM x</code></td><td>Allowed: WITH is read-only</td><td>Agent</td></tr>
+								<tr><td><code>WITH x AS (SELECT lead_id FROM leads_leads) SELECT * FROM x</code></td><td>Allowed: WITH over an allowed table is still read-only</td><td>Agent</td></tr>
 								<tr><td><code>DELETE FROM leads_leads</code></td><td>Refused: “only SELECT / WITH statements are allowed”</td><td>Agent</td></tr>
 								<tr><td><code>SELECT 1; DROP TABLE leads_leads</code></td><td>Refused: “multiple statements are not allowed”</td><td>Agent</td></tr>
 								<tr><td><code>SELECT * FROM auth_users</code></td><td>Refused: “table not in allowlist”</td><td>Agent</td></tr>
-								<tr><td><code>…INSERT…</code> inside SELECT</td><td>Refused by stop words (insert, update, delete, drop…)</td><td>Agent</td></tr>
+								<tr><td><code>WITH x AS (INSERT … RETURNING *) SELECT …</code></td><td>Refused: “INSERT is not allowed” — the stop words catch writes inside WITH too</td><td>Agent</td></tr>
 							</tbody>
 						</table>
 					</div>
-					<p class="ai-note" style="margin-top: 10px;">Table allowlist: <code>leads_leads</code>, <code>leads_contacts</code>, <code>leads_companies</code>, <code>llm_usage</code>, <code>llm_pricing</code>. On the MCP server there is its own layer: a Bearer token (otherwise 401), table name validation, a hard READ_ONLY mode behind a flag and a call audit log.</p>
+					<p class="ai-note" style="margin-top: 10px;">Table allowlist: <code>leads_leads</code>, <code>leads_contacts</code>, <code>leads_companies</code>, <code>llm_usage</code>, <code>llm_pricing</code>. On the MCP server there is its own layer: a Bearer token (otherwise 401, HTTP mode only), a table allowlist behind the <code>--tables</code> flag, a hard READ_ONLY mode behind a flag and a call audit log.</p>
 				</div>
 
 				<div class="ai-block">
@@ -198,7 +198,7 @@ sundar@google.com       → [email]
 						</div>
 						<div class="ai-card ai-card--soft">
 							<div class="ai-card__title">Cross-checking the data</div>
-							<p class="ai-card__text">If a fact from the database was already in the dialogue, the agent must re-query the database before answering again — otherwise the answer is rejected.</p>
+							<p class="ai-card__text">The agent may not reuse [DB] facts from earlier turns: every CRM figure must be queried again. This is a rule in the system prompt.</p>
 						</div>
 						<div class="ai-card ai-card--soft">
 							<div class="ai-card__title">Stop words and allowlist</div>
