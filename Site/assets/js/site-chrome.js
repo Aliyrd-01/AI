@@ -20,7 +20,7 @@
   var LANG = {
     ru: {
       code: "ru",
-      name: "Александр Сиротенко",
+      name: "QA & AI Lab",
       role: "Lead QA & AI Автоматизация",
       burger: "Открыть меню",
       menu: {
@@ -47,7 +47,7 @@
     },
     en: {
       code: "en",
-      name: "Alexander Syrotenko",
+      name: "QA & AI Lab",
       role: "Lead QA & AI Automation",
       burger: "Toggle menu",
       menu: {
@@ -74,7 +74,7 @@
     },
     uk: {
       code: "uk",
-      name: "Олександр Сиротенко",
+      name: "QA & AI Lab",
       role: "Lead QA & AI Автоматизація",
       burger: "Відкрити меню",
       menu: {
