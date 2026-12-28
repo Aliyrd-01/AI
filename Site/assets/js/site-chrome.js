@@ -176,7 +176,9 @@
     nav.innerHTML =
       '<div class="site-nav__container">' +
         '<a href="' + esc(hrefFor("index", lang)) + '" class="site-nav__brand">' +
-          '<div class="site-nav__badge">QA·AI</div>' +
+          '<div class="site-nav__badge">' +
+            '<img src="assets/images/logo-mark.png" alt="' + esc(cfg.name) + '" width="167" height="128">' +
+          "</div>" +
           "<div>" +
             '<div class="site-nav__name">' + esc(cfg.name) + "</div>" +
             '<div class="site-nav__role">' + esc(cfg.role) + "</div>" +
