@@ -181,8 +181,8 @@ def localized_cases(lang):
 DOCS_DATA = {
     'ru': {
         'html_lang': 'ru',
-        'doc_title': 'Александр Сиротенко — QA Документация & Баг-репорты',
-        'nav_brand_name': 'Александр Сиротенко',
+        'doc_title': 'QA & AI Lab — QA Документация & Баг-репорты',
+        'nav_brand_name': 'QA & AI Lab',
         'nav_brand_role': 'Lead QA & AI Автоматизация',
         'nav_home': 'Главная',
         'nav_portfolio': 'Портфолио',
@@ -474,8 +474,8 @@ DOCS_DATA = {
 # Generate EN and UA mirroring the structure
 DOCS_DATA['en'] = {
     'html_lang': 'en',
-    'doc_title': 'Alexander Syrotenko — QA Documentation & Bug Reports',
-    'nav_brand_name': 'Alexander Syrotenko',
+    'doc_title': 'QA & AI Lab — QA Documentation & Bug Reports',
+    'nav_brand_name': 'QA & AI Lab',
     'nav_brand_role': 'Lead QA & AI Automation',
     'nav_home': 'Home',
     'nav_portfolio': 'Portfolio',
@@ -741,8 +741,8 @@ DOCS_DATA['en'] = {
 # UA Translation
 DOCS_DATA['ua'] = {
     'html_lang': 'uk',
-    'doc_title': 'Олександр Сиротенко — QA Документація & Баг-репорти',
-    'nav_brand_name': 'Олександр Сиротенко',
+    'doc_title': 'QA & AI Lab — QA Документація & Баг-репорти',
+    'nav_brand_name': 'QA & AI Lab',
     'nav_brand_role': 'Lead QA & AI Автоматизація',
     'nav_home': 'Головна',
     'nav_portfolio': 'Портфоліо',

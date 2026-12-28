@@ -396,8 +396,8 @@ def generate_portfolio_html(lang_code):
     
     if lang_code == 'ru':
         html_lang = 'ru'
-        doc_title = 'Александр Сиротенко — Портфолио проектов QA & AI'
-        nav_brand_name = 'Александр Сиротенко'
+        doc_title = 'QA & AI Lab — Портфолио проектов QA & AI'
+        nav_brand_name = 'QA & AI Lab'
         nav_brand_role = 'Lead QA & AI Автоматизация'
         nav_home = 'Главная'
         nav_portfolio = 'Портфолио'
@@ -422,8 +422,8 @@ def generate_portfolio_html(lang_code):
         footer_rights = 'Все права защищены.'
     elif lang_code == 'en':
         html_lang = 'en'
-        doc_title = 'Alexander Syrotenko — Project Portfolio QA & AI'
-        nav_brand_name = 'Alexander Syrotenko'
+        doc_title = 'QA & AI Lab — Project Portfolio QA & AI'
+        nav_brand_name = 'QA & AI Lab'
         nav_brand_role = 'Lead QA & AI Automation'
         nav_home = 'Home'
         nav_portfolio = 'Portfolio'
@@ -448,8 +448,8 @@ def generate_portfolio_html(lang_code):
         footer_rights = 'All rights reserved.'
     else: # ua
         html_lang = 'uk'
-        doc_title = 'Олександр Сиротенко — Портфоліо проєктів QA & AI'
-        nav_brand_name = 'Олександр Сиротенко'
+        doc_title = 'QA & AI Lab — Портфоліо проєктів QA & AI'
+        nav_brand_name = 'QA & AI Lab'
         nav_brand_role = 'Lead QA & AI Автоматизація'
         nav_home = 'Головна'
         nav_portfolio = 'Портфоліо'

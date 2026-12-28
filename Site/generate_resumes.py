@@ -19,8 +19,8 @@ def generate_resume(lang_code):
     # Common assets & localized labels
     if lang_code == 'ru':
         html_lang = 'ru'
-        doc_title = 'Александр Сиротенко — Резюме QA Engineer & AI Automation'
-        nav_brand_name = 'Александр Сиротенко'
+        doc_title = 'QA & AI Lab — Резюме QA Engineer & AI Automation'
+        nav_brand_name = 'QA & AI Lab'
         nav_brand_role = 'QA Engineer • Lead QA'
         nav_home = 'Главная'
         nav_portfolio = 'Портфолио'
@@ -59,8 +59,8 @@ def generate_resume(lang_code):
         ]
     elif lang_code == 'en':
         html_lang = 'en'
-        doc_title = 'Alexander Syrotenko — Resume QA Engineer & AI Automation'
-        nav_brand_name = 'Alexander Syrotenko'
+        doc_title = 'QA & AI Lab — Resume QA Engineer & AI Automation'
+        nav_brand_name = 'QA & AI Lab'
         nav_brand_role = 'QA Engineer • Lead QA'
         nav_home = 'Home'
         nav_portfolio = 'Portfolio'
@@ -99,8 +99,8 @@ def generate_resume(lang_code):
         ]
     else: # ua
         html_lang = 'uk'
-        doc_title = 'Олександр Сиротенко — Резюме QA Engineer & AI Automation'
-        nav_brand_name = 'Олександр Сиротенко'
+        doc_title = 'QA & AI Lab — Резюме QA Engineer & AI Automation'
+        nav_brand_name = 'QA & AI Lab'
         nav_brand_role = 'QA Engineer • Lead QA'
         nav_home = 'Головна'
         nav_portfolio = 'Портфоліо'
