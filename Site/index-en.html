@@ -7,7 +7,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="shortcut icon" href="favicon.ico"> 
+	<link rel="shortcut icon" href="favicon.ico?v=2"> 
 	
 	<!-- Google Fonts -->
 	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
@@ -97,7 +97,7 @@
 							<div class="home-card">
 								<div class="home-card__icon"><i class="fas fa-vial"></i></div>
 								<h4 class="h5 fw-bold mb-2">QA &amp; Automation</h4>
-								<p>Manual and automated testing of web and mobile products: UI and API, regression, integrations and releases. Automated tests in Python (Playwright, pytest) and CI runs.</p>
+								<p>Manual and automated testing of Web, Desktop and mobile applications: UI and API, regression, integrations and releases. Automated tests in Python (Playwright, pytest) and CI runs.</p>
 							</div>
 						</div>
 						<div class="col-12 col-lg-4">
@@ -127,63 +127,63 @@
 								<span class="home-tile__icon">🌐</span>
 								<h4 class="home-tile__title">Web applications</h4>
 							</div>
-							<p>I test websites, web services and customer portals: sign-in, core scenarios, forms and payments. We look at cross-browser behaviour, responsiveness on mobile screens and how the app copes with a slow connection. Separately — user permissions, errors and recovery after failures.</p>
+							<p>I design a risk-based test strategy around critical user paths: authentication and roles, transactions, forms, payments and state transitions. I verify behaviour in the target browsers and on mobile screens, under unstable networks, repeated actions and concurrent requests. Separately I cover error handling, recovery from failures, data integrity and compliance with security requirements.</p>
 						</div>
 						<div class="home-tile">
 							<div class="home-tile__head">
 								<span class="home-tile__icon">📱</span>
 								<h4 class="home-tile__title">Mobile applications</h4>
 							</div>
-							<p>I test iOS and Android apps: installation, onboarding, core scenarios and notifications. We look at network handling, offline mode and behaviour when the app is minimised or the orientation changes. Separately — permissions, version updates and different device models.</p>
+							<p>I test iOS and Android apps across a device and OS version matrix: installation and updates, permissions, notifications, lifecycle and background processes. I check unstable network handling, offline cache and data sync after connectivity returns. Separately — interruption handling, screen size compatibility and graceful degradation on older OS versions.</p>
 						</div>
 						<div class="home-tile">
 							<div class="home-tile__head">
 								<span class="home-tile__icon">💻</span>
 								<h4 class="home-tile__title">Desktop applications</h4>
 							</div>
-							<p>I test Windows, macOS and Linux apps: installation, updates, core scenarios and file handling. We look at system integrations, notifications and behaviour without a network. Separately — version updates, access permissions and performance on low-end machines.</p>
+							<p>I test Windows, macOS and Linux builds: installation, updates and rollback, file system and system service interaction. I check performance, memory usage and behaviour under resource starvation or long-running sessions. Separately — network scenarios, offline mode, access permissions and correctness of data migrations.</p>
 						</div>
 						<div class="home-tile">
 							<div class="home-tile__head">
 								<span class="home-tile__icon">🔎</span>
 								<h4 class="home-tile__title">RAG systems</h4>
 							</div>
-							<p>I test retrieval and answer generation over your knowledge base. We look at the relevance of retrieved fragments, citation correctness and accuracy of the wording. Separately — behaviour on an empty result, long questions and contradictions between sources.</p>
+							<p>I evaluate retrieval and generation quality on a labelled question set: relevance of retrieved fragments, coverage, citation accuracy and answer groundedness. I check robustness to rephrasing, multilingual queries, long questions and conflicting sources. Separately — correct refusal when the answer is missing, index freshness and no leakage from restricted documents.</p>
 						</div>
 						<div class="home-tile">
 							<div class="home-tile__head">
 								<span class="home-tile__icon">🤖</span>
 								<h4 class="home-tile__title">AI agents</h4>
 							</div>
-							<p>I test how the agent selects and calls tools, chooses a route and completes the task. We look at recovery after errors, step limits and protection from loops. We count the number of steps, cost and response time.</p>
+							<p>I test the agent as a state machine: tool selection, arguments, step ordering, branching and scenario completion. I check recovery after errors, compliance with limits, loop protection and correct behaviour when only some tools are available. I also measure cost, latency and task success rate to catch regressions between versions.</p>
 						</div>
 						<div class="home-tile">
 							<div class="home-tile__head">
 								<span class="home-tile__icon">🔌</span>
 								<h4 class="home-tile__title">MCP servers</h4>
 							</div>
-							<p>I test that the declared tools, resources and prompts match the server's actual behaviour. We look at access permissions, roles and operation over stdio and HTTP. Separately — argument validation, injection and clarity of errors.</p>
+							<p>I verify the server against the MCP specification: tool, resource and prompt contracts, argument schemas and error codes. Separately I review authentication, permission boundaries and behaviour over stdio and HTTP transports. Injection, limits, timeouts and error clarity for the client are also in scope.</p>
 						</div>
 						<div class="home-tile">
 							<div class="home-tile__head">
 								<span class="home-tile__icon">🧩</span>
 								<h4 class="home-tile__title">AI applications</h4>
 							</div>
-							<p>I walk through user scenarios end to end: from entering a query to the answer and next actions. I test integrations, error handling, timeouts and behaviour when an external service is unavailable. We look at what happens to dialogue history, access and sensitive data.</p>
+							<p>I run end-to-end user scenarios and assess the system as a product: answer quality, dialogue context, availability and data integrity. I test integrations with external services, timeout handling, retries and degradation when dependencies are unavailable. Separately — access control, history handling and the absence of sensitive data in answers, logs and traces.</p>
 						</div>
 						<div class="home-tile">
 							<div class="home-tile__head">
 								<span class="home-tile__icon">💬</span>
 								<h4 class="home-tile__title">Prompts</h4>
 							</div>
-							<p>I track prompt and system instruction versions and test them after every change. We compare models and versions on your set of questions and assess answer repeatability. Separately — resistance to injection, attempts to bypass instructions and ambiguous inputs.</p>
+							<p>I version prompts and system instructions and run them through a regression question set after every change. I compare models and versions by quality, stability and cost per answer rather than a few samples. Separately I check resistance to prompt injection, attempts to bypass instructions and ambiguous inputs.</p>
 						</div>
 						<div class="home-tile">
 							<div class="home-tile__head">
 								<span class="home-tile__icon">🛡️</span>
 								<h4 class="home-tile__title">Integrations</h4>
 							</div>
-							<p>I test APIs, webhooks and external services within the application. We look at contracts, error codes, retries and idempotency. Separately — service-account permissions and behaviour when external systems degrade.</p>
+							<p>I verify API and webhook contracts: schemas, error codes, idempotency, retries and state consistency during failures. I review service account permissions, personal data handling and rate limits on the external side. Separately I simulate dependency degradation and outages to confirm the product behaves predictably.</p>
 						</div>
 					</div>
 
