@@ -2052,3 +2052,80 @@ body.arv-lock { overflow: hidden; }
   .arv-body { padding: 16px 14px 20px; }
   .arv-md { font-size: 0.86rem; }
 }
+
+/* ---------- Testing: "what we test" tiles (soft gradients) ---------- */
+.ai-tile {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 22px 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(160deg, #eef4ff 0%, #f8fbff 58%, #ffffff 100%);
+  box-shadow: 0 22px 44px -34px rgba(37, 99, 235, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ai-tile:nth-child(2) {
+  background: linear-gradient(160deg, #e9fbf3 0%, #f5fdf9 58%, #ffffff 100%);
+  box-shadow: 0 22px 44px -34px rgba(16, 185, 129, 0.5);
+}
+
+.ai-tile:nth-child(3) {
+  background: linear-gradient(160deg, #fff5e9 0%, #fffbf5 58%, #ffffff 100%);
+  box-shadow: 0 22px 44px -34px rgba(245, 158, 11, 0.5);
+}
+
+.ai-tile:nth-child(4) {
+  background: linear-gradient(160deg, #f3efff 0%, #fbf9ff 58%, #ffffff 100%);
+  box-shadow: 0 22px 44px -34px rgba(139, 92, 246, 0.5);
+}
+
+.ai-tile:nth-child(5) {
+  background: linear-gradient(160deg, #e9f8fe 0%, #f6fcff 58%, #ffffff 100%);
+  box-shadow: 0 22px 44px -34px rgba(14, 165, 233, 0.5);
+}
+
+.ai-tile:hover { transform: translateY(-4px); }
+
+.ai-tile__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.ai-tile__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #ffffff;
+  box-shadow: 0 10px 18px -10px rgba(30, 41, 59, 0.35);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.ai-tile .ai-card__title { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+.ai-tile .ai-list { gap: 7px; }
+.ai-tile .ai-list li { font-size: 0.86rem; line-height: 1.55; }
+
+.ai-tile .ai-list li::before {
+  width: 7px;
+  height: 7px;
+  left: 3px;
+  border-radius: 50%;
+  background: #60a5fa;
+}
+.ai-tile:nth-child(2) .ai-list li::before { background: #34d399; }
+.ai-tile:nth-child(3) .ai-list li::before { background: #fbbf24; }
+.ai-tile:nth-child(4) .ai-list li::before { background: #a78bfa; }
+.ai-tile:nth-child(5) .ai-list li::before { background: #22d3ee; }
+
+.ai-tile--wide .ai-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+
+@media (max-width: 820px) {
+  .ai-tile--wide .ai-list { grid-template-columns: minmax(0, 1fr); }
+}

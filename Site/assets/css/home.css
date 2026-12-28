@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Home page sections (palette shared with resume-theme.css)
+     headings #0f172a · body #334155 · muted #64748b · accent #2563eb
+   ========================================================================== */
+
+.home-section {
+  margin-top: 2.5rem;
+}
+
+/* --- Cards: directions / projects --------------------------------------- */
+.home-card {
+  display: block;
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px -24px rgba(15, 23, 42, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
+  box-shadow: 0 18px 38px -26px rgba(37, 99, 235, 0.5);
+}
+
+.home-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.9rem;
+  border-radius: 13px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 1.15rem;
+}
+
+.home-card h4 {
+  color: #0f172a;
+}
+
+.home-card p {
+  margin-bottom: 0;
+  color: #475569;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+a.home-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.home-card__more {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* --- Numbers strip ------------------------------------------------------- */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-stat {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #eef4ff 0%, #f8fbff 60%, #ffffff 100%);
+}
+
+.home-stat__value {
+  color: #2563eb;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.home-stat__label {
+  margin-top: 0.35rem;
+  color: #64748b;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 991.98px) {
+  .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --- "What we test" tiles (soft gradients, same look as ai-testing) ----- */
+.home-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 991.98px) {
+  .home-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .home-tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-tile {
+  padding: 20px 20px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: linear-gradient(160deg, #eef4ff 0%, #f8fbff 58%, #ffffff 100%);
+  box-shadow: 0 20px 40px -34px rgba(37, 99, 235, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-tile:nth-child(2) {
+  background: linear-gradient(160deg, #e9fbf3 0%, #f5fdf9 58%, #ffffff 100%);
+  box-shadow: 0 20px 40px -34px rgba(16, 185, 129, 0.5);
+}
+
+.home-tile:nth-child(3) {
+  background: linear-gradient(160deg, #fff5e9 0%, #fffbf5 58%, #ffffff 100%);
+  box-shadow: 0 20px 40px -34px rgba(245, 158, 11, 0.5);
+}
+
+.home-tile:nth-child(4) {
+  background: linear-gradient(160deg, #f3efff 0%, #fbf9ff 58%, #ffffff 100%);
+  box-shadow: 0 20px 40px -34px rgba(139, 92, 246, 0.5);
+}
+
+.home-tile:nth-child(5) {
+  background: linear-gradient(160deg, #e9f8fe 0%, #f6fcff 58%, #ffffff 100%);
+  box-shadow: 0 20px 40px -34px rgba(14, 165, 233, 0.5);
+}
+
+.home-tile:nth-child(6) {
+  background: linear-gradient(160deg, #fdeef4 0%, #fff7fa 58%, #ffffff 100%);
+  box-shadow: 0 20px 40px -34px rgba(236, 72, 153, 0.45);
+}
+
+.home-tile:hover {
+  transform: translateY(-3px);
+}
+
+.home-tile__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.home-tile__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 18px -10px rgba(30, 41, 59, 0.35);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.home-tile__title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.home-tile p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.home-more {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: #2563eb;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-more:hover {
+  text-decoration: underline;
+}
+
+/* --- CTA strip ----------------------------------------------------------- */
+.home-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 55%, #ffffff 100%);
+}
+
+.home-cta__text {
+  margin: 0;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.home-cta__text small {
+  display: block;
+  margin-top: 0.25rem;
+  color: #64748b;
+  font-weight: 400;
+}

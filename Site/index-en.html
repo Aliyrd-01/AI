@@ -20,6 +20,18 @@
 	
 	<!-- Global Navigation CSS -->
 	<link rel="stylesheet" href="assets/css/site-nav.css?v=3">
+
+	<!-- Shared site palette: same colours on every page -->
+	<link rel="stylesheet" href="assets/css/site-palette.css">
+
+	<!-- Shared site palette (same colours as the Résumé page) -->
+	<link rel="stylesheet" href="assets/css/resume-theme.css">
+
+	<!-- Home page sections -->
+	<link rel="stylesheet" href="assets/css/home.css">
+
+	<!-- Shared page hero -->
+	<link rel="stylesheet" href="assets/css/site-hero.css">
 </head> 
 
 <body>
@@ -62,141 +74,183 @@
 	<div class="main-wrapper">
 		<div class="container px-3 px-lg-5">
 
+			<!-- Hero Section -->
+			<header class="page-hero">
+				<div class="page-hero__inner">
+					<div class="page-hero__eyebrow">
+						<span class="page-hero__dot"></span>
+						QA · AI Automation
+					</div>
+					<h1 class="page-hero__title">Quality Engineering &amp; AI Automation</h1>
+					<p class="page-hero__lead">Testing complex distributed systems. Automation with Python &amp; Playwright. Custom Model Context Protocol (MCP) servers, production RAG pipelines, n8n workflow orchestration, and LLM engineering.</p>
+				</div>
+			</header>
+
 			<article class="resume-wrapper mx-auto theme-bg-light p-4 p-md-5 mb-5 shadow-lg">
 				
-				<!-- Hero Section -->
-				<div class="py-4">
-					<div class="row align-items-center">
-						<div class="col-12 col-lg-8">
-							<span class="badge bg-primary px-3 py-2 text-uppercase mb-2">Lead QA Engineer • AI Automation</span>
-
-							<h1 class="display-5 fw-bold mb-3" style="color: #434e5e;">Quality Engineering & AI Automation</h1>
-
-							<p class="lead text-muted mb-4">
-								Over <strong>14+ years of experience</strong> testing complex distributed architectures: test automation with Python & Playwright, custom Model Context Protocol (MCP) servers, production RAG pipelines, n8n workflow orchestration, and LLM engineering.
-							</p>
-
-							<div class="d-flex gap-2 flex-wrap">
-								<a href="resume-en.html" class="btn btn-primary px-4 py-2">
-									<i class="fas fa-file-alt me-2"></i> View Resume
-								</a>
-
-								<a href="portfolio-en.html" class="btn btn-outline-secondary px-4 py-2">
-									<i class="fas fa-briefcase me-2"></i> Portfolio
-								</a>
-
-								<a href="ai-en.html" class="btn btn-outline-secondary px-4 py-2">
-									<i class="fas fa-brain me-2"></i> AI
-								</a>
-							</div>
-						</div>
-
-						<div class="col-12 col-lg-4 text-center mt-4 mt-lg-0">
-							<div class="p-4 rounded border bg-white shadow-sm">
-								<img src="assets/images/profile_headshot.jpg" alt="Alexander Syrotenko" class="rounded-circle mb-3 border shadow-sm" style="width: 140px; height: 140px; object-fit: cover;">
-								<h5 class="fw-bold mb-1" style="color: #434e5e;">Alexander Syrotenko</h5>
-								<div class="text-primary fw-semibold small mb-1">Lead QA & AI Automation</div>
-								<div class="text-muted small mb-3">Kharkiv, Ukraine • Experience: <strong>14+ years</strong></div>
-								<div class="d-grid gap-2">
-									<a href="https://t.me/pranson01" target="_blank" class="btn btn-sm btn-outline-primary">
-										<i class="fab fa-telegram me-2"></i> @pranson01
-									</a>
-									<a href="mailto:aliyrd.com@gmail.com" class="btn btn-sm btn-outline-secondary">
-										<i class="fas fa-envelope me-2"></i> aliyrd.com@gmail.com
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<hr class="my-5">
-
-				<!-- Key Focus Cards -->
-				<section>
-					<h3 class="text-uppercase resume-section-heading mb-4">Core Competencies</h3>
+				<!-- Directions -->
+				<section class="home-section">
+					<h3 class="text-uppercase resume-section-heading mb-4">What I do</h3>
 
 					<div class="row g-4">
-						
-						<!-- Card 1 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-network-wired"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">MCP Servers</h5>
-									<p class="card-text small text-muted">
-										Custom Model Context Protocol servers (PostgreSQL and MySQL) empowering AI agents with database access and safe, read-only schemas.
-									</p>
-								</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-vial"></i></div>
+								<h4 class="h5 fw-bold mb-2">QA &amp; Automation</h4>
+								<p>Manual and automated testing of web and mobile products: UI and API, regression, integrations and releases. Automated tests in Python (Playwright, pytest) and CI runs.</p>
 							</div>
 						</div>
-
-						<!-- Card 2 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-brain"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">RAG Pipelines</h5>
-									<p class="card-text small text-muted">
-										Production-grade retrieval-augmented generation systems: hybrid search (BM25 + ChromaDB vectors) and Cohere Rerank.
-									</p>
-								</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-shield-halved"></i></div>
+								<h4 class="h5 fw-bold mb-2">AI Testing</h4>
+								<p>Quality of an AI application end to end: retrieval and generation, agents and tool calls, prompts, resistance to injections. Metrics, a baseline and a prioritised report.</p>
 							</div>
 						</div>
-
-						<!-- Card 3 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-bolt"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">n8n Automation</h5>
-									<p class="card-text small text-muted">
-										Workflow automation, synthetic test data generation, Telegram bot integrations, and webhook orchestration.
-									</p>
-								</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-brain"></i></div>
+								<h4 class="h5 fw-bold mb-2">AI Engineering</h4>
+								<p>RAG pipelines, n8n workflows, agents and MCP servers: from prototype to a working setup with access, logs and quality evaluation.</p>
 							</div>
 						</div>
-
-						<!-- Card 4 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-vial"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">Test Automation</h5>
-									<p class="card-text small text-muted">
-										Robust UI & API automated testing frameworks in Python (Playwright, pytest), gRPC testing, and GitLab CI integration.
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<!-- Card 5 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-chart-line"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">LLM Benchmarking</h5>
-									<p class="card-text small text-muted">
-										Systematic model quality evaluation against MMLU, HumanEval, and TruthfulQA benchmarks with hallucination rate auditing.
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<!-- Card 6 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-project-diagram"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">GraphRAG</h5>
-									<p class="card-text small text-muted">
-										LightRAG semantic knowledge graphs for deep cross-document analysis, entity extraction, and multi-hop reasoning.
-									</p>
-								</div>
-							</div>
-						</div>
-
 					</div>
+				</section>
+
+				<!-- What we test -->
+				<section class="home-section">
+					<h3 class="text-uppercase resume-section-heading mb-4">What I test</h3>
+
+					<div class="home-tiles">
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🌐</span>
+								<h4 class="home-tile__title">Web applications</h4>
+							</div>
+							<p>I test websites, web services and customer portals: sign-in, core scenarios, forms and payments. We look at cross-browser behaviour, responsiveness on mobile screens and how the app copes with a slow connection. Separately — user permissions, errors and recovery after failures.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">📱</span>
+								<h4 class="home-tile__title">Mobile applications</h4>
+							</div>
+							<p>I test iOS and Android apps: installation, onboarding, core scenarios and notifications. We look at network handling, offline mode and behaviour when the app is minimised or the orientation changes. Separately — permissions, version updates and different device models.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">💻</span>
+								<h4 class="home-tile__title">Desktop applications</h4>
+							</div>
+							<p>I test Windows, macOS and Linux apps: installation, updates, core scenarios and file handling. We look at system integrations, notifications and behaviour without a network. Separately — version updates, access permissions and performance on low-end machines.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🔎</span>
+								<h4 class="home-tile__title">RAG systems</h4>
+							</div>
+							<p>I test retrieval and answer generation over your knowledge base. We look at the relevance of retrieved fragments, citation correctness and accuracy of the wording. Separately — behaviour on an empty result, long questions and contradictions between sources.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🤖</span>
+								<h4 class="home-tile__title">AI agents</h4>
+							</div>
+							<p>I test how the agent selects and calls tools, chooses a route and completes the task. We look at recovery after errors, step limits and protection from loops. We count the number of steps, cost and response time.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🔌</span>
+								<h4 class="home-tile__title">MCP servers</h4>
+							</div>
+							<p>I test that the declared tools, resources and prompts match the server's actual behaviour. We look at access permissions, roles and operation over stdio and HTTP. Separately — argument validation, injection and clarity of errors.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🧩</span>
+								<h4 class="home-tile__title">AI applications</h4>
+							</div>
+							<p>I walk through user scenarios end to end: from entering a query to the answer and next actions. I test integrations, error handling, timeouts and behaviour when an external service is unavailable. We look at what happens to dialogue history, access and sensitive data.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">💬</span>
+								<h4 class="home-tile__title">Prompts</h4>
+							</div>
+							<p>I track prompt and system instruction versions and test them after every change. We compare models and versions on your set of questions and assess answer repeatability. Separately — resistance to injection, attempts to bypass instructions and ambiguous inputs.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🛡️</span>
+								<h4 class="home-tile__title">Integrations</h4>
+							</div>
+							<p>I test APIs, webhooks and external services within the application. We look at contracts, error codes, retries and idempotency. Separately — service-account permissions and behaviour when external systems degrade.</p>
+						</div>
+					</div>
+
+					<a href="ai-testing-en.html" class="home-more">Methodology and engagement formats →</a>
+				</section>
+
+				<!-- Selected projects -->
+				<section class="home-section">
+					<h3 class="text-uppercase resume-section-heading mb-4">Selected projects</h3>
+
+					<div class="row g-4">
+						<div class="col-12 col-lg-4">
+							<a href="ai-rag-en.html" class="home-card">
+								<div class="home-card__icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+								<h4 class="h5 fw-bold mb-2">RAG pipelines</h4>
+								<p>Hybrid retrieval, citations and answer quality evaluation on your own knowledge base.</p>
+								<span class="home-card__more">View project →</span>
+							</a>
+						</div>
+						<div class="col-12 col-lg-4">
+							<a href="ai-unified-en.html" class="home-card">
+								<div class="home-card__icon"><i class="fas fa-diagram-project"></i></div>
+								<h4 class="h5 fw-bold mb-2">Unified Agent</h4>
+								<p>An agent that chooses between a knowledge base and CRM and is protected against prompt injection.</p>
+								<span class="home-card__more">View project →</span>
+							</a>
+						</div>
+						<div class="col-12 col-lg-4">
+							<a href="ai-mcp-en.html" class="home-card">
+								<div class="home-card__icon"><i class="fas fa-network-wired"></i></div>
+								<h4 class="h5 fw-bold mb-2">MCP servers</h4>
+								<p>PostgreSQL and MySQL for AI agents: a safe data access scheme.</p>
+								<span class="home-card__more">View project →</span>
+							</a>
+						</div>
+					</div>
+				</section>
+
+				<!-- Engagement formats -->
+				<section class="home-section">
+					<h3 class="text-uppercase resume-section-heading mb-4">Engagement formats</h3>
+
+					<div class="row g-4">
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-clipboard-check"></i></div>
+								<h4 class="h5 fw-bold mb-2">One-off audit</h4>
+								<p>I take a product or a separate module, check the key scenarios and deliver a report: what works, what does not and what to fix first.</p>
+							</div>
+						</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-arrows-rotate"></i></div>
+								<h4 class="h5 fw-bold mb-2">Regression after changes</h4>
+								<p>I run the key scenarios after fixes and releases, compare them with the previous result and show where things got worse.</p>
+							</div>
+						</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-handshake"></i></div>
+								<h4 class="h5 fw-bold mb-2">Ongoing support</h4>
+								<p>I join your team or run testing myself: planning, manual checks, automated tests and release control.</p>
+							</div>
+						</div>
+					</div>
+
+					<a href="resume-en.html" class="home-more">Experience and stack →</a>
 				</section>
 
 			</article>

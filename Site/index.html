@@ -20,6 +20,18 @@
 	
 	<!-- Global Navigation CSS -->
 	<link rel="stylesheet" href="assets/css/site-nav.css?v=3">
+
+	<!-- Shared site palette: same colours on every page -->
+	<link rel="stylesheet" href="assets/css/site-palette.css">
+
+	<!-- Shared site palette (same colours as the Résumé page) -->
+	<link rel="stylesheet" href="assets/css/resume-theme.css">
+
+	<!-- Home page sections -->
+	<link rel="stylesheet" href="assets/css/home.css">
+
+	<!-- Shared page hero -->
+	<link rel="stylesheet" href="assets/css/site-hero.css">
 </head> 
 
 <body>
@@ -62,141 +74,183 @@
 	<div class="main-wrapper">
 		<div class="container px-3 px-lg-5">
 
+			<!-- Hero Section -->
+			<header class="page-hero">
+				<div class="page-hero__inner">
+					<div class="page-hero__eyebrow">
+						<span class="page-hero__dot"></span>
+						QA · AI-автоматизация
+					</div>
+					<h1 class="page-hero__title">Инженерия качества &amp; AI-автоматизация</h1>
+					<p class="page-hero__lead">Тестирование сложных распределённых систем. Автоматизация на Python/Playwright. Развёртывание MCP-серверов, RAG-систем, оркестрация n8n и внедрение LLM в цикл разработки.</p>
+				</div>
+			</header>
+
 			<article class="resume-wrapper mx-auto theme-bg-light p-4 p-md-5 mb-5 shadow-lg">
 				
-				<!-- Hero Section -->
-				<div class="py-4">
-					<div class="row align-items-center">
-						<div class="col-12 col-lg-8">
-							<span class="badge bg-primary px-3 py-2 text-uppercase mb-2">Lead QA Engineer • AI Automation</span>
-
-							<h1 class="display-5 fw-bold mb-3" style="color: #434e5e;">Инженерия качества & AI-автоматизация</h1>
-
-							<p class="lead text-muted mb-4">
-								Более <strong>14 лет опыта</strong> в тестировании сложных распределённых систем: автоматизация на Python/Playwright, развёртывание MCP-серверов, RAG-систем, оркестрация n8n и внедрение LLM в цикл разработки.
-							</p>
-
-							<div class="d-flex gap-2 flex-wrap">
-								<a href="resume.html" class="btn btn-primary px-4 py-2">
-									<i class="fas fa-file-alt me-2"></i> Открыть резюме
-								</a>
-
-								<a href="portfolio.html" class="btn btn-outline-secondary px-4 py-2">
-									<i class="fas fa-briefcase me-2"></i> Портфолио
-								</a>
-
-								<a href="ai.html" class="btn btn-outline-secondary px-4 py-2">
-									<i class="fas fa-brain me-2"></i> AI
-								</a>
-							</div>
-						</div>
-
-						<div class="col-12 col-lg-4 text-center mt-4 mt-lg-0">
-							<div class="p-4 rounded border bg-white shadow-sm">
-								<img src="assets/images/profile_headshot.jpg" alt="Александр Сиротенко" class="rounded-circle mb-3 border shadow-sm" style="width: 140px; height: 140px; object-fit: cover;">
-								<h5 class="fw-bold mb-1" style="color: #434e5e;">Александр Сиротенко</h5>
-								<div class="text-primary fw-semibold small mb-1">Lead QA & AI Automation</div>
-								<div class="text-muted small mb-3">Харьков, Украина • Опыт: <strong>14+ лет</strong></div>
-								<div class="d-grid gap-2">
-									<a href="https://t.me/pranson01" target="_blank" class="btn btn-sm btn-outline-primary">
-										<i class="fab fa-telegram me-2"></i> @pranson01
-									</a>
-									<a href="mailto:aliyrd.com@gmail.com" class="btn btn-sm btn-outline-secondary">
-										<i class="fas fa-envelope me-2"></i> aliyrd.com@gmail.com
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<hr class="my-5">
-
-				<!-- Key Focus Cards -->
-				<section>
-					<h3 class="text-uppercase resume-section-heading mb-4">Ключевые компетенции</h3>
+				<!-- Directions -->
+				<section class="home-section">
+					<h3 class="text-uppercase resume-section-heading mb-4">Чем занимаюсь</h3>
 
 					<div class="row g-4">
-						
-						<!-- Card 1 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-network-wired"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">MCP Servers</h5>
-									<p class="card-text small text-muted">
-										Кастомные серверы Model Context Protocol (PostgreSQL и MySQL) для подключения БД к AI-агентам с безопасной схемой доступа.
-									</p>
-								</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-vial"></i></div>
+								<h4 class="h5 fw-bold mb-2">QA и автоматизация</h4>
+								<p>Ручное и автоматизированное тестирование веб- и мобильных продуктов: UI и API, регрессия, интеграции и релизы. Автотесты на Python (Playwright, pytest) и запуск в CI.</p>
 							</div>
 						</div>
-
-						<!-- Card 2 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-brain"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">RAG Pipelines</h5>
-									<p class="card-text small text-muted">
-										Production-ready системы генерации с дополнением извлечёнными данными: гибридный поиск (BM25 + векторы) и Cohere Rerank.
-									</p>
-								</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-shield-halved"></i></div>
+								<h4 class="h5 fw-bold mb-2">Тестирование AI</h4>
+								<p>Качество AI-приложения целиком: поиск и генерация, агенты и вызовы инструментов, промпты, устойчивость к инъекциям. Метрики, базовая линия и отчёт с приоритетами.</p>
 							</div>
 						</div>
-
-						<!-- Card 3 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-bolt"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">n8n Automation</h5>
-									<p class="card-text small text-muted">
-										Автоматизация рабочих процессов, синтез тестовых данных, связка с Telegram-ботами и обработка вебхуков.
-									</p>
-								</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-brain"></i></div>
+								<h4 class="h5 fw-bold mb-2">AI-инженерия</h4>
+								<p>RAG-пайплайны, n8n-воркфлоу, агенты и MCP-серверы: от прототипа до рабочего контура с доступами, логами и оценкой качества.</p>
 							</div>
 						</div>
-
-						<!-- Card 4 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-vial"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">Test Automation</h5>
-									<p class="card-text small text-muted">
-										Фреймворки автотестирования UI и API на Python (Playwright, pytest), тестирование gRPC и интеграция в GitLab CI.
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<!-- Card 5 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-chart-line"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">LLM Benchmarking</h5>
-									<p class="card-text small text-muted">
-										Тестирование качества языковых моделей на бенчмарках MMLU, HumanEval, TruthfulQA и оценка процента галлюцинаций.
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<!-- Card 6 -->
-						<div class="col-12 col-md-6 col-lg-4">
-							<div class="card h-100 border p-3 shadow-sm">
-								<div class="card-body">
-									<div class="text-primary mb-2" style="font-size: 1.5rem;"><i class="fas fa-project-diagram"></i></div>
-									<h5 class="card-title fw-bold" style="color: #434e5e;">GraphRAG</h5>
-									<p class="card-text small text-muted">
-										Семантические графы знаний LightRAG для анализа сложной взаимосвязанной документации и извлечения сущностей.
-									</p>
-								</div>
-							</div>
-						</div>
-
 					</div>
+				</section>
+
+				<!-- What we test -->
+				<section class="home-section">
+					<h3 class="text-uppercase resume-section-heading mb-4">Что тестирую</h3>
+
+					<div class="home-tiles">
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🌐</span>
+								<h4 class="home-tile__title">Веб-приложения</h4>
+							</div>
+							<p>Тестирую сайты, веб-сервисы и личные кабинеты: авторизацию, основные сценарии, формы и оплату. Смотрим на кроссбраузерность, адаптивность под мобильные экраны и работу при медленном соединении. Отдельно — права пользователей, ошибки и восстановление после сбоев.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">📱</span>
+								<h4 class="home-tile__title">Мобильные приложения</h4>
+							</div>
+							<p>Тестирую iOS- и Android-приложения: установку, онбординг, основные сценарии и уведомления. Смотрим на работу с сетью, офлайн-режим и поведение при сворачивании и смене ориентации. Отдельно — разрешения, обновления версий и разные модели устройств.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">💻</span>
+								<h4 class="home-tile__title">Десктоп-приложения</h4>
+							</div>
+							<p>Тестирую Windows-, macOS- и Linux-приложения: установку, обновление, основные сценарии и работу с файлами. Смотрим на интеграции с системой, уведомления и поведение без сети. Отдельно — обновления версий, права доступа и производительность на слабых машинах.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🔎</span>
+								<h4 class="home-tile__title">RAG-системы</h4>
+							</div>
+							<p>Тестирую поиск и генерацию ответов по вашей базе знаний. Смотрим на релевантность найденных фрагментов, корректность цитат и точность формулировок. Отдельно — поведение на пустой выдаче, длинных вопросах и противоречиях в источниках.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🤖</span>
+								<h4 class="home-tile__title">AI-агенты</h4>
+							</div>
+							<p>Тестирую, как агент выбирает и вызывает инструменты, строит маршрут и доводит задачу до конца. Смотрим на восстановление после ошибок, лимиты шагов и защиту от зацикливания. Считаем число шагов, стоимость и время ответа.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🔌</span>
+								<h4 class="home-tile__title">MCP-серверы</h4>
+							</div>
+							<p>Тестирую, что заявленные инструменты, ресурсы и промпты совпадают с фактическим поведением сервера. Смотрим на права доступа, роли и работу через stdio и HTTP. Отдельно — валидацию аргументов, инъекции и понятность ошибок.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🧩</span>
+								<h4 class="home-tile__title">AI-приложения</h4>
+							</div>
+							<p>Прохожу пользовательские сценарии целиком: от ввода запроса до ответа и следующих действий. Тестирую интеграции, обработку ошибок, таймауты и работу при недоступном внешнем сервисе. Смотрим, что происходит с историей диалога, доступами и чувствительными данными.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">💬</span>
+								<h4 class="home-tile__title">Промпты</h4>
+							</div>
+							<p>Слежу за версиями промптов и системных инструкций и тестирую их после каждой правки. Сравниваем модели и версии на вашем наборе вопросов, оцениваем повторяемость ответов. Отдельно — устойчивость к инъекциям, попыткам обойти инструкции и неоднозначным входам.</p>
+						</div>
+						<div class="home-tile">
+							<div class="home-tile__head">
+								<span class="home-tile__icon">🛡️</span>
+								<h4 class="home-tile__title">Интеграции</h4>
+							</div>
+							<p>Тестирую API, вебхуки и внешние сервисы в контуре приложения. Смотрим на контракты, коды ошибок, ретраи и идемпотентность. Отдельно — права сервисных аккаунтов и поведение при деградации внешних систем.</p>
+						</div>
+					</div>
+
+					<a href="ai-testing.html" class="home-more">Методика и форматы работы →</a>
+				</section>
+
+				<!-- Selected projects -->
+				<section class="home-section">
+					<h3 class="text-uppercase resume-section-heading mb-4">Избранные проекты</h3>
+
+					<div class="row g-4">
+						<div class="col-12 col-lg-4">
+							<a href="ai-rag.html" class="home-card">
+								<div class="home-card__icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+								<h4 class="h5 fw-bold mb-2">RAG-пайплайны</h4>
+								<p>Гибридный поиск, цитаты и оценка качества ответов на собственной базе знаний.</p>
+								<span class="home-card__more">Смотреть проект →</span>
+							</a>
+						</div>
+						<div class="col-12 col-lg-4">
+							<a href="ai-unified.html" class="home-card">
+								<div class="home-card__icon"><i class="fas fa-diagram-project"></i></div>
+								<h4 class="h5 fw-bold mb-2">Unified Agent</h4>
+								<p>Агент, который выбирает между базой знаний и CRM и защищён от инъекций в промпт.</p>
+								<span class="home-card__more">Смотреть проект →</span>
+							</a>
+						</div>
+						<div class="col-12 col-lg-4">
+							<a href="ai-mcp.html" class="home-card">
+								<div class="home-card__icon"><i class="fas fa-network-wired"></i></div>
+								<h4 class="h5 fw-bold mb-2">MCP-серверы</h4>
+								<p>PostgreSQL и MySQL для AI-агентов: безопасная схема доступа к данным.</p>
+								<span class="home-card__more">Смотреть проект →</span>
+							</a>
+						</div>
+					</div>
+				</section>
+
+				<!-- Engagement formats -->
+				<section class="home-section">
+					<h3 class="text-uppercase resume-section-heading mb-4">Форматы работы</h3>
+
+					<div class="row g-4">
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-clipboard-check"></i></div>
+								<h4 class="h5 fw-bold mb-2">Разовый аудит</h4>
+								<p>Беру продукт или отдельный модуль, проверяю ключевые сценарии и отдаю отчёт: что работает, что нет и что чинить первым.</p>
+							</div>
+						</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-arrows-rotate"></i></div>
+								<h4 class="h5 fw-bold mb-2">Регресс после изменений</h4>
+								<p>Прогоняю ключевые сценарии после правок и релизов, сравниваю с прошлым результатом и показываю, где стало хуже.</p>
+							</div>
+						</div>
+						<div class="col-12 col-lg-4">
+							<div class="home-card">
+								<div class="home-card__icon"><i class="fas fa-handshake"></i></div>
+								<h4 class="h5 fw-bold mb-2">Регулярное сопровождение</h4>
+								<p>Подключаюсь к команде или веду тестирование сам: планирование, ручные проверки, автотесты и контроль релизов.</p>
+							</div>
+						</div>
+					</div>
+
+					<a href="resume.html" class="home-more">Опыт и стек →</a>
 				</section>
 
 			</article>
