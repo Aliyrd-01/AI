@@ -39,8 +39,10 @@
 }
 
 .site-nav__badge {
-  width: 40px;
+  min-width: 40px;
   height: 40px;
+  padding: 0 7px;
+  flex-shrink: 0;
   background: linear-gradient(135deg, #2b3543 0%, #434e5e 100%);
   color: #ffffff;
   border-radius: 8px;
@@ -48,8 +50,9 @@
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.68rem;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   box-shadow: 0 2px 8px rgba(43, 53, 67, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.15);
   transition: transform 0.2s ease;
@@ -327,7 +330,7 @@
 @media (max-width: 400px) {
   .site-nav__container { padding: 0 12px; }
   .site-nav__controls { gap: 8px; }
-  .site-nav__badge { width: 36px; height: 36px; }
+  .site-nav__badge { min-width: 36px; height: 36px; padding: 0 5px; font-size: 0.6rem; }
   .lang-btn { padding: 4px 7px; }
 }
 

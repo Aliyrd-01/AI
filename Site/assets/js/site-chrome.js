@@ -176,7 +176,7 @@
     nav.innerHTML =
       '<div class="site-nav__container">' +
         '<a href="' + esc(hrefFor("index", lang)) + '" class="site-nav__brand">' +
-          '<div class="site-nav__badge">AS</div>' +
+          '<div class="site-nav__badge">QA·AI</div>' +
           "<div>" +
             '<div class="site-nav__name">' + esc(cfg.name) + "</div>" +
             '<div class="site-nav__role">' + esc(cfg.role) + "</div>" +
